@@ -34,6 +34,26 @@ def pandemic_weights(years: pd.Series, flagged_years: tuple[int, ...]) -> np.nda
     return np.where(years.isin(flagged_years), PANDEMIC_WEIGHT, 1.0)
 
 
+RECENCY_SCHEMES = ("flat", "exp_hl3", "exp_hl5", "exp_hl7", "exp_hl10", "step_pre2020_0.5")
+STEP_CUTOFF_YEAR = 2020
+STEP_OLD_WEIGHT = 0.5
+
+
+def recency_weights(years: pd.Series, forecast_year: int, flagged_years: tuple[int, ...], scheme: str) -> np.ndarray:
+    """Pandemic weights times a training-year decay; the latest training year (Y-1) gets decay 1.0.
+
+    scheme: "flat" (no decay), "exp_hl<N>" (0.5 ** ((Y-1-year)/N)) or "step_pre2020_0.5".
+    """
+    pandemic = pandemic_weights(years, flagged_years)
+    if scheme == "flat":
+        return pandemic
+    if scheme.startswith("exp_hl"):
+        return pandemic * 0.5 ** ((forecast_year - 1 - years.to_numpy()) / float(scheme.removeprefix("exp_hl")))
+    if scheme == "step_pre2020_0.5":
+        return pandemic * np.where(years.to_numpy() < STEP_CUTOFF_YEAR, STEP_OLD_WEIGHT, 1.0)
+    raise ValueError(f"unknown recency scheme {scheme!r}; expected one of {RECENCY_SCHEMES}")
+
+
 def fit_baseline(X: pd.DataFrame, y: pd.Series, weights: np.ndarray):
     imputer = SimpleImputer(strategy="median").fit(X)
     model = XGBRegressor(

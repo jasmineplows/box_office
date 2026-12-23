@@ -204,3 +204,70 @@ def test_2027_top10_predictions_valid_and_distributor_resolved(pipeline_outputs)
     json_top10 = comparison.get("predictions_2027_top10", [])
     assert len(json_top10) == 10
     assert [row["title"] for row in json_top10] == list(preds["title"])
+
+
+RECENCY_JSON = REPO_ROOT / "outputs" / "recency_decay_ablation_2027.json"
+RECENCY_SCHEMES = ("flat", "exp_hl3", "exp_hl5", "exp_hl7", "exp_hl10", "step_pre2020_0.5")
+RECENCY_MODELS = ("v2_blend_913bd8a", "bayesian_ridge_v2", "xgb_reg_v2")
+METRIC_KEYS = ("top10_hits", "ndcg_at_10", "spearman", "log_rmse")
+
+
+def _check_run(entry, label):
+    for year in ("2023", "2024", "2025", "2026"):
+        assert year in entry["per_year"], f"Missing year {year} in {label}"
+        for metric in METRIC_KEYS:
+            value = entry["per_year"][year][metric]
+            assert math.isfinite(value), f"Non-finite {metric} in {label} {year}"
+    for metric in METRIC_KEYS:
+        key = f"mean_{metric}"
+        assert key in entry["mean"] and math.isfinite(entry["mean"][key]), f"Missing {key} in {label}"
+
+
+def test_recency_decay_ablation_artifact(pipeline_outputs):
+    assert RECENCY_JSON.exists(), f"Missing recency-decay artifact: {RECENCY_JSON}"
+    with RECENCY_JSON.open("r", encoding="utf-8") as f:
+        recency = json.load(f)
+
+    schemes = recency["weight_schemes"]
+    for scheme in RECENCY_SCHEMES:
+        assert scheme in schemes, f"Missing weight scheme: {scheme}"
+        for model in RECENCY_MODELS:
+            assert model in schemes[scheme], f"Missing model {model} under scheme {scheme}"
+            _check_run(schemes[scheme][model], f"{scheme}/{model}")
+    flat = schemes["flat"]["v2_blend_913bd8a"]
+    assert math.isclose(flat["mean"]["mean_top10_hits"], 6.50, abs_tol=1e-9)
+    assert math.isclose(flat["mean"]["mean_ndcg_at_10"], 0.6213, abs_tol=5e-5)
+    assert math.isclose(flat["mean"]["mean_spearman"], 0.7594, abs_tol=5e-5)
+    assert math.isclose(flat["mean"]["mean_log_rmse"], 0.9233, abs_tol=5e-5)
+    assert [flat["per_year"][y]["top10_hits"] for y in ("2023", "2024", "2025", "2026")] == [4, 7, 8, 7]
+
+    fatigue = recency["franchise_fatigue_ablation"]
+    added = fatigue["added_features"]
+    assert len(added) >= 4, f"Expected >= 4 fatigue features, got {added}"
+    for feature in added:
+        low = str(feature).lower()
+        assert low not in FORBIDDEN_EXACT_COLS, f"Forbidden fatigue feature: {feature}"
+        for tok in FORBIDDEN_LEAKAGE_TOKENS:
+            assert tok not in low, f"Forbidden leakage token in fatigue feature: {feature}"
+    for model in RECENCY_MODELS:
+        assert model in fatigue["models"], f"Missing model {model} in fatigue ablation"
+        _check_run(fatigue["models"][model], f"fatigue/{model}")
+    assert "combined_best_decay_plus_fatigue" in fatigue, "Missing combined decay+fatigue section"
+
+    sensitivity = recency["sensitivity_2027"]
+    for model in RECENCY_MODELS:
+        assert model in sensitivity, f"Missing model {model} in sensitivity_2027"
+    blob = json.dumps(sensitivity)
+    for title in (
+        "Avengers: Secret Wars",
+        "Spider-Man: Beyond the Spider-Verse",
+        "Star Wars: Starfighter",
+        "Frozen III",
+        "Man of Tomorrow",
+    ):
+        assert title in blob, f"sensitivity_2027 must include {title}"
+
+    decision = recency["selection_decision"]
+    assert decision.get("active_model"), "selection_decision must record active_model"
+    assert isinstance(decision.get("variants_evaluated"), list) and decision["variants_evaluated"]
+    assert decision.get("rationale")

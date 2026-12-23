@@ -14,21 +14,23 @@ import pandas as pd
 
 from box_office_features import PANDEMIC_YEARS, build_features, load_all_films
 from box_office_models import (
-    TOP_K, baseline_columns, evaluate, fit_baseline, fit_ensemble, pandemic_weights, top_k_titles,
+    TOP_K, baseline_columns, evaluate, fit_baseline, fit_ensemble, pandemic_weights, recency_weights, top_k_titles,
 )
 
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "outputs"
 VALIDATION_YEARS = [2023, 2024, 2025, 2026]
 FORECAST_YEAR = 2027
 
-SELECTED_MODEL = "v2_blend_913bd8a"  # winner of code/run_shootout.py (outputs/model_shootout_2027.json)
+SELECTED_MODEL = "v2_blend_913bd8a/exp_hl10"  # run_shootout.py blend + decay picked by run_recency_decay_ablation.py
+RECENCY_SCHEME = "exp_hl10"  # outputs/recency_decay_ablation_2027.json, selection_decision
 FEATURE_TIER = "tmdb_v2"
 
 MODEL_DESCRIPTION = (
     "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, "
     "LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, "
     "distributor, cast, calendar, genre, release-window competition and prior-year market features. "
-    "Pandemic years 2020-2021 are down-weighted to 0.3. The ranking score is the standardized mean "
+    "Pandemic years 2020-2021 are down-weighted to 0.3 and training years decay exponentially with a 10-year "
+    "half-life (weight 0.5 ** ((Y-1-year)/10), so the latest training year counts 1.0). The ranking score is the standardized mean "
     "regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is "
     "expm1 of the mean regressor log prediction. Blank BOM distributors on the 2027 calendar are resolved from "
     "the primary TMDB production company (history keeps its BOM distributors)."
@@ -59,11 +61,12 @@ def run_fold(films: pd.DataFrame, year: int) -> dict:
     train_mask = (visible["year"] < year).to_numpy()
     eval_mask = (visible["year"] == year).to_numpy()
     train, evaluation = visible[train_mask], visible[eval_mask]
-    weights = pandemic_weights(train["year"], PANDEMIC_YEARS)
+    baseline_weights = pandemic_weights(train["year"], PANDEMIC_YEARS)
+    weights = recency_weights(train["year"], year, PANDEMIC_YEARS, RECENCY_SCHEME)
     y = train["log_revenue"]
     base_cols = baseline_columns(list(features.columns))
 
-    predict_baseline = fit_baseline(features.loc[train.index, base_cols], y, weights)
+    predict_baseline = fit_baseline(features.loc[train.index, base_cols], y, baseline_weights)
     baseline_log = predict_baseline(features.loc[evaluation.index, base_cols])
     score, predict_log = fit_ensemble(features.loc[train.index], y, train["year"], weights)
     new_log = predict_log(features.loc[evaluation.index])
@@ -94,7 +97,7 @@ def predict_forecast_year(films: pd.DataFrame) -> pd.DataFrame:
     features = build_features(films, tier=FEATURE_TIER)
     train = films[films["year"] < FORECAST_YEAR]
     slate = films[films["year"] == FORECAST_YEAR]
-    weights = pandemic_weights(train["year"], PANDEMIC_YEARS)
+    weights = recency_weights(train["year"], FORECAST_YEAR, PANDEMIC_YEARS, RECENCY_SCHEME)
     score, predict_log = fit_ensemble(features.loc[train.index], train["log_revenue"], train["year"], weights)
     scores = score(features.loc[slate.index])
     predicted = np.expm1(predict_log(features.loc[slate.index]))

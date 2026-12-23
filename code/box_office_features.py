@@ -666,3 +666,47 @@ def v3_features(films: pd.DataFrame, base: pd.DataFrame, text_fit_year: int | No
         text_features(films, fit_year),
     ]
     return pd.concat(parts, axis=1)
+
+
+# ---------------------------------------------------------------------------------------------
+# Franchise / studio fatigue trajectory features (opt-in; not part of any tier). For a film of
+# year Y every value uses only realised films with year < Y.
+# ---------------------------------------------------------------------------------------------
+FATIGUE_FEATURES = (
+    "collection_last_minus_max_log", "collection_last_minus_prev_log",
+    "distributor_recent3_minus_lifetime_log", "company_recent3_minus_lifetime_log",
+)
+
+
+def _recent_minus_lifetime(films: pd.DataFrame, keys: pd.Series) -> pd.Series:
+    """Mean log gross over years [Y-3, Y-1] minus the mean over all years < Y for the film's key."""
+    out = pd.Series(np.nan, index=films.index)
+    observed = films.assign(key=keys)[films["log_revenue"].notna() & keys.notna()]
+    for _, group in films.assign(key=keys)[keys.notna()].groupby("key"):
+        history = observed[observed["key"] == group["key"].iloc[0]]
+        for idx, year in group["year"].items():
+            prior = history[history["year"] < year]
+            recent = prior[prior["year"] >= year - RECENT_YEARS]
+            if len(recent):
+                out[idx] = recent["log_revenue"].mean() - prior["log_revenue"].mean()
+    return out
+
+
+def fatigue_features(films: pd.DataFrame) -> pd.DataFrame:
+    """Decline of the latest installment vs the franchise peak / previous installment, and of the
+    distributor / primary production company's trailing 3-year form vs its lifetime form."""
+    out = pd.DataFrame(np.nan, index=films.index, columns=list(FATIGUE_FEATURES))
+    observed = films[films["collection_id"].notna() & films["log_revenue"].notna()].sort_values("release_date")
+    for _, group in films[films["collection_id"].notna()].groupby("collection_id"):
+        history = observed[observed["collection_id"] == group["collection_id"].iloc[0]]
+        for idx, year in group["year"].items():
+            logs = history.loc[history["year"] < year, "log_revenue"].to_numpy()
+            if len(logs):
+                out.loc[idx, "collection_last_minus_max_log"] = logs[-1] - logs.max()
+            if len(logs) > 1:
+                out.loc[idx, "collection_last_minus_prev_log"] = logs[-1] - logs[-2]
+    out["distributor_recent3_minus_lifetime_log"] = _recent_minus_lifetime(films, films["distributor"])
+    primary_company = pd.Series([ids[0] if ids else None for ids in _id_lists(films["production_company_ids"], 1)],
+                                index=films.index)
+    out["company_recent3_minus_lifetime_log"] = _recent_minus_lifetime(films, primary_company)
+    return out

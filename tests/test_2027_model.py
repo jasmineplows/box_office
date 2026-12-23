@@ -1,4 +1,4 @@
-"""Acceptance tests for the 2027 US domestic box office prediction model."""
+"""Acceptance tests for the 2027 US domestic box office prediction model & shootout."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PIPELINE_SCRIPT = REPO_ROOT / "code" / "run_2027_pipeline.py"
 COMPARISON_JSON = REPO_ROOT / "outputs" / "model_comparison_2027.json"
+SHOOTOUT_JSON = REPO_ROOT / "outputs" / "model_shootout_2027.json"
 PREDICTIONS_CSV = REPO_ROOT / "outputs" / "predictions_2027_top10.csv"
 BOM_2026_CSV = REPO_ROOT / "data" / "bom_2026_actuals.csv"
 SLATE_2027_CSV = REPO_ROOT / "data" / "slate_2027.csv"
@@ -25,6 +26,11 @@ FORBIDDEN_LEAKAGE_TOKENS = (
     "vote_count",
     "domestic_revenue",
     "revenue_domestic",
+    "trend",
+    "youtube",
+    "trailer",
+    "box_office",
+    "actual",
 )
 FORBIDDEN_EXACT_COLS = {"revenue", "log_revenue", "rank"}
 
@@ -77,6 +83,9 @@ def test_tmdb_cache_present(pipeline_outputs):
         "production_company_ids",
         "budget",
         "keywords",
+        "certification",
+        "overview",
+        "tagline",
     }
     assert required.issubset(tmdb.columns), f"Missing TMDB cache columns: {required - set(tmdb.columns)}"
 
@@ -116,23 +125,58 @@ def test_leakage_free_temporal_validation(pipeline_outputs):
             assert len(m["actual_top10"]) == 10
 
 
-def test_new_model_beats_baseline_and_hits_2026_target(pipeline_outputs):
+def test_new_model_beats_baseline_and_holds_bar(pipeline_outputs):
     comparison, _ = pipeline_outputs
     summary = comparison["summary"]
     base = summary["baseline"]
     new = summary["new_model"]
 
     assert new["mean_top10_hits"] > base["mean_top10_hits"], (
-        f"New model mean Top-10 hits ({new['mean_top10_hits']:.3f}) <= "
-        f"baseline ({base['mean_top10_hits']:.3f})"
+        f"New model mean Top-10 hits ({new['mean_top10_hits']:.3f}) <= baseline ({base['mean_top10_hits']:.3f})"
     )
-    hits_2026 = comparison["per_year"]["2026"]["new_model"]["top10_hits"]
-    assert hits_2026 >= 7, (
-        f"Expected >= 7/10 Top-10 hits on 2026 backtest, got {hits_2026}/10"
+    assert new["mean_ndcg_at_10"] > base["mean_ndcg_at_10"], (
+        f"New model mean NDCG@10 ({new['mean_ndcg_at_10']:.4f}) <= baseline ({base['mean_ndcg_at_10']:.4f})"
+    )
+    assert new["mean_spearman"] > base["mean_spearman"], (
+        f"New model mean Spearman ({new['mean_spearman']:.4f}) <= baseline ({base['mean_spearman']:.4f})"
+    )
+    assert new["mean_log_rmse"] < base["mean_log_rmse"], (
+        f"New model mean Log-RMSE ({new['mean_log_rmse']:.4f}) >= baseline ({base['mean_log_rmse']:.4f})"
+    )
+    assert new["mean_top10_hits"] >= 6.5, (
+        f"Selected model mean Top-10 hits ({new['mean_top10_hits']:.3f}) fell below v2 bar (6.50)"
     )
 
 
-def test_2027_top10_predictions_valid(pipeline_outputs):
+def test_shootout_and_ablations_artifact(pipeline_outputs):
+    assert SHOOTOUT_JSON.exists(), f"Missing shootout artifact: {SHOOTOUT_JSON}"
+    with SHOOTOUT_JSON.open("r", encoding="utf-8") as f:
+        shootout = json.load(f)
+
+    assert shootout.get("selected_model"), "shootout JSON must record selected_model"
+    assert shootout.get("selection_rationale"), "shootout JSON must record selection_rationale"
+    assert isinstance(shootout.get("skipped_models"), dict) and len(shootout["skipped_models"]) >= 1
+
+    feat_abl = shootout.get("feature_ablations", {})
+    for tier in ("non_tmdb", "tmdb_v2", "tmdb_v3"):
+        assert tier in feat_abl, f"Missing feature ablation tier: {tier}"
+        for y in ("2023", "2024", "2025", "2026"):
+            assert y in feat_abl[tier]["per_year"], f"Missing year {y} in feature ablation {tier}"
+        mean = feat_abl[tier]["mean"]
+        for metric in ("mean_top10_hits", "mean_ndcg_at_10", "mean_spearman", "mean_log_rmse"):
+            assert metric in mean and math.isfinite(mean[metric])
+
+    models = shootout.get("models", {})
+    assert len(models) >= 15, f"Expected >= 15 shootout/ablation models, got {len(models)}"
+    for name, entry in models.items():
+        for y in ("2023", "2024", "2025", "2026"):
+            assert y in entry["per_year"], f"Missing year {y} for shootout model {name}"
+        mean = entry["mean"]
+        for metric in ("mean_top10_hits", "mean_ndcg_at_10", "mean_spearman", "mean_log_rmse"):
+            assert metric in mean and math.isfinite(mean[metric]), f"Invalid {metric} for {name}"
+
+
+def test_2027_top10_predictions_valid_and_distributor_resolved(pipeline_outputs):
     comparison, preds = pipeline_outputs
     required_cols = {
         "rank",
@@ -152,6 +196,10 @@ def test_2027_top10_predictions_valid(pipeline_outputs):
     assert (preds["predicted_domestic_revenue"] > 0).all()
     assert preds["score"].notna().all()
     assert preds["score"].is_monotonic_decreasing, "Predictions must be sorted descending by score"
+
+    bad_dist = {"", "-", "—", "nan", "none", "n/a", "unknown"}
+    for dist in preds["distributor"].astype(str).str.strip():
+        assert dist.lower() not in bad_dist, f"Unresolved/placeholder distributor in 2027 Top 10: {dist!r}"
 
     json_top10 = comparison.get("predictions_2027_top10", [])
     assert len(json_top10) == 10

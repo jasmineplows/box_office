@@ -1,5 +1,7 @@
 {
-  "model_description": "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, distributor, cast, calendar, genre, release-window competition and prior-year market features. Pandemic years 2020-2021 are down-weighted to 0.3. The ranking score is the standardized mean regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is expm1 of the mean regressor log prediction.",
+  "selected_model": "v2_blend_913bd8a",
+  "feature_tier": "tmdb_v2",
+  "model_description": "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, distributor, cast, calendar, genre, release-window competition and prior-year market features. Pandemic years 2020-2021 are down-weighted to 0.3. The ranking score is the standardized mean regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is expm1 of the mean regressor log prediction. Blank BOM distributors on the 2027 calendar are resolved from the primary TMDB production company (history keeps its BOM distributors).",
   "baseline_description": "Last year's XGBoost regressor on log1p domestic revenue (n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, median imputation, pandemic years weighted 0.3) using the baseline feature set: calendar, genre, studio, sequel/title flags, franchise prior revenue and cast prior revenue, with no distributor, competition or market features. The repo's per-fold grid search was replaced by these fixed settings.",
   "data_sources": [
     "data/dataset_domestic_processed.csv (2010-2025 history)",
@@ -424,80 +426,80 @@
       "title": "Avengers: Secret Wars",
       "release_date": "2027-12-17",
       "distributor": "Walt Disney Studios Motion Pictures",
-      "predicted_domestic_revenue": 600574451.0,
-      "score": 12.780934
+      "predicted_domestic_revenue": 603449452.0,
+      "score": 12.732764
     },
     {
       "rank": 2,
       "title": "Spider-Man: Beyond the Spider-Verse",
       "release_date": "2027-06-18",
       "distributor": "Columbia Pictures",
-      "predicted_domestic_revenue": 376609973.0,
-      "score": 12.430507
+      "predicted_domestic_revenue": 370678303.0,
+      "score": 12.378531
     },
     {
       "rank": 3,
       "title": "A Minecraft Movie: Squared",
       "release_date": "2027-07-23",
       "distributor": "Warner Bros.",
-      "predicted_domestic_revenue": 292785819.0,
-      "score": 10.264006
+      "predicted_domestic_revenue": 293397607.0,
+      "score": 10.227392
     },
     {
       "rank": 4,
       "title": "Frozen III",
       "release_date": "2027-11-24",
       "distributor": "Walt Disney Studios Motion Pictures",
-      "predicted_domestic_revenue": 339242521.0,
-      "score": 10.180251
+      "predicted_domestic_revenue": 342093436.0,
+      "score": 10.155592
     },
     {
       "rank": 5,
       "title": "Sonic the Hedgehog 4",
       "release_date": "2027-03-19",
       "distributor": "Paramount Pictures",
-      "predicted_domestic_revenue": 251343954.0,
-      "score": 8.82104
+      "predicted_domestic_revenue": 253345035.0,
+      "score": 8.790071
     },
     {
       "rank": 6,
       "title": "Man of Tomorrow",
       "release_date": "2027-07-09",
       "distributor": "Warner Bros.",
-      "predicted_domestic_revenue": 360212170.0,
-      "score": 8.722526
+      "predicted_domestic_revenue": 348564871.0,
+      "score": 8.67238
     },
     {
       "rank": 7,
       "title": "Star Wars: Starfighter",
       "release_date": "2027-05-28",
       "distributor": "Walt Disney Studios Motion Pictures",
-      "predicted_domestic_revenue": 186206921.0,
-      "score": 7.362528
+      "predicted_domestic_revenue": 181046846.0,
+      "score": 7.295386
     },
     {
       "rank": 8,
-      "title": "The Resurrection of the Christ: Part One",
-      "release_date": "2027-05-06",
-      "distributor": "Lionsgate",
-      "predicted_domestic_revenue": 98172988.0,
-      "score": 6.895551
+      "title": "Treasure Island",
+      "release_date": "2027-11-11",
+      "distributor": "Columbia Pictures",
+      "predicted_domestic_revenue": 110709756.0,
+      "score": 6.930358
     },
     {
       "rank": 9,
-      "title": "Godzilla x Kong: Supernova",
-      "release_date": "2027-03-26",
-      "distributor": "Warner Bros.",
-      "predicted_domestic_revenue": 121603781.0,
-      "score": 6.017657
+      "title": "The Resurrection of the Christ: Part One",
+      "release_date": "2027-05-06",
+      "distributor": "Lionsgate",
+      "predicted_domestic_revenue": 94326036.0,
+      "score": 6.793675
     },
     {
       "rank": 10,
-      "title": "Treasure Island",
-      "release_date": "2027-11-11",
-      "distributor": "-",
-      "predicted_domestic_revenue": 17511860.0,
-      "score": 5.866031
+      "title": "Godzilla x Kong: Supernova",
+      "release_date": "2027-03-26",
+      "distributor": "Warner Bros.",
+      "predicted_domestic_revenue": 119432862.0,
+      "score": 5.947807
     }
   ]
 }

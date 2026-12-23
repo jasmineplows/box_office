@@ -21,13 +21,17 @@ OUTPUT_DIR = Path(__file__).resolve().parents[1] / "outputs"
 VALIDATION_YEARS = [2023, 2024, 2025, 2026]
 FORECAST_YEAR = 2027
 
+SELECTED_MODEL = "v2_blend_913bd8a"  # winner of code/run_shootout.py (outputs/model_shootout_2027.json)
+FEATURE_TIER = "tmdb_v2"
+
 MODEL_DESCRIPTION = (
     "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, "
     "LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, "
     "distributor, cast, calendar, genre, release-window competition and prior-year market features. "
     "Pandemic years 2020-2021 are down-weighted to 0.3. The ranking score is the standardized mean "
     "regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is "
-    "expm1 of the mean regressor log prediction."
+    "expm1 of the mean regressor log prediction. Blank BOM distributors on the 2027 calendar are resolved from "
+    "the primary TMDB production company (history keeps its BOM distributors)."
 )
 BASELINE_DESCRIPTION = (
     "Last year's XGBoost regressor on log1p domestic revenue (n_estimators=300, max_depth=4, "
@@ -46,7 +50,7 @@ DATA_SOURCES = [
 def fold_split(films: pd.DataFrame, year: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Features are rebuilt from films released up to ``year`` so the fold sees nothing later."""
     visible = films[films["year"] <= year]
-    fold_features = build_features(visible)
+    fold_features = build_features(visible, tier=FEATURE_TIER)
     return visible, fold_features.loc[visible.index]
 
 
@@ -87,7 +91,7 @@ def summarize(per_year: dict[str, dict]) -> dict:
 
 
 def predict_forecast_year(films: pd.DataFrame) -> pd.DataFrame:
-    features = build_features(films)
+    features = build_features(films, tier=FEATURE_TIER)
     train = films[films["year"] < FORECAST_YEAR]
     slate = films[films["year"] == FORECAST_YEAR]
     weights = pandemic_weights(train["year"], PANDEMIC_YEARS)
@@ -110,11 +114,13 @@ def main() -> None:
     OUTPUT_DIR.mkdir(exist_ok=True)
     predictions.to_csv(OUTPUT_DIR / "predictions_2027_top10.csv", index=False)
     comparison = {
+        "selected_model": SELECTED_MODEL,
+        "feature_tier": FEATURE_TIER,
         "model_description": MODEL_DESCRIPTION,
         "baseline_description": BASELINE_DESCRIPTION,
         "data_sources": DATA_SOURCES,
         "validation_years": VALIDATION_YEARS,
-        "feature_columns": list(build_features(films).columns),
+        "feature_columns": list(build_features(films, tier=FEATURE_TIER).columns),
         "per_year": per_year,
         "summary": summarize(per_year),
         "predictions_2027_top10": predictions.to_dict(orient="records"),

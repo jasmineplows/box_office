@@ -82,7 +82,14 @@ def load_slate_2027() -> pd.DataFrame:
     return slate[RAW_COLUMNS]
 
 
-def load_all_films(resolve_missing_distributors: bool = True) -> pd.DataFrame:
+def load_all_films(resolve_missing_distributors: str | bool = "forecast") -> pd.DataFrame:
+    """Load history + 2026 actuals + 2027 slate.
+
+    resolve_missing_distributors: "forecast" (default) backfills blank BOM distributors only on rows
+    with no actual revenue yet (the 2027 calendar). Blank distributors in 2010-2025 history are minor
+    indies, and backfilling them degrades the 2023-2026 mean hits from 6.50 to 6.00, so history stays
+    as in 913bd8a. True backfills every row; False/"none" backfills none.
+    """
     films = pd.concat([load_history(), load_2026_actuals(), load_slate_2027()], ignore_index=True)
     films["release_date"] = pd.to_datetime(films["release_date"])
     films["year"] = films["release_date"].dt.year
@@ -92,8 +99,11 @@ def load_all_films(resolve_missing_distributors: bool = True) -> pd.DataFrame:
     films["franchise"] = films["title"].map(franchise_key)
     films["log_revenue"] = np.log1p(films["domestic_revenue"])
     films = attach_tmdb(films.reset_index(drop=True))
-    if resolve_missing_distributors:
-        films["distributor"] = resolve_distributors(films)
+    if resolve_missing_distributors and resolve_missing_distributors != "none":
+        resolved = resolve_distributors(films)
+        if resolve_missing_distributors == "forecast":
+            resolved = resolved.where(films["domestic_revenue"].isna(), films["distributor"])
+        films["distributor"] = resolved
     films["studio"] = films["distributor"].map(studio_group)
     return films
 

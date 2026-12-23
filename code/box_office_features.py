@@ -92,7 +92,7 @@ def load_all_films() -> pd.DataFrame:
     films["studio"] = films["distributor"].map(studio_group)
     films["franchise"] = films["title"].map(franchise_key)
     films["log_revenue"] = np.log1p(films["domestic_revenue"])
-    return films.reset_index(drop=True)
+    return attach_tmdb(films.reset_index(drop=True))
 
 
 def holiday_distance(dates: pd.Series, month: int, day: int) -> pd.Series:
@@ -249,5 +249,128 @@ def build_features(films: pd.DataFrame) -> pd.DataFrame:
         animation_features(films),
         franchise, studio, cast_features(films), competition_features(films, is_sequel),
         market_features(films, flags), is_sequel.rename("is_sequel").to_frame(),
+    ]
+    if "collection_id" in films.columns:
+        parts.append(tmdb_features(films, flags))
+    return pd.concat(parts, axis=1)
+
+
+# ---------------------------------------------------------------------------------------------
+# TMDB pre-release metadata (cached by fetch_tmdb_metadata.py; no live API calls here)
+# ---------------------------------------------------------------------------------------------
+TMDB_CACHE = DATA_DIR / "tmdb_metadata_cache.csv"
+TMDB_COLUMNS = [
+    "collection_id", "director_ids", "cast_ids", "production_company_ids", "budget", "runtime", "keywords",
+    "tmdb_genres",
+]
+KEYWORD_GROUPS = {
+    "kw_superhero": ("superhero", "super power", "marvel cinematic universe", "dc comics"),
+    "kw_marvel_dc": ("marvel cinematic universe", "(mcu)", "dc extended universe", "dc comics", "marvel comics"),
+    "kw_novel": ("based on novel", "based on young adult", "based on book", "based on children's book"),
+    "kw_comic": ("based on comic", "based on graphic novel", "based on manga"),
+    "kw_video_game": ("based on video game", "video game"),
+    "kw_sequel": ("sequel", "prequel", "reboot", "franchise"),
+    "kw_remake": ("remake", "live action remake"),
+    "kw_musical": ("musical",),
+    "kw_biopic": ("biography", "biopic", "based on true story", "true story"),
+    "kw_scifi": ("science fiction", "space", "alien", "dystopia"),
+    "kw_horror": ("horror", "slasher", "supernatural horror"),
+    "kw_family": ("family", "toy", "talking animal", "children"),
+}
+
+
+def attach_tmdb(films: pd.DataFrame) -> pd.DataFrame:
+    cache = pd.read_csv(TMDB_CACHE).rename(columns={"genres": "tmdb_genres"})
+    cache = cache.drop_duplicates(["title", "release_year"])[["title", "release_year", *TMDB_COLUMNS]]
+    merged = films.merge(cache, left_on=["title", "year"], right_on=["title", "release_year"], how="left")
+    merged = merged.drop(columns="release_year")
+    merged.index = films.index
+    return merged
+
+
+def _id_lists(series: pd.Series, limit: int | None = None) -> list[list[str]]:
+    out = []
+    for value in series:
+        if pd.isna(value) or value == "":
+            out.append([])
+            continue
+        parts = [p.split(".")[0] for p in str(value).split("|") if p]
+        out.append(parts[:limit] if limit else parts)
+    return out
+
+
+def entity_history(films: pd.DataFrame, id_lists: list[list[str]], prefix: str, flags: pd.Series,
+                   *, top3: bool = False) -> pd.DataFrame:
+    """Per-film aggregates of prior (year < film year) domestic gross of every linked entity."""
+    revenue = films["domestic_revenue"].to_numpy(dtype=float)
+    years = films["year"].to_numpy()
+    top10 = flags.to_numpy()
+    appearances: dict[str, list[tuple[int, float, int]]] = {}
+    for pos, ids in enumerate(id_lists):
+        if np.isnan(revenue[pos]):
+            continue
+        for entity in ids:
+            appearances.setdefault(entity, []).append((years[pos], revenue[pos], top10[pos]))
+    cols = ["count", "max_log", "mean_log", "sum_log", "n100m", "n250m", "top10_hits", "last_log", "recent_sum_log"]
+    out = np.full((len(films), len(cols) + (1 if top3 else 0)), np.nan)
+    for pos, ids in enumerate(id_lists):
+        year = years[pos]
+        priors = [[a for a in appearances.get(e, []) if a[0] < year] for e in ids]
+        rows = [a for p in priors for a in p]
+        career_max = sorted((max(a[1] for a in p) for p in priors if p), reverse=True)
+        if top3:
+            out[pos, -1] = np.log1p(sum(career_max[:3])) if career_max else 0.0
+        if not rows:
+            out[pos, :len(cols)] = [0, np.nan, np.nan, 0, 0, 0, 0, np.nan, 0]
+            continue
+        rev = np.array([a[1] for a in rows])
+        yrs = np.array([a[0] for a in rows])
+        logs = np.log1p(rev)
+        out[pos, :len(cols)] = [
+            len(rows), logs.max(), logs.mean(), logs.sum(), (rev >= 1e8).sum(), (rev >= 2.5e8).sum(),
+            sum(a[2] for a in rows), logs[np.argmax(yrs)],
+            (logs * np.exp(-(year - yrs) / 5.0)).sum(),
+        ]
+    names = [f"{prefix}_prior_{c}" for c in cols] + ([f"{prefix}_prior_top3_career_log"] if top3 else [])
+    return pd.DataFrame(out, columns=names, index=films.index)
+
+
+def keyword_features(films: pd.DataFrame) -> pd.DataFrame:
+    text = films["keywords"].fillna("").str.lower()
+    out = pd.DataFrame(index=films.index)
+    for name, needles in KEYWORD_GROUPS.items():
+        out[name] = text.map(lambda t, n=needles: int(any(x in t for x in n)))
+    genres = films["tmdb_genres"].fillna("")
+    out["is_musical_genre"] = genres.str.contains("Music").astype(int)
+    out["is_biopic_genre"] = genres.str.contains("History").astype(int)
+    out["runtime_tmdb"] = films["runtime"].where(films["runtime"] > 0)
+    out["in_collection"] = films["collection_id"].notna().astype(int)
+    return out
+
+
+def budget_features(films: pd.DataFrame) -> pd.DataFrame:
+    """Budget <= 0 is missing (NaN); unpublished 2027 budgets stay NaN rather than 0."""
+    budget = films["budget"].where(films["budget"] > 0)
+    # Missing budgets (all of 2027, many small films) are imputed from the median reported budget of
+    # same studio group and collection status (pre-release fields only, no targets), so that
+    # "unpublished" is not read as "small film". A has_budget flag would reintroduce that
+    # distribution shift (2027 is almost entirely unreported), so it is intentionally omitted.
+    log_budget = np.log1p(budget)
+    keys = [films["studio"], films["collection_id"].notna()]
+    group_median = log_budget.groupby(keys).transform("median")
+    studio_median = log_budget.groupby(films["studio"]).transform("median")
+    filled = log_budget.fillna(group_median).fillna(studio_median).fillna(log_budget.median())
+    out = pd.DataFrame({"log_budget": filled}, index=films.index)
+    return out
+
+
+def tmdb_features(films: pd.DataFrame, flags: pd.Series) -> pd.DataFrame:
+    collection = [[str(int(c))] if pd.notna(c) else [] for c in films["collection_id"]]
+    parts = [
+        entity_history(films, collection, "collection", flags),
+        entity_history(films, _id_lists(films["director_ids"]), "director", flags),
+        entity_history(films, _id_lists(films["cast_ids"], 8), "tmdbcast", flags, top3=True),
+        entity_history(films, _id_lists(films["production_company_ids"]), "company", flags),
+        keyword_features(films), budget_features(films),
     ]
     return pd.concat(parts, axis=1)

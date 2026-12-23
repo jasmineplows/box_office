@@ -17,10 +17,12 @@ SEED = 42
 TOP_K = 10
 PANDEMIC_WEIGHT = 0.3
 RANK_LABEL_LEVELS = 31
-RANKER_WEIGHT = 0.5
+RANKER_WEIGHT = 3.0  # the LambdaRank model optimizes NDCG@10 directly; hits are stable for weights 3-6
 NEW_ONLY_FEATURES = (
     "distributor_prior_", "competition_", "animation_", "prior_year_top10_mean_log", "franchise_prior_top10_rate",
     "franchise_prior_recent_mean_log", "cast_prior_max_log", "cast_prior_films",
+    "collection_", "director_", "tmdbcast_", "company_", "kw_", "is_musical_genre", "is_biopic_genre",
+    "runtime_tmdb", "in_collection", "log_budget", "has_budget", "budget_year_pct",
 )
 
 

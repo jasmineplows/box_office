@@ -26,7 +26,7 @@ MODEL_DESCRIPTION = (
     "LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, "
     "distributor, cast, calendar, genre, release-window competition and prior-year market features. "
     "Pandemic years 2020-2021 are down-weighted to 0.3. The ranking score is the standardized mean "
-    "regressor log prediction plus 0.5 times the standardized ranker score; predicted revenue is "
+    "regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is "
     "expm1 of the mean regressor log prediction."
 )
 BASELINE_DESCRIPTION = (
@@ -114,6 +114,7 @@ def main() -> None:
         "baseline_description": BASELINE_DESCRIPTION,
         "data_sources": DATA_SOURCES,
         "validation_years": VALIDATION_YEARS,
+        "feature_columns": list(build_features(films).columns),
         "per_year": per_year,
         "summary": summarize(per_year),
         "predictions_2027_top10": predictions.to_dict(orient="records"),

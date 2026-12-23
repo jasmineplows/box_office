@@ -17,6 +17,16 @@ COMPARISON_JSON = REPO_ROOT / "outputs" / "model_comparison_2027.json"
 PREDICTIONS_CSV = REPO_ROOT / "outputs" / "predictions_2027_top10.csv"
 BOM_2026_CSV = REPO_ROOT / "data" / "bom_2026_actuals.csv"
 SLATE_2027_CSV = REPO_ROOT / "data" / "slate_2027.csv"
+TMDB_CACHE_CSV = REPO_ROOT / "data" / "tmdb_metadata_cache.csv"
+
+FORBIDDEN_LEAKAGE_TOKENS = (
+    "popularity",
+    "vote_average",
+    "vote_count",
+    "domestic_revenue",
+    "revenue_domestic",
+)
+FORBIDDEN_EXACT_COLS = {"revenue", "log_revenue", "rank"}
 
 
 @pytest.fixture(scope="session")
@@ -55,6 +65,35 @@ def test_real_data_files_present(pipeline_outputs):
     assert df_2027["release_date"].astype(str).str.startswith("2027-").all()
 
 
+def test_tmdb_cache_present(pipeline_outputs):
+    assert TMDB_CACHE_CSV.exists(), f"Missing cached TMDB metadata file: {TMDB_CACHE_CSV}"
+    tmdb = pd.read_csv(TMDB_CACHE_CSV)
+    assert len(tmdb) >= 1000, f"Expected >= 1000 TMDB-enriched rows, got {len(tmdb)}"
+    required = {
+        "tmdb_id",
+        "collection_id",
+        "director_ids",
+        "cast_ids",
+        "production_company_ids",
+        "budget",
+        "keywords",
+    }
+    assert required.issubset(tmdb.columns), f"Missing TMDB cache columns: {required - set(tmdb.columns)}"
+
+
+def test_zero_post_release_leakage(pipeline_outputs):
+    comparison, _ = pipeline_outputs
+    feat_cols = comparison.get("feature_columns", [])
+    assert isinstance(feat_cols, list) and len(feat_cols) >= 10, (
+        "outputs/model_comparison_2027.json must expose non-empty feature_columns list"
+    )
+    for col in feat_cols:
+        low = str(col).lower()
+        assert low not in FORBIDDEN_EXACT_COLS, f"Forbidden target/leakage column used: {col}"
+        for tok in FORBIDDEN_LEAKAGE_TOKENS:
+            assert tok not in low, f"Forbidden post-release leakage feature used: {col}"
+
+
 def test_leakage_free_temporal_validation(pipeline_outputs):
     comparison, _ = pipeline_outputs
     years = comparison.get("validation_years", [])
@@ -77,24 +116,19 @@ def test_leakage_free_temporal_validation(pipeline_outputs):
             assert len(m["actual_top10"]) == 10
 
 
-def test_new_model_beats_baseline(pipeline_outputs):
+def test_new_model_beats_baseline_and_hits_2026_target(pipeline_outputs):
     comparison, _ = pipeline_outputs
     summary = comparison["summary"]
     base = summary["baseline"]
     new = summary["new_model"]
 
-    assert new["mean_top10_hits"] >= base["mean_top10_hits"], (
-        f"New model mean Top-10 hits ({new['mean_top10_hits']:.3f}) < "
+    assert new["mean_top10_hits"] > base["mean_top10_hits"], (
+        f"New model mean Top-10 hits ({new['mean_top10_hits']:.3f}) <= "
         f"baseline ({base['mean_top10_hits']:.3f})"
     )
-    strictly_better_hits = new["mean_top10_hits"] > base["mean_top10_hits"]
-    strictly_better_ranking_and_error = (
-        new["mean_ndcg_at_10"] >= base["mean_ndcg_at_10"] + 0.02
-        and new["mean_log_rmse"] < base["mean_log_rmse"]
-    )
-    assert strictly_better_hits or strictly_better_ranking_and_error, (
-        f"New model did not materially outperform baseline: "
-        f"new={new}, baseline={base}"
+    hits_2026 = comparison["per_year"]["2026"]["new_model"]["top10_hits"]
+    assert hits_2026 >= 7, (
+        f"Expected >= 7/10 Top-10 hits on 2026 backtest, got {hits_2026}/10"
     )
 
 

@@ -1,0 +1,385 @@
+{
+  "model_description": "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, distributor, cast, calendar, genre, release-window competition and prior-year market features. Pandemic years 2020-2021 are down-weighted to 0.3. Scores are blended by within-slate rank percentile; predicted revenue is expm1 of the mean regressor log prediction.",
+  "baseline_description": "Last year's XGBoost regressor on log1p domestic revenue (n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, median imputation, pandemic years weighted 0.3) using the baseline feature set: calendar, genre, studio, sequel/title flags, franchise prior revenue and cast prior revenue, with no distributor, competition or market features. The repo's per-fold grid search was replaced by these fixed settings.",
+  "data_sources": [
+    "data/dataset_domestic_processed.csv (2010-2025 history)",
+    "data/bom_2026_actuals.csv (Box Office Mojo 2026 yearly chart joined to the 2026 release calendar)",
+    "data/slate_2027.csv (Box Office Mojo 2027 release calendar, wide releases)"
+  ],
+  "validation_years": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "per_year": {
+    "2023": {
+      "baseline": {
+        "train_max_year": 2022,
+        "n_eval": 141,
+        "top10_hits": 4,
+        "top10_recall": 0.4,
+        "ndcg_at_10": 0.4895598850125562,
+        "spearman": 0.7411540960170517,
+        "log_rmse": 1.268212771176641,
+        "predicted_top10": [
+          "Guardians of the Galaxy Vol. 3",
+          "Transformers: Rise of the Beasts",
+          "Spider-Man: Across the Spider-Verse",
+          "The Marvels",
+          "The Hunger Games: The Ballad of Songbirds & Snakes",
+          "Ant-Man and the Wasp: Quantumania",
+          "Wish",
+          "The Creator",
+          "The Flash",
+          "The Super Mario Bros. Movie"
+        ],
+        "actual_top10": [
+          "Barbie",
+          "The Super Mario Bros. Movie",
+          "Spider-Man: Across the Spider-Verse",
+          "Guardians of the Galaxy Vol. 3",
+          "Oppenheimer",
+          "The Little Mermaid",
+          "Wonka",
+          "Ant-Man and the Wasp: Quantumania",
+          "John Wick: Chapter 4",
+          "Sound of Freedom"
+        ]
+      },
+      "new_model": {
+        "train_max_year": 2022,
+        "n_eval": 141,
+        "top10_hits": 4,
+        "top10_recall": 0.4,
+        "ndcg_at_10": 0.45997048673838936,
+        "spearman": 0.793712052862363,
+        "log_rmse": 1.0720462864026294,
+        "predicted_top10": [
+          "Guardians of the Galaxy Vol. 3",
+          "Ant-Man and the Wasp: Quantumania",
+          "Mission: Impossible - Dead Reckoning Part One",
+          "Spider-Man: Across the Spider-Verse",
+          "Indiana Jones and the Dial of Destiny",
+          "Transformers: Rise of the Beasts",
+          "The Marvels",
+          "Wish",
+          "Aquaman and the Lost Kingdom",
+          "The Little Mermaid"
+        ],
+        "actual_top10": [
+          "Barbie",
+          "The Super Mario Bros. Movie",
+          "Spider-Man: Across the Spider-Verse",
+          "Guardians of the Galaxy Vol. 3",
+          "Oppenheimer",
+          "The Little Mermaid",
+          "Wonka",
+          "Ant-Man and the Wasp: Quantumania",
+          "John Wick: Chapter 4",
+          "Sound of Freedom"
+        ]
+      }
+    },
+    "2024": {
+      "baseline": {
+        "train_max_year": 2023,
+        "n_eval": 171,
+        "top10_hits": 5,
+        "top10_recall": 0.5,
+        "ndcg_at_10": 0.5634485435438767,
+        "spearman": 0.8282727677451793,
+        "log_rmse": 1.0972143695500383,
+        "predicted_top10": [
+          "Despicable Me 4",
+          "Inside Out 2",
+          "Kung Fu Panda 4",
+          "Moana 2",
+          "Godzilla x Kong: The New Empire",
+          "Sonic the Hedgehog 3",
+          "Nosferatu",
+          "Kingdom of the Planet of the Apes",
+          "Dune: Part Two",
+          "Furiosa: A Mad Max Saga"
+        ],
+        "actual_top10": [
+          "Inside Out 2",
+          "Deadpool & Wolverine",
+          "Wicked",
+          "Moana 2",
+          "Despicable Me 4",
+          "Beetlejuice Beetlejuice",
+          "Dune: Part Two",
+          "Twisters",
+          "Mufasa: The Lion King",
+          "Sonic the Hedgehog 3"
+        ]
+      },
+      "new_model": {
+        "train_max_year": 2023,
+        "n_eval": 171,
+        "top10_hits": 5,
+        "top10_recall": 0.5,
+        "ndcg_at_10": 0.7117434445211446,
+        "spearman": 0.7691635696877261,
+        "log_rmse": 0.9240554852282504,
+        "predicted_top10": [
+          "Inside Out 2",
+          "Despicable Me 4",
+          "Moana 2",
+          "Kung Fu Panda 4",
+          "Furiosa: A Mad Max Saga",
+          "Venom: The Last Dance",
+          "Dune: Part Two",
+          "Godzilla x Kong: The New Empire",
+          "Deadpool & Wolverine",
+          "Harold and the Purple Crayon"
+        ],
+        "actual_top10": [
+          "Inside Out 2",
+          "Deadpool & Wolverine",
+          "Wicked",
+          "Moana 2",
+          "Despicable Me 4",
+          "Beetlejuice Beetlejuice",
+          "Dune: Part Two",
+          "Twisters",
+          "Mufasa: The Lion King",
+          "Sonic the Hedgehog 3"
+        ]
+      }
+    },
+    "2025": {
+      "baseline": {
+        "train_max_year": 2024,
+        "n_eval": 191,
+        "top10_hits": 5,
+        "top10_recall": 0.5,
+        "ndcg_at_10": 0.5393361935372534,
+        "spearman": 0.8376722237531,
+        "log_rmse": 1.0651399664787402,
+        "predicted_top10": [
+          "Avatar: Fire and Ash",
+          "Zootopia 2",
+          "Wicked: For Good",
+          "The Bad Guys 2",
+          "The SpongeBob Movie: Search for SquarePants",
+          "Jurassic World Rebirth",
+          "Superman",
+          "Elio",
+          "Mission: Impossible - The Final Reckoning",
+          "Predator: Badlands"
+        ],
+        "actual_top10": [
+          "A Minecraft Movie",
+          "Lilo & Stitch",
+          "Zootopia 2",
+          "Superman",
+          "Wicked: For Good",
+          "Jurassic World Rebirth",
+          "Avatar: Fire and Ash",
+          "Sinners",
+          "How to Train Your Dragon",
+          "Captain America: Brave New World"
+        ]
+      },
+      "new_model": {
+        "train_max_year": 2024,
+        "n_eval": 191,
+        "top10_hits": 7,
+        "top10_recall": 0.7,
+        "ndcg_at_10": 0.6426262613886956,
+        "spearman": 0.8360360980986498,
+        "log_rmse": 0.8571532947895132,
+        "predicted_top10": [
+          "Avatar: Fire and Ash",
+          "Zootopia 2",
+          "Wicked: For Good",
+          "Captain America: Brave New World",
+          "Elio",
+          "Jurassic World Rebirth",
+          "Thunderbolts*",
+          "The Bad Guys 2",
+          "Superman",
+          "A Minecraft Movie"
+        ],
+        "actual_top10": [
+          "A Minecraft Movie",
+          "Lilo & Stitch",
+          "Zootopia 2",
+          "Superman",
+          "Wicked: For Good",
+          "Jurassic World Rebirth",
+          "Avatar: Fire and Ash",
+          "Sinners",
+          "How to Train Your Dragon",
+          "Captain America: Brave New World"
+        ]
+      }
+    },
+    "2026": {
+      "baseline": {
+        "train_max_year": 2025,
+        "n_eval": 186,
+        "top10_hits": 3,
+        "top10_recall": 0.3,
+        "ndcg_at_10": 0.3889095677039278,
+        "spearman": 0.5438870991053154,
+        "log_rmse": 1.2006424609136384,
+        "predicted_top10": [
+          "Star Wars: The Mandalorian and Grogu",
+          "Avengers: Doomsday",
+          "Toy Story 5",
+          "Moana",
+          "Spider-Man: Brand New Day",
+          "Minions & Monsters",
+          "Supergirl",
+          "Hexed",
+          "Dune: Part Three",
+          "Hoppers"
+        ],
+        "actual_top10": [
+          "Spider-Man: Brand New Day",
+          "The Odyssey",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Avengers: Doomsday",
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ]
+      },
+      "new_model": {
+        "train_max_year": 2025,
+        "n_eval": 186,
+        "top10_hits": 4,
+        "top10_recall": 0.4,
+        "ndcg_at_10": 0.582280924285835,
+        "spearman": 0.5511173067150297,
+        "log_rmse": 1.2570416914289126,
+        "predicted_top10": [
+          "Avengers: Doomsday",
+          "Toy Story 5",
+          "Moana",
+          "Star Wars: The Mandalorian and Grogu",
+          "Dune: Part Three",
+          "Spider-Man: Brand New Day",
+          "Hexed",
+          "The Odyssey",
+          "Avengers Endgame: Encore",
+          "Cars"
+        ],
+        "actual_top10": [
+          "Spider-Man: Brand New Day",
+          "The Odyssey",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Avengers: Doomsday",
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "baseline": {
+      "mean_top10_hits": 4.25,
+      "mean_ndcg_at_10": 0.49531354744940354,
+      "mean_spearman": 0.7377465466551616,
+      "mean_log_rmse": 1.1578023920297644
+    },
+    "new_model": {
+      "mean_top10_hits": 5.0,
+      "mean_ndcg_at_10": 0.5991552792335161,
+      "mean_spearman": 0.7375072568409422,
+      "mean_log_rmse": 1.0275741894623265
+    }
+  },
+  "predictions_2027_top10": [
+    {
+      "rank": 1,
+      "title": "Avengers: Secret Wars",
+      "release_date": "2027-12-17",
+      "distributor": "Walt Disney Studios Motion Pictures",
+      "predicted_domestic_revenue": 608366004.0,
+      "score": 0.998182
+    },
+    {
+      "rank": 2,
+      "title": "Star Wars: Starfighter",
+      "release_date": "2027-05-28",
+      "distributor": "Walt Disney Studios Motion Pictures",
+      "predicted_domestic_revenue": 563125220.0,
+      "score": 0.984545
+    },
+    {
+      "rank": 3,
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "release_date": "2027-06-18",
+      "distributor": "Columbia Pictures",
+      "predicted_domestic_revenue": 330391614.0,
+      "score": 0.978182
+    },
+    {
+      "rank": 4,
+      "title": "Frozen III",
+      "release_date": "2027-11-24",
+      "distributor": "Walt Disney Studios Motion Pictures",
+      "predicted_domestic_revenue": 343487901.0,
+      "score": 0.975455
+    },
+    {
+      "rank": 5,
+      "title": "A Minecraft Movie: Squared",
+      "release_date": "2027-07-23",
+      "distributor": "Warner Bros.",
+      "predicted_domestic_revenue": 272040532.0,
+      "score": 0.96
+    },
+    {
+      "rank": 6,
+      "title": "How to Train Your Dragon 2",
+      "release_date": "2027-05-21",
+      "distributor": "Universal Pictures",
+      "predicted_domestic_revenue": 280591544.0,
+      "score": 0.949091
+    },
+    {
+      "rank": 7,
+      "title": "Sonic the Hedgehog 4",
+      "release_date": "2027-03-19",
+      "distributor": "Paramount Pictures",
+      "predicted_domestic_revenue": 248107219.0,
+      "score": 0.942727
+    },
+    {
+      "rank": 8,
+      "title": "Shrek 5",
+      "release_date": "2027-06-30",
+      "distributor": "Universal Pictures",
+      "predicted_domestic_revenue": 175718579.0,
+      "score": 0.924545
+    },
+    {
+      "rank": 9,
+      "title": "Godzilla x Kong: Supernova",
+      "release_date": "2027-03-26",
+      "distributor": "Warner Bros.",
+      "predicted_domestic_revenue": 179756743.0,
+      "score": 0.923636
+    },
+    {
+      "rank": 10,
+      "title": "Man of Tomorrow",
+      "release_date": "2027-07-09",
+      "distributor": "Warner Bros.",
+      "predicted_domestic_revenue": 157466360.0,
+      "score": 0.910909
+    }
+  ]
+}

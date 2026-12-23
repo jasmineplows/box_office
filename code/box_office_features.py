@@ -32,6 +32,7 @@ STUDIO_GROUPS = (
     ("amazon_mgm", ("amazon", "metro-goldwyn", "united artists")),
     ("netflix", ("netflix",)),
 )
+EVENT_DISTRIBUTORS = ("fathom", "trafalgar", "iconic events")
 MAJOR_STUDIOS = ("disney", "warner", "universal", "sony", "paramount")
 RAW_COLUMNS = ["title", "release_date", "distributor", "genres", "cast", "domestic_revenue"]
 SEQUEL_SUFFIX = re.compile(r"(\s+(\d+|ii|iii|iv|v|vi|vii|viii|ix|x))$|\bpart\s+(\d+|i+|one|two|three)\b", re.I)
@@ -55,9 +56,13 @@ def franchise_key(title: str) -> str:
     return re.sub(r"\s+", " ", stem)
 
 
+def is_event_distributor(distributors: pd.Series) -> pd.Series:
+    return distributors.fillna("").str.lower().str.contains("|".join(EVENT_DISTRIBUTORS))
+
+
 def load_history() -> pd.DataFrame:
     raw = pd.read_csv(DATA_DIR / "dataset_domestic_processed.csv")
-    raw = raw[raw["domestic_revenue"] > 0].copy()
+    raw = raw[(raw["domestic_revenue"] > 0) & ~is_event_distributor(raw["distributor"])].copy()
     raw["genres"] = raw["genre_names"].fillna("").map(
         lambda names: ",".join(GENRE_ALIASES.get(g, g) for g in names.split(",") if g)
     )
@@ -148,6 +153,14 @@ def studio_features(films: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def animation_features(films: pd.DataFrame) -> pd.DataFrame:
+    is_animation = films["genres"].str.contains("Animation")
+    out = pd.DataFrame(index=films.index)
+    for group in ("disney", "universal", "warner", "sony", "paramount"):
+        out[f"animation_{group}"] = (is_animation & (films["studio"] == group)).astype(int)
+    return out
+
+
 def top10_flags(films: pd.DataFrame) -> pd.Series:
     rank = films.groupby("year")["domestic_revenue"].rank(ascending=False, method="first")
     return (rank <= 10).astype(int)
@@ -233,6 +246,7 @@ def build_features(films: pd.DataFrame) -> pd.DataFrame:
     is_sequel = ((franchise["franchise_prior_count"] > 0) | (title["title_numbered_sequel"] == 1)).astype(int)
     parts = [
         calendar_features(films), genre_features(films), title, studio_features(films),
+        animation_features(films),
         franchise, studio, cast_features(films), competition_features(films, is_sequel),
         market_features(films, flags), is_sequel.rename("is_sequel").to_frame(),
     ]

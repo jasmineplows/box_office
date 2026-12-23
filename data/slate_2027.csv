@@ -1,7 +1,5 @@
 bom_release_id,title,release_date,distributor,scale,genres,cast,runtime_min
-rl3547234561,A Cop,2027-01-01,Rialto Pictures,Limited,"Crime,Thriller","Alain Delon, Richard Crenna, Catherine Deneuve, Riccardo Cucciolla",98.0
 rl3026026753,A Girl Unknown,2027-01-01,Greenwich Entertainment,Limited,Drama,"Gengxi Li, Cao Ruofan, Jiani Shen, Feng Zu",128.0
-rl3446309121,"Goodbye South, Goodbye",2027-01-01,Janus Films,Limited,"Crime,Drama","King Jieh-Wen, Kuei-Ying Hsu, Annie Shizuka Inoh, Jack Kao",124.0
 rl894206209,Nagi Notes,2027-01-01,Greenwich Entertainment,Limited,Drama,"Ken'ichi Matsuyama, Takako Matsu, Shizuka Ishibashi, Sawako Fujima",110.0
 rl3729490177,Pendulum,2027-01-01,Vertical Entertainment,Wide,"Horror,Mystery,Thriller","Jena Malone, Joseph Gordon-Levitt, Phoebe Dynevor, Norman Reedus",109.0
 rl2404352257,Artificial,2027-01-08,Neon,Wide,"Biography,Comedy,Drama,Thriller","Andrew Garfield, Monica Barbaro, Jason Schwartzman, Thaddea Graham",140.0
@@ -17,8 +15,6 @@ rl2270658817,River,2027-01-15,Universal Pictures,Wide,"Drama,Horror,Thriller","J
 rl861896961,Tangles,2027-01-15,Independenta Film,Limited,"Animation,Biography,Comedy,Drama","Seth Rogen, Julia Louis-Dreyfus, Bryan Cranston, Pamela Adlon",102.0
 rl1653768193,The Beekeeper 2,2027-01-15,Amazon MGM Studios,Wide,"Action,Crime,Thriller","Jason Statham, Pom Klementieff, Jeremy Irons, Adam Copeland",116.0
 rl2741534977,The Red Hangar,2027-01-15,Pragda,Limited,"Drama,History,Thriller","Nicolás Zárate, Boris Quercia, Marcial Tagle, Catalina Stuardo",82.0
-rl2774958337,Puella Magi Madoka Magica the Movie -Walpurgisnacht Rising-,2027-01-16,Fathom Events,Limited,"Action,Adventure,Animation,Drama,Fantasy,Horror,Mystery,Thriller","Kana Asumi, Emiri Kato, Eri Kitamura, Tomoyo Kurosawa",120.0
-rl4117332225,Ringu & Ju-On: The Grudge double feature,2027-01-21,Iconic Events Releasing,Limited,"Horror,Mystery","Nanako Matsushima, Miki Nakatani, Yûko Takeuchi, Hitomi Satô",188.0
 rl3932520705,A Long Winter,2027-01-22,MUBI,Limited,Drama,"Fred Hechinger, Ebon Moss-Bachrach, Kit Connor, Caitríona Balfe",117.0
 rl864976897,Air Bud Returns,2027-01-22,Cineverse Camera,Wide,"Comedy,Drama,Family,Sport","Brendan Fletcher, Tyler Labine, Tracy Ifeachor, Elijah Fox",91.0
 rl795115521,Animal Friends,2027-01-22,Sony Pictures Releasing,Wide,"Action,Adventure,Animation,Comedy,Crime","Jason Momoa, Ryan Reynolds, Aubrey Plaza, Ellie Bamber",
@@ -26,12 +22,9 @@ rl2371322113,Clarissa,2027-01-22,Neon,Wide,Drama,"Sophie Okonedo, Ayo Edebiri, D
 rl1901691137,Gods Don't Give Gifts,2027-01-22,-,Limited,"Animation,Horror,Sci-Fi","Richard Cotton, Sam Dale, Grimes, Ben Kersley",104.0
 rl3987505153,Lords of War,2027-01-22,Vertical Entertainment,Wide,"Action,Crime,Drama,Thriller,War","Nicolas Cage, Bill Skarsgård, Sylvia Hoeks, Laura Harrier",100.0
 rl458195201,The Third Parent,2027-01-22,Bleecker Street Media,Wide,"Horror,Sci-Fi,Thriller","Rob Lowe, Crispin Glover, Roselyn Sanchez, Bethany Milner",85.0
-rl2556854529,Unbroken: The Untold Story of Shen Yun,2027-01-28,Fathom Events,Limited,Documentary,"Jesse Browde, Levi Browde, Lucas Browde, Justin Butterfield",104.0
 rl3048636417,Drag,2027-01-29,Briarcliff Entertainment,Wide,"Comedy,Crime,Horror,Thriller","Lizzy Caplan, John Stamos, Lucy DeVito, Christine Ko",86.0
 rl4100555009,Out of a Flood,2027-01-29,-,Limited,Documentary,,
 rl3160178945,Slayground,2027-01-29,A24,Wide,"Action,Crime,Horror,Mystery,Thriller","Stephen Root, Young Mazino, Imogen Poots, James Badge Dale",130.0
-rl4201611521,The Master and Margarita,2027-01-29,Luminosity Entertainment,Limited,"Drama,Fantasy,Horror,Romance,Thriller","August Diehl, Yulia Snigir, Evgeniy Tsyganov, Claes Bang",156.0
-rl2992406785,The Prestige,2027-01-29,Walt Disney Studios Motion Pictures,Limited,"Drama,Mystery,Sci-Fi,Thriller","Christian Bale, Hugh Jackman, Scarlett Johansson, Michael Caine",130.0
 rl529629185,The Rescue,2027-01-29,Paramount Pictures,Wide,"Action,Drama,Thriller,Western","Hassie Harrison, Brandon Sklenar, Branton Box, Tim Blake Nelson",
 rl275480833,Visitation,2027-01-29,Lionsgate,Limited,"Horror,Thriller","Olivia Cooke, Olivia Williams, Alfie Allen, Stephen Rea",
 rl3427696897,Witch on the Holy Night,2027-01-29,Crunchyroll,Wide,"Action,Animation,Drama,Fantasy,Mystery","A.J. Beckles, Dawn M. Bennett, Kana Hanazawa, Kai Jordan",125.0
@@ -54,7 +47,6 @@ rl1389920257,Star Wars: Episode IV - A New Hope,2027-02-19,Walt Disney Studios M
 rl3899228417,The Mark,2027-02-19,The Avenue Entertainment,Limited,"Action,Comedy,Thriller","Jessica Alba, Tom Hopper, Elsa Pataky, Angus Sampson",
 rl3520692225,K-Pop: The Debut,2027-02-26,Paramount Pictures,Wide,"Comedy,Drama,Music","Tony Revolori, Yim Si-wan, Ji-young Yoo, Eric Nam",
 rl3197927425,Live Like That,2027-02-26,Sony Pictures Releasing,Wide,"Biography,Crime,Drama","Roselyn Sanchez, Esai Morales, Jobie James, Richard Cabral",
-rl3043262721,The Flood: End of Mankind,2027-02-26,Iconic Events Releasing,Limited,"Biography,History,Thriller","Kevin Sorbo, Sam Sorbo, Amanda Schoonover, Aaron Groben",94.0
 rl3282272257,The Revenge of La Llorona,2027-02-26,New Line Cinema,Wide,Horror,"Jay Hernandez, Monica Raymund, Raymond Cruz, Acston Luca Porto",
 rl469467905,Gatto,2027-03-05,Walt Disney Studios Motion Pictures,Wide,"Adventure,Animation,Comedy,Crime,Family","Jamie Demetriou, John Turturro, Mark Ruffalo, Jason Schwartzman",98.0
 rl2825158913,Loving Dory,2027-03-05,Walt Disney Studios Motion Pictures,Limited,"Animation,Short","Lila Liu, Ellen DeGeneres",

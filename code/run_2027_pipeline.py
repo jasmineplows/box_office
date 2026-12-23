@@ -25,8 +25,9 @@ MODEL_DESCRIPTION = (
     "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, "
     "LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, "
     "distributor, cast, calendar, genre, release-window competition and prior-year market features. "
-    "Pandemic years 2020-2021 are down-weighted to 0.3. Scores are blended by within-slate rank "
-    "percentile; predicted revenue is expm1 of the mean regressor log prediction."
+    "Pandemic years 2020-2021 are down-weighted to 0.3. The ranking score is the standardized mean "
+    "regressor log prediction plus 0.5 times the standardized ranker score; predicted revenue is "
+    "expm1 of the mean regressor log prediction."
 )
 BASELINE_DESCRIPTION = (
     "Last year's XGBoost regressor on log1p domestic revenue (n_estimators=300, max_depth=4, "

@@ -1,6 +1,6 @@
 """Fetch 2026 US domestic actuals and the 2027 release slate from Box Office Mojo.
 
-Writes data/bom_2026_actuals.csv and data/slate_2027.csv. Release dates come from
+Writes data/bom_2026_actuals.csv and data/slate_2027.csv. Re-releases (BOM's "Re-release" tag) and event-cinema distributors are excluded. Release dates come from
 the BOM release calendar, which carries full dates, genres, cast and scale; the
 yearly chart supplies the domestic gross and is joined on the BOM release id.
 """
@@ -16,19 +16,26 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+from box_office_features import is_event_distributor
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 BASE_URL = "https://www.boxofficemojo.com"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; box-office-research)"}
 REQUEST_PAUSE_SECONDS = 1.0
+MAX_ATTEMPTS = 4
 RELEASE_ID = re.compile(r"/release/(rl\d+)")
 RUNTIME = re.compile(r"(?:(\d+) hr)?\s*(?:(\d+) min)?$")
 
 
 def get_html(url: str) -> str:
-    response = requests.get(url, headers=HEADERS, timeout=30)
-    response.raise_for_status()
-    time.sleep(REQUEST_PAUSE_SECONDS)
-    return response.text
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        response = requests.get(url, headers=HEADERS, timeout=30)
+        if response.ok:
+            time.sleep(REQUEST_PAUSE_SECONDS)
+            return response.text
+        if attempt == MAX_ATTEMPTS:
+            response.raise_for_status()
+        time.sleep(REQUEST_PAUSE_SECONDS * 2**attempt)
 
 
 def parse_runtime_minutes(text: str) -> float:
@@ -71,6 +78,7 @@ def parse_calendar_page(html: str) -> list[dict]:
                 "genres": ",".join(genres),
                 "cast": cast,
                 "runtime_min": runtime,
+                "is_rerelease": "Re-release" in details.get_text(),
             }
         )
     return rows
@@ -83,8 +91,8 @@ def fetch_calendar(year: int) -> pd.DataFrame:
         rows.extend(parse_calendar_page(html))
     calendar = pd.DataFrame(rows).drop_duplicates("bom_release_id")
     in_year = calendar["release_date"].str.startswith(f"{year}-")
-    not_rerelease = ~calendar["title"].str.contains("Re-release", case=False)
-    return calendar[in_year & not_rerelease].reset_index(drop=True)
+    keep = in_year & ~calendar["is_rerelease"] & ~is_event_distributor(calendar["distributor"])
+    return calendar[keep].drop(columns="is_rerelease").reset_index(drop=True)
 
 
 def fetch_year_chart(year: int) -> pd.DataFrame:

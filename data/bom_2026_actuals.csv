@@ -47,7 +47,6 @@ rl2970583041,Reminders of Him,2026-03-13,Universal Pictures,Wide,"Drama,Romance"
 rl1676574721,The Drama,2026-04-03,A24,Wide,"Comedy,Drama,Romance","Zendaya, Robert Pattinson, Alana Haim, Mamoudou Athie",105.0,50,48102144,3151.0
 rl1027834113,Primetime,2026-09-25,A24,Wide,"Biography,Comedy,Crime,Drama,Thriller","Robert Pattinson, Merritt Wever, Skyler Gisondo, Matthew Maher",109.0,51,47107762,2894.0
 rl1436123137,Young Washington,2026-07-03,Angel,Wide,"Action,Adventure,Biography,History,War","William Franklyn-Miller, Mary-Louise Parker, Leo Hanna, Mia Rodgers",121.0,52,47075084,2771.0
-rl1250000897,Avengers Endgame: Encore,2026-09-25,Walt Disney Studios Motion Pictures,Wide,"Action,Adventure,Sci-Fi","Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth",186.0,53,40098864,3060.0
 rl1161789441,Forgotten Island,2026-09-25,Universal Pictures,Wide,"Action,Adventure,Animation,Comedy,Family,Fantasy,Music,Mystery","H.E.R., Liza Soberano, Dave Franco, Jenny Slate",109.0,54,37807535,3555.0
 rl797671425,Crime 101,2026-02-13,Amazon MGM Studios,Wide,"Crime,Drama,Thriller","Chris Hemsworth, Mark Ruffalo, Barry Keoghan, Peter Banifaz",140.0,55,36588336,3161.0
 rl2056355841,I Play Rocky,2026-11-06,Amazon MGM Studios,Limited,"Biography,Comedy,Drama,Sport","Anthony Ippolito, AnnaSophia Robb, P.J. Byrne, Toby Kebbell",128.0,56,33584265,2711.0
@@ -95,7 +94,6 @@ rl2951446529,Shelter,2026-01-30,Black Bear,Wide,"Action,Adventure,Thriller","Jas
 rl1985511425,The Bride!,2026-03-06,IMAX,Wide,"Drama,Horror,Romance,Sci-Fi","Jessie Buckley, Christian Bale, Annette Bening, Penélope Cruz",126.0,103,12744025,3304.0
 rl1480753409,Hershey,2026-11-25,Angel,Wide,"Biography,Drama,History,Romance","Finn Wittrock, Alexandra Daddario, Alan Ruck, Richard Kind",108.0,104,11684740,2275.0
 rl433750017,One Night Only,2026-08-07,Universal Pictures,Wide,"Comedy,Romance","Callum Turner, Tyonne Chambers, Grace Dumdaw, Duncan Jui",102.0,105,11506280,3012.0
-rl3175645441,Cars,2026-09-04,Walt Disney Studios Motion Pictures,Limited,"Adventure,Animation,Comedy,Family,Sport","Owen Wilson, Bonnie Hunt, Paul Newman, Larry the Cable Guy",116.0,106,11076228,2900.0
 rl3572334593,They Will Kill You,2026-03-27,Warner Bros.,Wide,"Action,Comedy,Horror,Thriller","Zazie Beetz, Patricia Arquette, Myha'la, Paterson Joseph",94.0,107,10882152,2778.0
 rl3183378433,Club Kid,2026-11-06,A24,Limited,"Comedy,Drama","Jordan Firstman, Cara Delevingne, Kirby Howell-Baptiste, Colleen Camp",121.0,108,10642051,1087.0
 rl1488224257,How to Rob a Bank,2026-11-13,Amazon MGM Studios,Wide,"Action,Comedy,Crime,Drama,Thriller","Nicholas Hoult, Zoë Kravitz, Pete Davidson, John C. Reilly",121.0,109,10044551,2810.0
@@ -115,11 +113,9 @@ rl93749249,Leviticus,2026-06-19,Neon,Wide,"Horror,Romance,Sci-Fi,Thriller","Tyal
 rl391086337,The Further Mis-Adventures of Cliff Booth,2026-11-25,Netflix,Limited,"Action,Comedy,Crime,Drama,Thriller","Brad Pitt, Elizabeth Debicki, Scott Caan, Yahya Abdul-Mateen II",143.0,124,7191923,252.0
 rl1334345729,Spa Weekend,2026-08-21,Black Bear,Wide,Comedy,"Leslie Mann, Isla Fisher, Michelle Buteau, Anna Faris",97.0,125,7016616,2009.0
 rl2425651201,Teenage Sex and Death at Camp Miasma,2026-08-07,MUBI,Limited,"Comedy,Drama,Horror,Romance,Thriller","Jack Haven, Hannah Einbinder, Jasmin Savoy Brown, Aren Buchholz",112.0,126,6844134,1036.0
-rl78348289,Top Gun/Top Gun: Maverick,2026-05-13,Paramount Pictures,Wide,"Action,Drama","Tom Cruise, Tim Robbins, Kelly McGillis, Val Kilmer",239.0,127,6528326,2295.0
 rl2644869121,The Uprising,2026-09-11,Focus Features,Wide,"Action,Drama,History,War","Andrew Garfield, Jamie Bell, Stephen Dillane, Tom Hollander",128.0,128,6513180,2069.0
 rl1134329857,The Furious,2026-06-12,Lionsgate,Wide,"Action,Crime,Thriller","Miao Xie, Joe Taslim, Enyou Yang, Brian Le",113.0,129,6502610,1251.0
 rl1958641665,Behemoth!,2026-12-04,Walt Disney Studios Motion Pictures,Wide,"Drama,Music","Pedro Pascal, Erik Griffin, Michael Valerio, Jacqueline Brand",127.0,130,6251014,2160.0
-rl871530497,The Lord of the Rings: The Fellowship of the Ring,2026-01-16,-,Wide,"Adventure,Drama,Fantasy","Elijah Wood, Ian McKellen, Orlando Bloom, Sean Bean",178.0,132,5940331,1674.0
 rl4005134337,Paper Tiger,2026-11-13,Neon,Limited,"Crime,Drama,Thriller","Adam Driver, Scarlett Johansson, Miles Teller, Gavin Goudey",114.0,133,5850861,1322.0
 rl3210838017,In the Grey,2026-05-15,Black Bear,Wide,"Action,Crime,Thriller","Henry Cavill, Jake Gyllenhaal, Eiza González, Carlos Bardem",98.0,134,5723890,2018.0
 rl528646145,Animal Farm,2026-05-01,Angel,Wide,"Adventure,Animation,Comedy,Drama,Family,Fantasy,Mystery","Seth Rogen, Gaten Matarazzo, Steve Buscemi, Glenn Close",95.0,135,5588982,2600.0
@@ -133,55 +129,39 @@ rl3594617089,The Brink of War,2026-08-14,Angel,Wide,"Drama,History,Thriller,War"
 rl2930278401,Fall 2: Deadpoint,2026-09-02,Lionsgate,Wide,"Adventure,Drama,Thriller","Harriet Slater, Arsema Thomas, Tom Brittney, Virginia Gardner",98.0,143,5044421,1704.0
 rl383418369,Is God Is,2026-05-15,Amazon MGM Studios,Wide,"Drama,Mystery,Thriller,Western","Kara Young, Mallori Johnson, Vivica A. Fox, Sterling K. Brown",100.0,144,4945741,1510.0
 rl1973518337,Six: The Musical Live!,2026-08-14,Focus Features,Wide,Musical,"Aimie Atkinson, Alexia McIntosh, Millie O’Connell, Natalie Paris",81.0,145,4683000,1462.0
-rl793739521,Akira,2026-09-04,N/A,Limited,"Action,Animation,Drama,Fantasy,Sci-Fi","Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Tessyo Genda",124.0,146,4651783,787.0
 rl2672460033,La bola negra,2026-10-16,Netflix,Limited,"Drama,History,Romance,War","Guitarricadelafuente, Lorenzo Zurzolo, Javier Butler, Teo Lucadamo",159.0,147,4558358,473.0
 rl1233682433,Tuner,2026-05-22,Black Bear,Limited,"Crime,Drama,Music,Thriller","Leo Woodall, Dustin Hoffman, Alisen Richmond-Peck, Ellyn Jameson",107.0,148,4511186,504.0
-rl458326273,HYBE Cine Fest 2026,2026-10-24,Trafalgar Releasing,Limited,"Documentary,Horror,Music",BTS,750.0,149,4500000,
-rl1941929985,Katseye: Wild Hearts,2026-08-12,Trafalgar Releasing,Limited,"Documentary,Music","Daniela Avanzini, Manon Bannerman, Katseye, Sophia Laforteza",80.0,150,4629744,754.0
-rl3444146433,The Fast and the Furious,2026-08-21,Universal Pictures,Wide,"Action,Crime,Thriller","Vin Diesel, Paul Walker, Michelle Rodriguez, Jordana Brewster",106.0,151,4427900,1561.0
 rl3226239233,Jailer 2,2026-10-15,-,Limited,"Action,Comedy,Crime,Drama,Thriller","Rajinikanth, Mohanlal, Shivarajkumar, Jackie Shroff",175.0,152,7200000,420.0
-rl1136099329,The Devils,2026-10-16,-,Limited,"Biography,Drama,History","Vanessa Redgrave, Oliver Reed, Dudley Sutton, Max Adrian",111.0,153,4385240,350.0
 rl2141618177,Deep Water,2026-05-01,Magenta Light Studios,Wide,"Action,Drama,Horror,Thriller","Aaron Eckhart, Ben Kingsley, Angus Sampson, Lucy Barrett",106.0,154,4346226,1675.0
-rl2542370817,Twenty One Pilots: More Than We Ever Imagined,2026-02-26,Trafalgar Releasing,Limited,"Documentary,Music","Joshua Dun, Tyler Joseph, Tyler Shapard, Twenty One Pilots",119.0,155,4300000,833.0
 rl190021889,The Transformers: The Movie,2026-09-17,-,Limited,"Action,Adventure,Animation,Family,Sci-Fi","Orson Welles, Robert Stack, Leonard Nimoy, Norman Alden",85.0,156,4156531,1454.0
-rl921862145,The Lord of the Rings: The Two Towers,2026-01-17,-,Wide,"Adventure,Drama,Fantasy","Elijah Wood, Ian McKellen, Viggo Mortensen, Orlando Bloom",179.0,157,4093642,1655.0
 rl2565570561,Nirvanna the Band the Show the Movie,2026-02-13,Neon,Limited,"Adventure,Comedy,Sci-Fi","Matt Johnson, Jay McCarrol, Ben Petrie, Ethan Eng",100.0,158,4044418,384.0
 rl2706800897,Drishyam: The Conclusion,2026-10-02,-,Limited,"Crime,Drama,Mystery,Thriller","Ajay Devgn, Tabu, Shriya Saran, Rajat Kapoor",150.0,159,5452123,541.0
 rl715030529,Stop! That! Train!,2026-06-12,Bleecker Street Media,Wide,"Action,Comedy","Brock Hayhoe, Paul Scheer, Symone, Joel McHale",90.0,160,4027857,1161.0
-rl703758337,The Lord of the Rings: The Return of the King,2026-01-18,-,Wide,"Adventure,Drama,Fantasy","Elijah Wood, Viggo Mortensen, Ian McKellen, Orlando Bloom",201.0,161,3971340,1655.0
 rl2789441793,Elsinore,2026-11-20,Focus Features,Limited,"Biography,Drama","Andrew Scott, Olivia Colman, Billie Piper, Johnny Flynn",111.0,162,3933910,974.0
 rl1195868417,Angel and the Badman,2026-10-09,Angel,Wide,"Action,Adventure,Romance,Western","Zachary Levi, Meg Fraser, Tommy Lee Jones, Neal McDonough",98.0,163,3932762,2263.0
 rl1845329921,The Moment,2026-01-30,A24,Limited,"Comedy,Drama,Thriller","Charli XCX, Francesca Faridany, Errol Barnett, Rachel Sennott",103.0,164,3925376,1119.0
 rl1106214913,Pillion,2026-02-06,A24,Limited,"Comedy,Drama,Romance","Harry Melling, Alexander Skarsgård, Douglas Hodge, Lesley Sharp",106.0,165,3852823,369.0
-rl2460844033,BTS World Tour 'Arirang' in Busan: Live Viewing,2026-06-13,Trafalgar Releasing,Limited,"Documentary,Music","BTS, j-hope, Jimin, Jin",195.0,166,3800000,1005.0
 rl2274721793,2026 Oscar Nominated Short Films,2026-02-20,Roadside Attractions,Limited,,Taika Waititi,345.0,167,3754480,391.0
 rl3147857921,Exit 8,2026-04-10,Neon,Limited,"Action,Adventure,Horror,Mystery,Thriller","Kazunari Ninomiya, Yamato Kochi, Naru Asanuma, Kotone Hanase",95.0,168,3735090,510.0
 rl2491842561,We Bury the Dead,2026-01-02,Vertical Entertainment,Wide,"Horror,Thriller","Daisy Ridley, Brenton Thwaites, Mark Coles Smith, Matt Whelan",95.0,169,3711918,1172.0
-rl4049109249,Stray Kids World Tour 'Run It' Live Viewing,2026-11-07,Trafalgar Releasing,Limited,"Documentary,Music","Bang Chan, Seo Changbin, Hwang Hyun-jin, Yang Jeong-in",195.0,170,3700000,917.0
 rl2998304769,Your Mother Your Mother Your Mother,2026-09-25,Orion Pictures,Limited,"Action,Crime,Drama,Thriller","Mahershala Ali, John Cho, Giancarlo Esposito, Abubakr Ali",112.0,171,3645177,824.0
-rl1801945345,Project Hail Mary,2026-12-11,N/A,Wide,"Adventure,Comedy,Sci-Fi","Ryan Gosling, Sandra Hüller, James Ortiz, Lionel Boyce",156.0,172,3367648,1573.0
 rl1907458049,Onslaught,2026-09-04,A24,Wide,"Action,Horror,Sci-Fi,Thriller","Adria Arjona, Dan Stevens, Eric Wareheim, Reginald VelJohnson",92.0,173,3286271,1918.0
 rl2493153281,Shaun the Sheep: The Beast of Mossy Bottom,2026-09-18,GKIDS,Wide,"Adventure,Animation,Comedy,Family,Fantasy,Horror","Justin Fletcher, John Sparkes, Nina Sosanya, Kate Harbour",81.0,174,3169645,2183.0
 rl2655682817,George Michael: The Faith Tour,2026-12-11,Bleecker Street Media,Wide,"Documentary,Music",George Michael,114.0,175,3029953,1347.0
 rl378634241,Bendito Corazon,2026-02-06,-,Limited,"Drama,History","Lisset, Salvador Zerboni, Omar Jauregui, Frank Rodríguez",86.0,176,2997508,455.0
 rl2494988289,BLEACH: Thousand-Year Blood War - The Calamity,2026-06-26,-,Limited,"Action,Animation,Fantasy","Fumiko Orikasa, Masakazu Morita, Show Hayami, Kentarô Itô",80.0,177,4272307,943.0
 rl585400321,The Pout-Pout Fish,2026-03-20,Viva Pictures,Wide,"Adventure,Animation,Comedy,Family,Fantasy","Grant Denyer, Nadine Bates, Nick Offerman, Christopher James Baker",92.0,178,2925502,1854.0
-rl933134337,Ice Cream Man,2026-08-07,Iconic Events Releasing,Wide,"Comedy,Horror,Thriller","Kiori Mirza Waldman, Carina Battrick, Charlie Zeltzer, Ivano DiCaro",86.0,179,3174200,1671.0
-rl290554113,BTS World Tour 'Arirang' in São Paulo: Live Viewing,2026-10-30,Trafalgar Releasing,Limited,"Documentary,Music",BTS,195.0,180,2800000,
 rl3330441217,Girls Like Girls,2026-06-19,Focus Features,Limited,"Drama,Romance","Maya da Costa, Myra Molloy, Zach Braff, Levon Hawke",95.0,181,2735660,511.0
 rl2605023489,The History of Concrete,2026-09-18,-,Limited,"Comedy,Documentary,History","Timothée Chalamet, Nathan Fielder, Michael Imperioli, Tim Robinson",101.0,182,2727121,172.0
 rl3795878145,Motor City,2026-07-24,IFC Films,Wide,"Action,Crime,Drama,Mystery,Thriller","Alan Ritchson, Ben Foster, Shailene Woodley, Lionel Boyce",103.0,183,2713586,1600.0
 rl1245872385,Your Name.,2026-08-14,GKIDS,Wide,"Animation,Drama,Fantasy,Romance","Ryūnosuke Kamiki, Mone Kamishiraishi, Ryō Narita, Aoi Yûki",106.0,184,2703691,675.0
-rl3533012993,Kiki's Delivery Service,2026-03-13,GKIDS,Limited,"Animation,Family,Fantasy","Minami Takayama, Rei Sakuma, Mieko Nobusawa, Keiko Toda",103.0,185,2697212,388.0
 rl3744628737,Clika,2026-01-23,Columbia Pictures,Limited,"Drama,Music","Jay Dee, Daniel 'Doknow' Lopez, Uziel Pantoja Delgado, Pao Villalobos",82.0,187,2644377,540.0
 rl3623059457,Power Ballad,2026-05-29,Lionsgate,Limited,"Comedy,Drama,Music,Musical","Paul Rudd, Nick Jonas, Peter McDonald, Rory Keenan",98.0,188,2612490,1275.0
 rl2072936449,Faces of Death,2026-04-10,IFC Films,Wide,Horror,"Barbie Ferreira, Dacre Montgomery, Josie Totah, Aaron Holliday",97.0,189,2609598,1600.0
 rl1837858817,Mother Mary,2026-04-17,A24,Limited,"Drama,Music,Thriller","Anne Hathaway, Michaela Coel, Hunter Schafer, Sian Clifford",111.0,190,2565507,1103.0
 rl3369435137,Psycho Killer,2026-02-20,20th Century Studios,Wide,"Crime,Drama,Horror,Thriller","Georgina Campbell, James Preston Rogers, Malcolm McDowell, Logan Miller",91.0,191,2555070,1100.0
-rl2895282177,BTS World Tour 'Arirang' in Goyang: Live Viewing,2026-04-11,Trafalgar Releasing,Wide,"Documentary,Music","BTS, j-hope, Jimin, Jin",180.0,193,2440000,1189.0
 rl3031138305,The Magic Faraway Tree,2026-08-21,Vertical Entertainment,Wide,"Adventure,Family,Fantasy","Andrew Garfield, Claire Foy, Nonso Anozie, Sonny Meo",110.0,194,2391837,1611.0
 rl3259007233,Everest: The Other Side,2026-10-30,Walt Disney Studios Motion Pictures,Limited,"Documentary,Sport","Jimmy Chin, Hilaree Nelson, Jim Morrison, Elizabeth Chai Vasarhelyi",115.0,195,2391221,515.0
 rl3629613313,Pan's Labyrinth,2026-10-09,-,Limited,"Drama,Fantasy,War","Ivana Baquero, Ariadna Gil, Sergi López, Maribel Verdú",118.0,197,2326013,1168.0
 rl2257813505,Forbidden Fruits,2026-03-27,IFC Films,Wide,"Comedy,Horror","Lili Reinhart, Jordan Duarte, Victoria Pedretti, Alexandra Shipp",103.0,198,2322616,1525.0
-rl677609729,The Nightmare Before Christmas,2026-10-02,Walt Disney Studios Motion Pictures,Limited,"Adventure,Animation,Family,Fantasy,Musical","Danny Elfman, Chris Sarandon, Catherine O'Hara, William Hickey",76.0,199,2319266,479.0
 rl347504641,The Weight,2026-09-18,Vertical Entertainment,Wide,"Action,Adventure,Crime,Drama,Thriller,Western","Ethan Hawke, Russell Crowe, Julia Jones, Austin Amelio",113.0,200,2301059,1504.0

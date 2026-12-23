@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from catboost import CatBoostRegressor
 from lightgbm import LGBMRanker, LGBMRegressor
-from scipy.stats import rankdata, spearmanr
+from scipy.stats import spearmanr
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
@@ -17,9 +17,9 @@ SEED = 42
 TOP_K = 10
 PANDEMIC_WEIGHT = 0.3
 RANK_LABEL_LEVELS = 31
-ENSEMBLE_WEIGHTS = {"ranker": 2.0, "catboost": 1.0, "lightgbm": 1.0, "xgboost": 1.0, "ridge": 0.5}
+RANKER_WEIGHT = 0.5
 NEW_ONLY_FEATURES = (
-    "distributor_prior_", "competition_", "prior_year_top10_mean_log", "franchise_prior_top10_rate",
+    "distributor_prior_", "competition_", "animation_", "prior_year_top10_mean_log", "franchise_prior_top10_rate",
     "franchise_prior_recent_mean_log", "cast_prior_max_log", "cast_prior_films",
 )
 
@@ -44,6 +44,10 @@ def fit_baseline(X: pd.DataFrame, y: pd.Series, weights: np.ndarray):
 def rank_labels(revenue: pd.Series, years: pd.Series) -> np.ndarray:
     rank = revenue.groupby(years).rank(ascending=False, method="first")
     return np.clip(RANK_LABEL_LEVELS - rank, 0, RANK_LABEL_LEVELS - 1).astype(int).to_numpy()
+
+
+def standardize(values: np.ndarray) -> np.ndarray:
+    return (values - values.mean()) / values.std()
 
 
 def fit_ensemble(X: pd.DataFrame, y: pd.Series, years: pd.Series, weights: np.ndarray):
@@ -79,9 +83,7 @@ def fit_ensemble(X: pd.DataFrame, y: pd.Series, years: pd.Series, weights: np.nd
         return np.mean([m.predict(X_new) for m in regressors.values()], axis=0)
 
     def score(X_new: pd.DataFrame) -> np.ndarray:
-        components = {"ranker": ranker.predict(X_new)} | {n: m.predict(X_new) for n, m in regressors.items()}
-        total = sum(ENSEMBLE_WEIGHTS[n] * (rankdata(p) / len(p)) for n, p in components.items())
-        return total / sum(ENSEMBLE_WEIGHTS.values())
+        return standardize(log_revenue(X_new)) + RANKER_WEIGHT * standardize(ranker.predict(X_new))
 
     return score, log_revenue
 

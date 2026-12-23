@@ -11,6 +11,8 @@ never printed or written anywhere.
 from __future__ import annotations
 
 import os
+import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -22,12 +24,16 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 ENV_FILE = Path(os.environ.get("TMDB_ENV_FILE", "/workspace/team/unprompted-writer/box-office-2027/.tmdb_env"))
 OUT = DATA_DIR / "tmdb_metadata_cache.csv"
 BASE = "https://api.themoviedb.org/3"
-WORKERS = 10
+WORKERS = 10  # full rebuild
+BACKFILL_WORKERS = 15  # incremental backfill
 MAX_CAST = 8
+NEW_FIELDS = ["certification", "overview", "tagline"]
+CERTIFICATIONS = {"G": "G", "PG": "PG", "PG-13": "PG-13", "R": "R", "NC-17": "NC-17"}
 COLUMNS = [
     "tmdb_id", "title", "release_year", "collection_id", "collection_name", "director_ids",
     "director_names", "cast_ids", "cast_names", "production_company_ids",
     "production_company_names", "budget", "runtime", "original_language", "genres", "keywords",
+    *NEW_FIELDS,
 ]
 
 
@@ -63,6 +69,32 @@ def get(path: str, params: dict | None = None) -> dict | None:
     return None
 
 
+def clean_text(value: object) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def us_certification(release_dates: dict | None) -> str:
+    """US theatrical (type 3) certification, else any non-empty US one; normalized to MPAA ratings."""
+    for entry in (release_dates or {}).get("results", []):
+        if entry.get("iso_3166_1") != "US":
+            continue
+        releases = entry.get("release_dates") or []
+        ordered = [r for r in releases if r.get("type") == 3] + [r for r in releases if r.get("type") != 3]
+        for release in ordered:
+            cert = str(release.get("certification") or "").strip().upper()
+            if cert in CERTIFICATIONS:
+                return CERTIFICATIONS[cert]
+    return ""
+
+
+def new_fields(detail: dict) -> dict:
+    return {
+        "certification": us_certification(detail.get("release_dates")),
+        "overview": clean_text(detail.get("overview")),
+        "tagline": clean_text(detail.get("tagline")),
+    }
+
+
 def search(title: str, year: int) -> int | None:
     for params in ({"query": title, "year": year}, {"query": title}):
         data = get("/search/movie", params)
@@ -91,6 +123,7 @@ def flatten(detail: dict, title: str, year: int) -> dict:
         "budget": detail.get("budget"), "runtime": detail.get("runtime"),
         "original_language": detail.get("original_language"),
         "genres": join(detail.get("genres") or [], "name"), "keywords": join(keywords, "name"),
+        **new_fields(detail),
     }
 
 
@@ -100,7 +133,7 @@ def enrich(job: tuple[str, int, int | None]) -> dict | None:
         tmdb_id = search(title, year)
     if tmdb_id is None:
         return None
-    detail = get(f"/movie/{int(tmdb_id)}", {"append_to_response": "credits,keywords"})
+    detail = get(f"/movie/{int(tmdb_id)}", {"append_to_response": "credits,keywords,release_dates"})
     return flatten(detail, title, year) if detail else None
 
 
@@ -115,9 +148,37 @@ def build_jobs() -> list[tuple[str, int, int | None]]:
     return jobs
 
 
+def fetch_new_fields(tmdb_id: int) -> dict | None:
+    detail = get(f"/movie/{int(tmdb_id)}", {"append_to_response": "release_dates"})
+    return new_fields(detail) if detail else None
+
+
+def backfill() -> None:
+    """Fetch only certification/overview/tagline for existing cache rows; all other cells are kept."""
+    cache = pd.read_csv(OUT, keep_default_na=False, dtype=str)
+    for col in NEW_FIELDS:
+        if col not in cache.columns:
+            cache[col] = pd.NA
+    # Never-fetched cells are NA; legitimately empty values are stored as "" and not refetched.
+    missing = cache[cache[NEW_FIELDS].isna().any(axis=1)]
+    ids = sorted({int(i) for i in missing["tmdb_id"]})
+    with ThreadPoolExecutor(max_workers=BACKFILL_WORKERS) as pool:
+        fetched = dict(zip(ids, pool.map(fetch_new_fields, ids)))
+    for col in NEW_FIELDS:
+        cache[col] = [
+            fetched[int(i)][col] if fetched.get(int(i)) else v
+            for i, v in zip(cache["tmdb_id"], cache[col])
+        ]
+    cache.to_csv(OUT, index=False)
+    failed = sum(1 for v in fetched.values() if v is None)
+    print(f"backfilled {len(ids) - failed} of {len(ids)} ids ({len(cache)} rows); {failed} failed")
+
+
 def main() -> None:
     SESSION.headers["Authorization"] = f"Bearer {read_token()}"
     SESSION.headers["accept"] = "application/json"
+    if "--full" not in sys.argv[1:] and OUT.exists():
+        return backfill()
     jobs = build_jobs()
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         rows = [r for r in pool.map(enrich, jobs) if r]

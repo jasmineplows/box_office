@@ -82,17 +82,39 @@ def load_slate_2027() -> pd.DataFrame:
     return slate[RAW_COLUMNS]
 
 
-def load_all_films() -> pd.DataFrame:
+def load_all_films(resolve_missing_distributors: bool = True) -> pd.DataFrame:
     films = pd.concat([load_history(), load_2026_actuals(), load_slate_2027()], ignore_index=True)
     films["release_date"] = pd.to_datetime(films["release_date"])
     films["year"] = films["release_date"].dt.year
     films["distributor"] = films["distributor"].fillna("-")
     films["genres"] = films["genres"].fillna("")
     films["cast"] = films["cast"].fillna("")
-    films["studio"] = films["distributor"].map(studio_group)
     films["franchise"] = films["title"].map(franchise_key)
     films["log_revenue"] = np.log1p(films["domestic_revenue"])
-    return attach_tmdb(films.reset_index(drop=True))
+    films = attach_tmdb(films.reset_index(drop=True))
+    if resolve_missing_distributors:
+        films["distributor"] = resolve_distributors(films)
+    films["studio"] = films["distributor"].map(studio_group)
+    return films
+
+
+BLANK_DISTRIBUTORS = {"", "-", "—", "nan", "none", "n/a", "unknown"}
+
+
+def resolve_distributors(films: pd.DataFrame) -> pd.Series:
+    """Fill blank BOM distributors with the primary TMDB production company.
+
+    The first listed company belonging to a known studio group wins (e.g. Columbia Pictures ->
+    sony group), otherwise the first listed company. Rows without TMDB companies stay "-".
+    """
+    def primary(names: object) -> str | None:
+        companies = [c.strip() for c in str(names).split("|") if c.strip()] if pd.notna(names) else []
+        known = [c for c in companies if studio_group(c) not in ("independent", "unknown")]
+        return (known or companies or [None])[0]
+
+    blank = films["distributor"].astype(str).str.strip().str.lower().isin(BLANK_DISTRIBUTORS)
+    fallback = films["production_company_names"].map(primary)
+    return films["distributor"].where(~blank, fallback).fillna("-")
 
 
 def holiday_distance(dates: pd.Series, month: int, day: int) -> pd.Series:
@@ -237,8 +259,26 @@ def market_features(films: pd.DataFrame, flags: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"prior_year_top10_mean_log": films["year"].map(lambda y: yearly.get(y - 1, np.nan))}, index=films.index)
 
 
-def build_features(films: pd.DataFrame) -> pd.DataFrame:
-    """Return the feature matrix for ``films``; history for each row is limited to earlier years."""
+TIERS = ("non_tmdb", "tmdb_v2", "tmdb_v3")
+
+
+def build_features(films: pd.DataFrame, tier: str = "tmdb_v2", text_fit_year: int | None = None) -> pd.DataFrame:
+    """Return the feature matrix for ``films``; history for each row is limited to earlier years.
+
+    tier: "non_tmdb" (v1, no TMDB columns), "tmdb_v2" (the 116-feature set, default) or "tmdb_v3"
+    (v2 plus the strictly < year pre-release features). ``text_fit_year`` is the first year the
+    fold-local text vectorizer may NOT see; it defaults to the latest year in ``films`` (the
+    evaluation/forecast year), so the TF-IDF/SVD is fit on rows with year < Y only.
+    """
+    if tier not in TIERS:
+        raise ValueError(f"tier must be one of {TIERS}, got {tier!r}")
+    base = _build_v2_features(films, with_tmdb=tier != "non_tmdb")
+    if tier != "tmdb_v3":
+        return base
+    return pd.concat([base, v3_features(films, base, text_fit_year)], axis=1)
+
+
+def _build_v2_features(films: pd.DataFrame, with_tmdb: bool) -> pd.DataFrame:
     flags = top10_flags(films)
     franchise = prior_group_stats(films, "franchise", "franchise", flags)
     studio = prior_group_stats(films, "distributor", "distributor", flags)
@@ -250,7 +290,7 @@ def build_features(films: pd.DataFrame) -> pd.DataFrame:
         franchise, studio, cast_features(films), competition_features(films, is_sequel),
         market_features(films, flags), is_sequel.rename("is_sequel").to_frame(),
     ]
-    if "collection_id" in films.columns:
+    if with_tmdb:
         parts.append(tmdb_features(films, flags))
     return pd.concat(parts, axis=1)
 
@@ -260,8 +300,9 @@ def build_features(films: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------------------------
 TMDB_CACHE = DATA_DIR / "tmdb_metadata_cache.csv"
 TMDB_COLUMNS = [
-    "collection_id", "director_ids", "cast_ids", "production_company_ids", "budget", "runtime", "keywords",
-    "tmdb_genres",
+    "collection_id", "director_ids", "cast_ids", "production_company_ids", "production_company_names",
+    "budget", "runtime", "keywords", "tmdb_genres", "original_language", "certification", "overview",
+    "tagline",
 ]
 KEYWORD_GROUPS = {
     "kw_superhero": ("superhero", "super power", "marvel cinematic universe", "dc comics"),
@@ -372,5 +413,246 @@ def tmdb_features(films: pd.DataFrame, flags: pd.Series) -> pd.DataFrame:
         entity_history(films, _id_lists(films["cast_ids"], 8), "tmdbcast", flags, top3=True),
         entity_history(films, _id_lists(films["production_company_ids"]), "company", flags),
         keyword_features(films), budget_features(films),
+    ]
+    return pd.concat(parts, axis=1)
+
+
+# ---------------------------------------------------------------------------------------------
+# v3 pre-release features. Every target-derived value for a film of year Y uses films with year < Y
+# only; schedule/calendar features use same-year release dates (public pre-release information).
+# Reported targets stay in nominal dollars: normalization is applied to *features* only.
+# ---------------------------------------------------------------------------------------------
+HALF_LIFE_YEARS = 4.5
+TRAILING_YEARS = 5
+TEXT_COMPONENTS = 8
+TENTPOLE_BUDGET = 1e8
+CERT_FLAGS = {"G": "cert_g", "PG": "cert_pg", "PG-13": "cert_pg13", "R": "cert_r"}
+IP_PATTERNS = {
+    "ip_book": r"based on (?:a |the )?(?:novel|book|young adult|children's book|short story)|\bnovel\b|bestsell",
+    "ip_video_game": r"video ?game",
+    "ip_tv": r"based on (?:a )?(?:tv|television|sitcom|animated series)|\btv series\b|\btv show\b",
+    "ip_toy": r"based on (?:a )?(?:toy|board game)|action figure|toy line|\blego\b|\bbarbie\b|hasbro|mattel",
+    "ip_comic": r"based on (?:a )?(?:comic|graphic novel|manga)|superhero|marvel|dc comics",
+    "ip_true_story": r"true story|biography|biopic|real events|real-life",
+}
+
+
+def fit_transform_text_features(train_texts, eval_texts, n_components: int = TEXT_COMPONENTS):
+    """TF-IDF + truncated SVD fit ONLY on ``train_texts``; returns (train_matrix, eval_matrix)."""
+    from sklearn.decomposition import TruncatedSVD
+    from sklearn.feature_extraction.text import TfidfVectorizer
+
+    train_texts, eval_texts = list(train_texts), list(eval_texts)
+    out_train = np.zeros((len(train_texts), n_components))
+    out_eval = np.zeros((len(eval_texts), n_components))
+    if not any(t.strip() for t in train_texts):
+        return out_train, out_eval
+    vectorizer = TfidfVectorizer(max_features=300, stop_words="english")
+    x_train = vectorizer.fit_transform(train_texts)
+    svd = TruncatedSVD(n_components=min(n_components, x_train.shape[1] - 1), random_state=42)
+    train_svd = svd.fit_transform(x_train)
+    width = train_svd.shape[1]
+    out_train[:, :width] = train_svd
+    if eval_texts:
+        out_eval[:, :width] = svd.transform(vectorizer.transform(eval_texts))
+    return out_train, out_eval
+
+
+def market_scale(films: pd.DataFrame) -> pd.DataFrame:
+    """Per-year market size from realised grosses (mean top-10 log gross, median log gross)."""
+    top = films[top10_flags(films) == 1].groupby("year")["log_revenue"].mean()
+    median = films.groupby("year")["log_revenue"].median()
+    return pd.DataFrame({"top10_mean": top, "median": median}).dropna()
+
+
+def _group_arrays(films: pd.DataFrame, keys: list[list[str]], norm: np.ndarray) -> dict[str, np.ndarray]:
+    """entity -> array of (year, log_gross, normalized_log_gross, is_franchise_film) for realised films."""
+    rows: dict[str, list[tuple[float, float, float, float]]] = {}
+    years, logs = films["year"].to_numpy(), films["log_revenue"].to_numpy()
+    in_franchise = (
+        films["collection_id"].notna() | films["title"].map(lambda t: bool(SEQUEL_SUFFIX.search(t.lower())))
+    ).to_numpy()
+    for pos, ids in enumerate(keys):
+        if np.isnan(logs[pos]) or np.isnan(norm[pos]):
+            continue
+        for entity in ids:
+            rows.setdefault(entity, []).append((years[pos], logs[pos], norm[pos], float(in_franchise[pos])))
+    return {k: np.array(v) for k, v in rows.items()}
+
+
+def recency_entity_features(films: pd.DataFrame, keys: list[list[str]], norm: np.ndarray, prefix: str,
+                            *, top3: bool = False, nonfranchise: bool = False) -> pd.DataFrame:
+    """Exponentially decayed / trailing-window power of linked entities, from years < film year."""
+    table = _group_arrays(films, keys, norm)
+    cols = [f"{prefix}_decay_power_max", f"{prefix}_decay_mean_max", f"{prefix}_trail5_max_norm"]
+    if top3:
+        cols.append(f"{prefix}_decay_power_top3_sum")
+    if nonfranchise:
+        cols += [f"{prefix}_nonfranchise_prior_mean_norm", f"{prefix}_nonfranchise_prior_max_norm"]
+    out = np.full((len(films), len(cols)), np.nan)
+    for pos, (ids, year) in enumerate(zip(keys, films["year"].to_numpy())):
+        if not ids:
+            continue
+        powers, means, trails, pooled = [], [], [], []
+        for entity in ids:
+            data = table.get(entity)
+            prior = data[data[:, 0] < year] if data is not None else None
+            if prior is None or not len(prior):
+                powers.append(0.0)
+                continue
+            weight = 0.5 ** ((year - prior[:, 0]) / HALF_LIFE_YEARS)
+            # power: decayed sum of gross relative to that year's top-10 scale (positive, grows with hits)
+            powers.append(float((weight * np.exp(prior[:, 2])).sum()))
+            means.append(float((weight * prior[:, 2]).sum() / weight.sum()))
+            recent = prior[prior[:, 0] >= year - TRAILING_YEARS]
+            if len(recent):
+                trails.append(float(recent[:, 2].max()))
+            pooled.extend(prior[prior[:, 3] == 0][:, 2])
+        values = [max(powers), max(means, default=np.nan), max(trails, default=np.nan)]
+        if top3:
+            values.append(sum(sorted(powers, reverse=True)[:3]))
+        if nonfranchise:
+            values += [np.mean(pooled) if pooled else np.nan, max(pooled, default=np.nan)]
+        out[pos] = values
+    return pd.DataFrame(out, columns=cols, index=films.index)
+
+
+def franchise_momentum_features(films: pd.DataFrame, norm: np.ndarray) -> pd.DataFrame:
+    """Installment number, gap, and momentum of the film's collection / title franchise (years < Y)."""
+    keys = [f"c{int(c)}" if pd.notna(c) else f"t{f}" for c, f in zip(films["collection_id"], films["franchise"])]
+    dates, years = films["release_date"].to_numpy(), films["year"].to_numpy()
+    observed = ~np.isnan(norm)
+    members: dict[str, list[int]] = {}
+    for pos, key in enumerate(keys):
+        if observed[pos]:
+            members.setdefault(key, []).append(pos)
+    out = np.full((len(films), 5), np.nan)
+    for pos, key in enumerate(keys):
+        prior = sorted((p for p in members.get(key, []) if years[p] < years[pos]), key=lambda p: dates[p])
+        out[pos, 1] = 1 + len(prior)
+        if not prior:
+            continue
+        last = prior[-1]
+        gap = (dates[pos] - dates[last]) / np.timedelta64(1, "D") / 365.25
+        out[pos, 0] = gap
+        out[pos, 2] = norm[last]
+        out[pos, 3] = norm[last] - np.mean([norm[p] for p in prior[:-1]]) if len(prior) > 1 else 0.0
+        out[pos, 4] = 0.5 ** (gap / HALF_LIFE_YEARS)
+    return pd.DataFrame(
+        out, index=films.index,
+        columns=["franchise_years_since_last", "franchise_installment_no", "franchise_prev_norm_log",
+                 "franchise_momentum", "franchise_recency_weight"],
+    )
+
+
+def ip_features(films: pd.DataFrame) -> pd.DataFrame:
+    text = (films["keywords"].fillna("") + " " + films["overview"].fillna("") + " " + films["tagline"].fillna("")).str.lower()
+    keywords = films["keywords"].fillna("").str.lower()
+    out = pd.DataFrame({name: text.str.contains(pattern, regex=True).astype(int) for name, pattern in IP_PATTERNS.items()})
+    out["is_reboot"] = keywords.str.contains("reboot").astype(int)
+    out["is_remake"] = keywords.str.contains("remake").astype(int)
+    out["is_adaptation"] = (out.drop(columns="ip_true_story").any(axis=1) | keywords.str.contains("based on")).astype(int)
+    return out
+
+
+def holiday_flags(films: pd.DataFrame) -> pd.DataFrame:
+    from dateutil.easter import easter
+
+    dates = films["release_date"]
+    years = dates.dt.year
+    memorial = years.map(lambda y: max(d for d in pd.date_range(f"{y}-05-01", f"{y}-05-31") if d.weekday() == 0))
+    easter_day = years.map(lambda y: pd.Timestamp(easter(int(y))))
+    thanks = years.map(thanksgiving)
+    days = lambda ref: (dates - ref).dt.days  # noqa: E731
+    out = pd.DataFrame(index=films.index)
+    out["hol_memorial_day"] = days(memorial).between(-10, 3).astype(int)
+    out["hol_july4"] = holiday_distance(dates, 7, 4).le(5).astype(int)
+    out["hol_thanksgiving"] = days(thanks).between(-7, 3).astype(int)
+    out["hol_christmas"] = ((dates.dt.month == 12) & (dates.dt.day >= 18)).astype(int)
+    out["hol_easter_spring_break"] = days(easter_day).between(-14, 7).astype(int)
+    return out
+
+
+def schedule_features(films: pd.DataFrame, is_sequel: pd.Series) -> pd.DataFrame:
+    """Same-year competition density and nearest competing releases (release dates only, no targets)."""
+    dates = films["release_date"].to_numpy()
+    years = films["year"].to_numpy()
+    gap = np.abs((dates[:, None] - dates[None, :]) / np.timedelta64(1, "D"))
+    other = (years[:, None] == years[None, :]) & ~np.eye(len(films), dtype=bool)
+    budget = films["budget"].fillna(0).to_numpy()
+    tentpole = (
+        films["studio"].isin(MAJOR_STUDIOS).to_numpy() | (is_sequel.to_numpy() == 1) | (budget >= TENTPOLE_BUDGET)
+    )
+    out = pd.DataFrame(index=films.index)
+    for window in (7, 14, 28):
+        out[f"tentpole_density_{window}d"] = ((gap <= window) & other & tentpole[None, :]).sum(axis=1)
+    genre = np.array([[int(g in s.split(",")) for g in GENRES if g != "Drama"] for s in films["genres"]])
+    shared = (genre @ genre.T) > 0
+    studio = films["studio"].to_numpy()
+    same_studio = (studio[:, None] == studio[None, :]) & ~np.isin(studio, ["independent", "unknown"])[:, None]
+    cap = 180.0
+    out["days_to_same_genre_release"] = np.where(other & shared, gap, cap).min(axis=1)
+    out["days_to_same_studio_release"] = np.where(other & same_studio, gap, cap).min(axis=1)
+    return out
+
+
+def metadata_features(films: pd.DataFrame) -> pd.DataFrame:
+    out = pd.DataFrame(index=films.index)
+    cert = films["certification"].fillna("")
+    for rating, name in CERT_FLAGS.items():
+        out[name] = (cert == rating).astype(int)
+    out["cert_unknown"] = (~cert.isin(list(CERT_FLAGS))).astype(int)  # includes NC-17 and unrated
+    lang = films["original_language"].fillna("")
+    out["is_en"] = (lang == "en").astype(int)
+    counts = films.assign(lang=lang).groupby(["year", "lang"]).size().unstack(fill_value=0).cumsum()
+    totals = counts.sum(axis=1)
+    freq = []
+    for year, language in zip(films["year"], lang):
+        earlier = year - 1  # languages seen in years < film year only
+        if earlier not in counts.index:
+            freq.append(np.nan)
+        else:
+            seen = counts.loc[earlier, language] if language in counts.columns else 0
+            freq.append(seen / totals.loc[earlier])
+    out["lang_freq"] = freq
+    runtime = films["runtime"].where(films["runtime"] > 0)
+    out["runtime_short"] = (runtime < 90).astype(int)
+    out["runtime_mid"] = runtime.between(90, 109.99).astype(int)
+    out["runtime_long"] = runtime.between(110, 129.99).astype(int)
+    out["runtime_epic"] = (runtime >= 130).astype(int)
+    out["runtime_unknown"] = runtime.isna().astype(int)
+    return out
+
+
+def text_features(films: pd.DataFrame, fit_year: int) -> pd.DataFrame:
+    """Overview+tagline SVD; the vectorizer is fit only on rows with year < ``fit_year``."""
+    texts = (films["overview"].fillna("") + " " + films["tagline"].fillna("")).str.strip()
+    train = (films["year"] < fit_year).to_numpy()
+    train_part, eval_part = fit_transform_text_features(texts[train], texts[~train], TEXT_COMPONENTS)
+    out = np.zeros((len(films), TEXT_COMPONENTS))
+    out[train], out[~train] = train_part, eval_part
+    return pd.DataFrame(out, columns=[f"text_svd_{i}" for i in range(TEXT_COMPONENTS)], index=films.index)
+
+
+def v3_features(films: pd.DataFrame, base: pd.DataFrame, text_fit_year: int | None = None) -> pd.DataFrame:
+    scale = market_scale(films)
+    norm = (films["log_revenue"] - films["year"].map(scale["top10_mean"])).to_numpy()
+    fit_year = int(films["year"].max()) if text_fit_year is None else text_fit_year
+    prior_year = films["year"] - 1
+    market = pd.DataFrame({
+        "market_prior_scale": prior_year.map(scale["top10_mean"]),
+        "market_prior_spread": prior_year.map(scale["top10_mean"] - scale["median"]),
+    }, index=films.index)
+    parts = [
+        franchise_momentum_features(films, norm),
+        ip_features(films),
+        recency_entity_features(films, _id_lists(films["director_ids"]), norm, "director", nonfranchise=True),
+        recency_entity_features(films, _id_lists(films["cast_ids"], 8), norm, "billed_cast", top3=True),
+        recency_entity_features(films, _id_lists(films["production_company_ids"]), norm, "company"),
+        market,
+        holiday_flags(films),
+        schedule_features(films, base["is_sequel"]),
+        metadata_features(films),
+        text_features(films, fit_year),
     ]
     return pd.concat(parts, axis=1)

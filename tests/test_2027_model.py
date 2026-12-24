@@ -271,3 +271,94 @@ def test_recency_decay_ablation_artifact(pipeline_outputs):
     assert decision.get("active_model"), "selection_decision must record active_model"
     assert isinstance(decision.get("variants_evaluated"), list) and decision["variants_evaluated"]
     assert decision.get("rationale")
+
+
+MARVEL_DC_JSON = REPO_ROOT / "outputs" / "marvel_dc_ablation_2027.json"
+MARVEL_DC_VARIANTS = {"baseline_tmdb_v2": 116, "variant_a_kw_only": 117, "variant_b_kw_and_company": 117}
+MARVEL_DC_CONFIGS = (
+    "v2_blend_913bd8a/exp_hl10",
+    "v2_blend_913bd8a/flat",
+    "bayesian_ridge_v2/exp_hl7",
+    "bayesian_ridge_v2/flat",
+)
+EXP_HL10_PREDICTIONS_7D94A58 = [
+    (1, "Spider-Man: Beyond the Spider-Verse"),
+    (2, "Avengers: Secret Wars"),
+    (3, "Frozen III"),
+    (4, "A Minecraft Movie: Squared"),
+    (5, "Sonic the Hedgehog 4"),
+    (6, "Man of Tomorrow"),
+    (7, "Star Wars: Starfighter"),
+    (8, "Treasure Island"),
+    (9, "The Resurrection of the Christ: Part One"),
+    (10, "24 Jump Street"),
+]
+
+
+def test_marvel_dc_ablation_artifact(pipeline_outputs):
+    assert MARVEL_DC_JSON.exists(), f"Missing Marvel/DC ablation artifact: {MARVEL_DC_JSON}"
+    with MARVEL_DC_JSON.open("r", encoding="utf-8") as f:
+        ablation = json.load(f)
+
+    variants = ablation["variants"]
+    for name, count in MARVEL_DC_VARIANTS.items():
+        assert name in variants, f"Missing variant: {name}"
+        cols = variants[name]["feature_columns"]
+        assert len(cols) == count, f"{name}: expected {count} features, got {len(cols)}"
+        for col in cols:
+            low = str(col).lower()
+            assert low not in FORBIDDEN_EXACT_COLS, f"Forbidden feature {col} in {name}"
+            for tok in FORBIDDEN_LEAKAGE_TOKENS:
+                assert tok not in low, f"Forbidden leakage token in {name} feature: {col}"
+    assert "kw_marvel_dc" in variants["baseline_tmdb_v2"]["feature_columns"]
+    for name in ("variant_a_kw_only", "variant_b_kw_and_company"):
+        cols = variants[name]["feature_columns"]
+        assert "kw_marvel_dc" not in cols and {"kw_marvel", "kw_dc"}.issubset(cols)
+
+    results = ablation["results"]
+    for variant in MARVEL_DC_VARIANTS:
+        for config in MARVEL_DC_CONFIGS:
+            assert config in results[variant], f"Missing {config} under {variant}"
+            _check_run(results[variant][config], f"{variant}/{config}")
+    base = results["baseline_tmdb_v2"]
+    for config, (hits, ndcg, spearman, rmse) in {
+        "v2_blend_913bd8a/exp_hl10": (6.75, 0.6806, 0.7567, 0.9207),
+        "v2_blend_913bd8a/flat": (6.50, 0.6213, 0.7594, 0.9233),
+    }.items():
+        mean = base[config]["mean"]
+        assert math.isclose(mean["mean_top10_hits"], hits, abs_tol=1e-9), f"{config} hits {mean}"
+        assert math.isclose(mean["mean_ndcg_at_10"], ndcg, abs_tol=5e-5), f"{config} ndcg {mean}"
+        assert math.isclose(mean["mean_spearman"], spearman, abs_tol=5e-5), f"{config} spearman {mean}"
+        assert math.isclose(mean["mean_log_rmse"], rmse, abs_tol=5e-5), f"{config} log_rmse {mean}"
+
+    diff = ablation["hits_2026_diff"]
+    for variant in ("variant_a_kw_only", "variant_b_kw_and_company"):
+        for finalist in ("v2_blend_913bd8a", "bayesian_ridge_v2"):
+            assert finalist in diff[variant], f"Missing {finalist} in hits_2026_diff/{variant}"
+
+    sensitivity = ablation["sensitivity_2027"]
+    for variant in MARVEL_DC_VARIANTS:
+        for finalist in ("v2_blend_913bd8a", "bayesian_ridge_v2"):
+            top10 = sensitivity[finalist][variant]
+            top10 = top10["top10"] if isinstance(top10, dict) else top10
+            assert len(top10) == 10, f"{finalist}/{variant}: expected 10 rows"
+            for row in top10:
+                assert {"rank", "title", "predicted_domestic_revenue"}.issubset(row)
+    blob = json.dumps(sensitivity)
+    for title in ("Avengers: Secret Wars", "Man of Tomorrow", "Spider-Man: Beyond the Spider-Verse"):
+        assert title in blob, f"sensitivity_2027 must include {title}"
+
+    audit = ablation["matched_titles_audit"]
+    for key in ("variant_a_vs_baseline", "variant_b_vs_variant_a"):
+        assert key in audit, f"Missing matched_titles_audit/{key}"
+
+    recommendation = ablation["recommendation"]
+    assert recommendation["choice"] in {"baseline", "variant_a", "variant_b"}
+    assert recommendation.get("rationale")
+
+    _, preds = pipeline_outputs
+    assert list(zip(preds["rank"], preds["title"])) == EXP_HL10_PREDICTIONS_7D94A58, (
+        "outputs/predictions_2027_top10.csv changed from the 7d94a58 exp_hl10 baseline"
+    )
+    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
+    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0

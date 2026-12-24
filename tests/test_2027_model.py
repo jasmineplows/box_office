@@ -362,3 +362,94 @@ def test_marvel_dc_ablation_artifact(pipeline_outputs):
     )
     assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
     assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0
+
+
+BOOK_POP_JSON = REPO_ROOT / "outputs" / "book_popularity_ablation_2027.json"
+BOOK_POP_CACHE = REPO_ROOT / "data" / "book_popularity_cache.csv"
+BOOK_POP_FINALISTS = ("v2_blend_913bd8a/exp_hl10", "bayesian_ridge_v2/exp_hl7")
+BOOK_POP_SAMPLES = (
+    "Dune",
+    "Project Hail Mary",
+    "The Hunger Games",
+    "Wicked",
+    "Oppenheimer",
+    "The Odyssey",
+    "Treasure Island",
+    "Narnia",
+    "The Nightingale",
+    "Tomorrow, and Tomorrow",
+    "Gollum",
+)
+
+
+def test_book_popularity_ablation_artifact(pipeline_outputs):
+    assert BOOK_POP_JSON.exists(), f"Missing book popularity artifact: {BOOK_POP_JSON}"
+    assert BOOK_POP_CACHE.exists(), f"Missing book popularity cache: {BOOK_POP_CACHE}"
+    with BOOK_POP_JSON.open("r", encoding="utf-8") as f:
+        ablation = json.load(f)
+
+    variants = ablation["variants"]
+    assert len(variants["baseline_tmdb_v2"]["feature_columns"]) == 116
+    assert "variant_a_lit_keywords" in variants
+    usable = ["baseline_tmdb_v2", "variant_a_lit_keywords"]
+    for name in ("variant_b_wiki_views", "variant_c_openlibrary_logs", "variant_d_combined"):
+        assert name in variants, f"Missing variant: {name}"
+        entry = variants[name]
+        if entry.get("status") == "unavailable":
+            assert entry.get("reason"), f"{name} marked unavailable without reason"
+        else:
+            usable.append(name)
+    for name in variants:
+        for col in variants[name].get("feature_columns", []) + variants[name].get("added_features", []):
+            low = str(col).lower()
+            assert low not in FORBIDDEN_EXACT_COLS, f"Forbidden feature {col} in {name}"
+            for tok in FORBIDDEN_LEAKAGE_TOKENS:
+                assert tok not in low, f"Forbidden leakage token in {name} feature: {col}"
+    assert "kw_literary_extra" in variants["variant_a_lit_keywords"]["added_features"]
+
+    results = ablation["results"]
+    for name in usable:
+        for finalist in BOOK_POP_FINALISTS:
+            assert finalist in results[name], f"Missing {finalist} under {name}"
+            _check_run(results[name][finalist], f"{name}/{finalist}")
+    for finalist, (hits, ndcg, spearman, rmse) in {
+        "v2_blend_913bd8a/exp_hl10": (6.75, 0.6806, 0.7567, 0.9207),
+        "bayesian_ridge_v2/exp_hl7": (7.00, 0.7010, 0.8228, 0.9351),
+    }.items():
+        mean = results["baseline_tmdb_v2"][finalist]["mean"]
+        assert math.isclose(mean["mean_top10_hits"], hits, abs_tol=1e-9), f"{finalist} hits {mean}"
+        assert math.isclose(mean["mean_ndcg_at_10"], ndcg, abs_tol=5e-5), f"{finalist} ndcg {mean}"
+        assert math.isclose(mean["mean_spearman"], spearman, abs_tol=5e-5), f"{finalist} spearman {mean}"
+        assert math.isclose(mean["mean_log_rmse"], rmse, abs_tol=5e-5), f"{finalist} log_rmse {mean}"
+
+    leak = ablation["leakage_audit"]
+    assert leak.get("wiki_window_end_ok") is True, "leakage_audit must confirm wiki windows end <= (Y-1)-12-31"
+    assert leak.get("ol_log_dates_ok") is True, "leakage_audit must confirm OL log dates < Y-01-01"
+    cache = pd.read_csv(BOOK_POP_CACHE)
+    if "max_log_date" in cache.columns:
+        dated = cache.dropna(subset=["max_log_date"])
+        years = pd.to_datetime(dated["max_log_date"]).dt.year
+        assert (years < dated["film_year"]).all(), "Open Library log dated on/after film release year"
+
+    assert ablation.get("coverage_stats")
+    samples_blob = json.dumps(ablation["sanity_check_samples"])
+    for title in BOOK_POP_SAMPLES:
+        assert title in samples_blob, f"sanity_check_samples must include {title}"
+
+    sensitivity = ablation["sensitivity_2027"]
+    for finalist_key in ("v2_blend_913bd8a", "bayesian_ridge_v2"):
+        assert finalist_key in sensitivity, f"Missing {finalist_key} in sensitivity_2027"
+        for name in usable:
+            assert name in sensitivity[finalist_key], f"Missing {name} in sensitivity_2027/{finalist_key}"
+            top10 = sensitivity[finalist_key][name]
+            top10 = top10["top10"] if isinstance(top10, dict) else top10
+            assert len(top10) == 10
+            for row in top10:
+                assert {"rank", "title", "predicted_domestic_revenue"}.issubset(row)
+
+    _, preds = pipeline_outputs
+    assert list(zip(preds["rank"], preds["title"])) == EXP_HL10_PREDICTIONS_7D94A58, (
+        "outputs/predictions_2027_top10.csv changed from the exp_hl10 baseline"
+    )
+    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
+    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0

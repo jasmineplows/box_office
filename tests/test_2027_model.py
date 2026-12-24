@@ -453,3 +453,26 @@ def test_book_popularity_ablation_artifact(pipeline_outputs):
     )
     assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
     assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0
+
+
+def test_book_popularity_cleanup_overrides(pipeline_outputs):
+    assert BOOK_POP_CACHE.exists()
+    cache = pd.read_csv(BOOK_POP_CACHE)
+    keys = cache["ol_work_key"].dropna().astype(str)
+    assert not keys.str.endswith("M").any(), "Open Library edition key (/M) stored as work key"
+    audit_path = REPO_ROOT / "data" / "book_popularity_audit.json"
+    assert audit_path.exists(), "Missing data/book_popularity_audit.json with the 47-row audit"
+    with audit_path.open("r", encoding="utf-8") as f:
+        audit = json.load(f)
+    rows = audit["rows"]
+    assert len(rows) == 47, f"Expected 47 audited rows, got {len(rows)}"
+    counts = {"confirmed_correct": 0, "replaced": 0, "unresolved": 0}
+    for row in rows:
+        assert row["decision"] in counts, row
+        counts[row["decision"]] += 1
+        assert row.get("reason"), f"Audit row missing reason: {row}"
+    assert sum(counts.values()) == 47
+    for key in counts:
+        assert audit["summary"][key] == counts[key]
+    gollum = cache[(cache["tmdb_id"] == 1090869)]
+    assert len(gollum) == 1

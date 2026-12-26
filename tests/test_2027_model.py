@@ -476,3 +476,90 @@ def test_book_popularity_cleanup_overrides(pipeline_outputs):
         assert audit["summary"][key] == counts[key]
     gollum = cache[(cache["tmdb_id"] == 1090869)]
     assert len(gollum) == 1
+
+
+NO_BUDGET_JSON = REPO_ROOT / "outputs" / "no_budget_ablation_2027.json"
+NO_BUDGET_FINALISTS = ("v2_blend_913bd8a/exp_hl10", "bayesian_ridge_v2/exp_hl7")
+NO_BUDGET_VARIANTS = ("baseline_tmdb_v2", "variant_a_drop_log_budget", "variant_b_zero_budget")
+NO_BUDGET_BASELINE = {
+    "v2_blend_913bd8a/exp_hl10": ([4, 7, 9, 7], 6.75, 0.6806, 0.7567, 0.9207),
+    "bayesian_ridge_v2/exp_hl7": ([6, 8, 9, 5], 7.00, 0.7010, 0.8228, 0.9351),
+}
+TRACKED_2027 = (
+    "Shrek 5", "How to Train Your Dragon 2", "A Quiet Place Part III",
+    "Treasure Island", "The Resurrection of the Christ: Part One", "24 Jump Street",
+)
+
+
+def test_no_budget_ablation_artifact(pipeline_outputs):
+    assert NO_BUDGET_JSON.exists(), f"Missing no-budget ablation artifact: {NO_BUDGET_JSON}"
+    with NO_BUDGET_JSON.open("r", encoding="utf-8") as f:
+        ablation = json.load(f)
+
+    audit = ablation["budget_audit"]
+    assert audit["tmdb_v2_budget_columns"] == ["log_budget"]
+    assert set(audit["tmdb_v3_budget_columns"]) == {
+        "log_budget", "tentpole_density_7d", "tentpole_density_14d", "tentpole_density_28d"
+    }
+    assert isinstance(audit["variant_b_differs_from_variant_a"], bool)
+
+    variants = ablation["variants"]
+    assert len(variants["baseline_tmdb_v2"]["feature_columns"]) == 116
+    assert "log_budget" in variants["baseline_tmdb_v2"]["feature_columns"]
+    for name in ("variant_a_drop_log_budget", "variant_b_zero_budget"):
+        cols = variants[name]["feature_columns"]
+        assert len(cols) == 115, f"{name} should have 115 features, got {len(cols)}"
+        assert not any("budget" in c for c in cols), f"{name} still has a budget column"
+        assert not any(c.startswith("tentpole_density") for c in cols)
+
+    results = ablation["results"]
+    for variant in NO_BUDGET_VARIANTS:
+        assert variant in results, f"Missing results for {variant}"
+        for finalist in NO_BUDGET_FINALISTS:
+            entry = results[variant][finalist]
+            per_year = entry["per_year"]
+            years = sorted(per_year, key=int)
+            assert [int(y) for y in years] == [2023, 2024, 2025, 2026]
+            for y in years:
+                for metric in ("top10_hits", "ndcg_at_10", "spearman", "log_rmse"):
+                    assert metric in per_year[y]
+            for metric in ("mean_top10_hits", "mean_ndcg_at_10", "mean_spearman", "mean_log_rmse"):
+                assert metric in entry["mean"]
+    for finalist, (hits, mean_hits, ndcg, spear, rmse) in NO_BUDGET_BASELINE.items():
+        entry = results["baseline_tmdb_v2"][finalist]
+        got = [entry["per_year"][y]["top10_hits"] for y in sorted(entry["per_year"], key=int)]
+        assert got == hits, f"Baseline {finalist} hits {got} != {hits}"
+        assert abs(entry["mean"]["mean_top10_hits"] - mean_hits) < 1e-6
+        assert abs(entry["mean"]["mean_ndcg_at_10"] - ndcg) < 5e-5
+        assert abs(entry["mean"]["mean_spearman"] - spear) < 5e-5
+        assert abs(entry["mean"]["mean_log_rmse"] - rmse) < 5e-5
+    for variant in NO_BUDGET_VARIANTS:
+        avg = ablation["two_finalist_mean"][variant]
+        assert "mean_top10_hits" in avg and "mean_ndcg_at_10" in avg
+
+    sensitivity = ablation["sensitivity_2027"]
+    for finalist_key in ("v2_blend_913bd8a", "bayesian_ridge_v2"):
+        assert finalist_key in sensitivity
+        for variant in NO_BUDGET_VARIANTS:
+            block = sensitivity[finalist_key][variant]
+            top10 = block["top10"]
+            assert len(top10) == 10
+            assert len({row["title"] for row in top10}) == 10
+            for row in top10:
+                assert {"rank", "title", "predicted_domestic_revenue"}.issubset(row)
+                assert row["predicted_domestic_revenue"] is not None and math.isfinite(row["predicted_domestic_revenue"])
+            if variant != "baseline_tmdb_v2":
+                assert "diffs_vs_baseline" in block
+            tracked = block["tracked_titles"]
+            for title in TRACKED_2027:
+                assert title in tracked, f"{title} missing from tracked_titles ({finalist_key}/{variant})"
+                assert {"rank", "predicted_domestic_revenue"}.issubset(tracked[title])
+
+    proof = ablation["budget_perturbation_invariance"]
+    assert proof["variant_b_features_identical"] is True
+    assert proof["variant_b_predictions_identical"] is True
+    assert proof.get("n_perturbations", 0) >= 1
+
+    _, preds = pipeline_outputs
+    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
+    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0

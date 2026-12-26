@@ -1,0 +1,1386 @@
+{
+  "protocol": "Strictly < Y expanding window on 2023-2026 (features rebuilt from films <= Y), 2020-2021 x0.3 plus the finalist's decay config, backfill_distributor='forecast' for 2027. Non-default ablation; tmdb_v2 defaults and run_2027_pipeline.py are unchanged.",
+  "finalists": [
+    "v2_blend_913bd8a/exp_hl10",
+    "bayesian_ridge_v2/exp_hl7"
+  ],
+  "budget_audit": {
+    "tmdb_v2_budget_columns": [
+      "log_budget"
+    ],
+    "tmdb_v3_budget_columns": [
+      "log_budget",
+      "tentpole_density_7d",
+      "tentpole_density_14d",
+      "tentpole_density_28d"
+    ],
+    "tmdb_v2_n_features": 116,
+    "tmdb_v3_n_features": 174,
+    "columns_changed_when_budget_set_nan": {
+      "tmdb_v2": [
+        "log_budget"
+      ],
+      "tmdb_v3": [
+        "log_budget",
+        "tentpole_density_7d",
+        "tentpole_density_14d",
+        "tentpole_density_28d"
+      ]
+    },
+    "tentpole_budget_threshold": 100000000.0,
+    "feature_counts": {
+      "baseline_tmdb_v2": 116,
+      "variant_a_drop_log_budget": 115,
+      "variant_b_zero_budget": 115
+    },
+    "notes": {
+      "budget_features": "box_office_features.budget_features() builds log_budget; budget <= 0 is NaN and missing values are imputed from same studio/collection medians (no has_budget flag by design).",
+      "schedule_features": "schedule_features() uses budget >= TENTPOLE_BUDGET inside tentpole_density_7d/14d/28d; schedule_features is only part of v3_features, so these columns are in tmdb_v3, not tmdb_v2.",
+      "NEW_ONLY_FEATURES": "box_office_models.py line 25 lists log_budget, has_budget, budget_year_pct in NEW_ONLY_FEATURES, used only by baseline_columns() to exclude new-model features from the old baseline; has_budget and budget_year_pct are never created. Not an input path.",
+      "variant_a": "drops log_budget, the only direct budget column in tmdb_v2.",
+      "variant_b": "features built from films.assign(budget=NaN) (copy; box_office_features.py untouched), then log_budget dropped. In tmdb_v2 no other feature reads budget, so B equals A there."
+    },
+    "variant_b_differs_from_variant_a": false,
+    "variant_b_vs_a_check": {
+      "method": "Compared A and B feature matrices (all 5 folds, NaN-aware array equality) and the models' score/log predictions for both finalists on 2023-2027 with np.array_equal.",
+      "features_identical": true,
+      "predictions_identical": true,
+      "tmdb_v2_budget_dependence_check": "build_features(tier=tmdb_v2) was rebuilt with budget=NaN; the only changed column is log_budget (see columns_changed_when_budget_set_nan)."
+    }
+  },
+  "variants": {
+    "baseline_tmdb_v2": {
+      "n_features": 116,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget"
+      ]
+    },
+    "variant_a_drop_log_budget": {
+      "n_features": 115,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection"
+      ]
+    },
+    "variant_b_zero_budget": {
+      "n_features": 115,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection"
+      ]
+    }
+  },
+  "results": {
+    "baseline_tmdb_v2": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.4091646572545589,
+            "spearman": 0.8089619830775899,
+            "log_rmse": 0.9605073936784229
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7691353957547064,
+            "spearman": 0.7559429466994916,
+            "log_rmse": 0.8424338866545406
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7532629734945007,
+            "spearman": 0.8471764052364771,
+            "log_rmse": 0.7643703708470966
+          },
+          "2026": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7909898795317384,
+            "spearman": 0.6147752687396293,
+            "log_rmse": 1.1155113168825561
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6806382265088761,
+          "mean_spearman": 0.7567141509382969,
+          "mean_log_rmse": 0.9207057420156541
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.5793822547701268,
+            "spearman": 0.8554534729766905,
+            "log_rmse": 0.9846934364283684
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7659133324732543,
+            "spearman": 0.882064831915909,
+            "log_rmse": 0.8375622865204472
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7375898919939382,
+            "spearman": 0.8960910128724955,
+            "log_rmse": 0.7821194675269633
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7212611345375392,
+            "spearman": 0.6576109555259689,
+            "log_rmse": 1.135965593437515
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 7.0,
+          "mean_ndcg_at_10": 0.7010366534437146,
+          "mean_spearman": 0.822805068322766,
+          "mean_log_rmse": 0.9350851959783235
+        }
+      }
+    },
+    "variant_a_drop_log_budget": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.504944216801408,
+            "spearman": 0.8187999593278159,
+            "log_rmse": 0.9472277341173742
+          },
+          "2024": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.6393058959869096,
+            "spearman": 0.7715191583355282,
+            "log_rmse": 0.8322213916945812
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6617653995392259,
+            "spearman": 0.8343310282687524,
+            "log_rmse": 0.7778181394815912
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.750733119196265,
+            "spearman": 0.619361058824301,
+            "log_rmse": 1.1342762499791044
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.0,
+          "mean_ndcg_at_10": 0.639187157880952,
+          "mean_spearman": 0.7610028011890994,
+          "mean_log_rmse": 0.9228858788181628
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.5291538462097757,
+            "spearman": 0.8529606316952374,
+            "log_rmse": 0.9749604062866912
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.6775396384096996,
+            "spearman": 0.8842932589766824,
+            "log_rmse": 0.8430771032068293
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6679339837089814,
+            "spearman": 0.8926023610509696,
+            "log_rmse": 0.7848526867593338
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7545356714741166,
+            "spearman": 0.6590145011182456,
+            "log_rmse": 1.1311400442693653
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6572907849506433,
+          "mean_spearman": 0.8222176882102837,
+          "mean_log_rmse": 0.9335075601305549
+        }
+      }
+    },
+    "variant_b_zero_budget": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.504944216801408,
+            "spearman": 0.8187999593278159,
+            "log_rmse": 0.9472277341173742
+          },
+          "2024": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.6393058959869096,
+            "spearman": 0.7715191583355282,
+            "log_rmse": 0.8322213916945812
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6617653995392259,
+            "spearman": 0.8343310282687524,
+            "log_rmse": 0.7778181394815912
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.750733119196265,
+            "spearman": 0.619361058824301,
+            "log_rmse": 1.1342762499791044
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.0,
+          "mean_ndcg_at_10": 0.639187157880952,
+          "mean_spearman": 0.7610028011890994,
+          "mean_log_rmse": 0.9228858788181628
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.5291538462097757,
+            "spearman": 0.8529606316952374,
+            "log_rmse": 0.9749604062866912
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.6775396384096996,
+            "spearman": 0.8842932589766824,
+            "log_rmse": 0.8430771032068293
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6679339837089814,
+            "spearman": 0.8926023610509696,
+            "log_rmse": 0.7848526867593338
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7545356714741166,
+            "spearman": 0.6590145011182456,
+            "log_rmse": 1.1311400442693653
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6572907849506433,
+          "mean_spearman": 0.8222176882102837,
+          "mean_log_rmse": 0.9335075601305549
+        }
+      }
+    }
+  },
+  "two_finalist_mean": {
+    "baseline_tmdb_v2": {
+      "mean_top10_hits": 6.875,
+      "mean_ndcg_at_10": 0.6908374399762953,
+      "mean_spearman": 0.7897596096305315,
+      "mean_log_rmse": 0.9278954689969888
+    },
+    "variant_a_drop_log_budget": {
+      "mean_top10_hits": 6.25,
+      "mean_ndcg_at_10": 0.6482389714157977,
+      "mean_spearman": 0.7916102446996915,
+      "mean_log_rmse": 0.9281967194743588
+    },
+    "variant_b_zero_budget": {
+      "mean_top10_hits": 6.25,
+      "mean_ndcg_at_10": 0.6482389714157977,
+      "mean_spearman": 0.7916102446996915,
+      "mean_log_rmse": 0.9281967194743588
+    }
+  },
+  "sensitivity_2027": {
+    "v2_blend_913bd8a": {
+      "baseline_tmdb_v2": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "slate_size": 100,
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 413084625
+          },
+          {
+            "rank": 2,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 651160428
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 352908363
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 332907693
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 302168928
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 349071276
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 182605813
+          },
+          {
+            "rank": 8,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 109683798
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 87045374
+          },
+          {
+            "rank": 10,
+            "title": "24 Jump Street",
+            "predicted_domestic_revenue": 106616933
+          }
+        ],
+        "tracked_titles": {
+          "Shrek 5": {
+            "in_2027_slate": true,
+            "rank": 18,
+            "predicted_domestic_revenue": 175478896
+          },
+          "How to Train Your Dragon 2": {
+            "in_2027_slate": true,
+            "rank": 16,
+            "predicted_domestic_revenue": 157973135
+          },
+          "A Quiet Place Part III": {
+            "in_2027_slate": true,
+            "rank": 15,
+            "predicted_domestic_revenue": 171134509
+          },
+          "Treasure Island": {
+            "in_2027_slate": true,
+            "rank": 8,
+            "predicted_domestic_revenue": 109683798
+          },
+          "The Resurrection of the Christ: Part One": {
+            "in_2027_slate": true,
+            "rank": 9,
+            "predicted_domestic_revenue": 87045374
+          },
+          "24 Jump Street": {
+            "in_2027_slate": true,
+            "rank": 10,
+            "predicted_domestic_revenue": 106616933
+          }
+        }
+      },
+      "variant_a_drop_log_budget": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "slate_size": 100,
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 678431331
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 465157827
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 409782205
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 377864421
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 350560299
+          },
+          {
+            "rank": 6,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 273972431
+          },
+          {
+            "rank": 7,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 305723227
+          },
+          {
+            "rank": 8,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 304680110
+          },
+          {
+            "rank": 9,
+            "title": "24 Jump Street",
+            "predicted_domestic_revenue": 113799305
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 180414888
+          }
+        ],
+        "tracked_titles": {
+          "Shrek 5": {
+            "in_2027_slate": true,
+            "rank": 8,
+            "predicted_domestic_revenue": 304680110
+          },
+          "How to Train Your Dragon 2": {
+            "in_2027_slate": true,
+            "rank": 6,
+            "predicted_domestic_revenue": 273972431
+          },
+          "A Quiet Place Part III": {
+            "in_2027_slate": true,
+            "rank": 15,
+            "predicted_domestic_revenue": 192451028
+          },
+          "Treasure Island": {
+            "in_2027_slate": true,
+            "rank": 13,
+            "predicted_domestic_revenue": 78907049
+          },
+          "The Resurrection of the Christ: Part One": {
+            "in_2027_slate": true,
+            "rank": 43,
+            "predicted_domestic_revenue": 36735173
+          },
+          "24 Jump Street": {
+            "in_2027_slate": true,
+            "rank": 9,
+            "predicted_domestic_revenue": 113799305
+          }
+        },
+        "diffs_vs_baseline": {
+          "entered": [
+            "How to Train Your Dragon 2",
+            "Shrek 5"
+          ],
+          "dropped": [
+            "Treasure Island",
+            "The Resurrection of the Christ: Part One"
+          ],
+          "rank_changes": [
+            {
+              "title": "Avengers: Secret Wars",
+              "baseline_rank": 2,
+              "variant_rank": 1
+            },
+            {
+              "title": "Spider-Man: Beyond the Spider-Verse",
+              "baseline_rank": 1,
+              "variant_rank": 2
+            },
+            {
+              "title": "A Minecraft Movie: Squared",
+              "baseline_rank": 4,
+              "variant_rank": 3
+            },
+            {
+              "title": "Frozen III",
+              "baseline_rank": 3,
+              "variant_rank": 4
+            },
+            {
+              "title": "Man of Tomorrow",
+              "baseline_rank": 6,
+              "variant_rank": 7
+            },
+            {
+              "title": "24 Jump Street",
+              "baseline_rank": 10,
+              "variant_rank": 9
+            },
+            {
+              "title": "Star Wars: Starfighter",
+              "baseline_rank": 7,
+              "variant_rank": 10
+            }
+          ],
+          "top10_set_changed": true,
+          "order_changed": true
+        }
+      },
+      "variant_b_zero_budget": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "slate_size": 100,
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 678431331
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 465157827
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 409782205
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 377864421
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 350560299
+          },
+          {
+            "rank": 6,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 273972431
+          },
+          {
+            "rank": 7,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 305723227
+          },
+          {
+            "rank": 8,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 304680110
+          },
+          {
+            "rank": 9,
+            "title": "24 Jump Street",
+            "predicted_domestic_revenue": 113799305
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 180414888
+          }
+        ],
+        "tracked_titles": {
+          "Shrek 5": {
+            "in_2027_slate": true,
+            "rank": 8,
+            "predicted_domestic_revenue": 304680110
+          },
+          "How to Train Your Dragon 2": {
+            "in_2027_slate": true,
+            "rank": 6,
+            "predicted_domestic_revenue": 273972431
+          },
+          "A Quiet Place Part III": {
+            "in_2027_slate": true,
+            "rank": 15,
+            "predicted_domestic_revenue": 192451028
+          },
+          "Treasure Island": {
+            "in_2027_slate": true,
+            "rank": 13,
+            "predicted_domestic_revenue": 78907049
+          },
+          "The Resurrection of the Christ: Part One": {
+            "in_2027_slate": true,
+            "rank": 43,
+            "predicted_domestic_revenue": 36735173
+          },
+          "24 Jump Street": {
+            "in_2027_slate": true,
+            "rank": 9,
+            "predicted_domestic_revenue": 113799305
+          }
+        },
+        "diffs_vs_baseline": {
+          "entered": [
+            "How to Train Your Dragon 2",
+            "Shrek 5"
+          ],
+          "dropped": [
+            "Treasure Island",
+            "The Resurrection of the Christ: Part One"
+          ],
+          "rank_changes": [
+            {
+              "title": "Avengers: Secret Wars",
+              "baseline_rank": 2,
+              "variant_rank": 1
+            },
+            {
+              "title": "Spider-Man: Beyond the Spider-Verse",
+              "baseline_rank": 1,
+              "variant_rank": 2
+            },
+            {
+              "title": "A Minecraft Movie: Squared",
+              "baseline_rank": 4,
+              "variant_rank": 3
+            },
+            {
+              "title": "Frozen III",
+              "baseline_rank": 3,
+              "variant_rank": 4
+            },
+            {
+              "title": "Man of Tomorrow",
+              "baseline_rank": 6,
+              "variant_rank": 7
+            },
+            {
+              "title": "24 Jump Street",
+              "baseline_rank": 10,
+              "variant_rank": 9
+            },
+            {
+              "title": "Star Wars: Starfighter",
+              "baseline_rank": 7,
+              "variant_rank": 10
+            }
+          ],
+          "top10_set_changed": true,
+          "order_changed": true
+        }
+      }
+    },
+    "bayesian_ridge_v2": {
+      "baseline_tmdb_v2": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "slate_size": 100,
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 867275018
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 548211850
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 291330325
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 236304775
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 219930401
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 202002274
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 186049766
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 170358637
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 132839522
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 128201662
+          }
+        ],
+        "tracked_titles": {
+          "Shrek 5": {
+            "in_2027_slate": true,
+            "rank": 7,
+            "predicted_domestic_revenue": 186049766
+          },
+          "How to Train Your Dragon 2": {
+            "in_2027_slate": true,
+            "rank": 8,
+            "predicted_domestic_revenue": 170358637
+          },
+          "A Quiet Place Part III": {
+            "in_2027_slate": true,
+            "rank": 9,
+            "predicted_domestic_revenue": 132839522
+          },
+          "Treasure Island": {
+            "in_2027_slate": true,
+            "rank": 16,
+            "predicted_domestic_revenue": 58970470
+          },
+          "The Resurrection of the Christ: Part One": {
+            "in_2027_slate": true,
+            "rank": 35,
+            "predicted_domestic_revenue": 35880477
+          },
+          "24 Jump Street": {
+            "in_2027_slate": true,
+            "rank": 14,
+            "predicted_domestic_revenue": 65075055
+          }
+        }
+      },
+      "variant_a_drop_log_budget": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "slate_size": 100,
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 1065716700
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 596144934
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 328290632
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 275416757
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 248560848
+          },
+          {
+            "rank": 6,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 231012310
+          },
+          {
+            "rank": 7,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 218757700
+          },
+          {
+            "rank": 8,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 185066740
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 138544937
+          },
+          {
+            "rank": 10,
+            "title": "The Mummy: Book of the Dead",
+            "predicted_domestic_revenue": 136862107
+          }
+        ],
+        "tracked_titles": {
+          "Shrek 5": {
+            "in_2027_slate": true,
+            "rank": 6,
+            "predicted_domestic_revenue": 231012310
+          },
+          "How to Train Your Dragon 2": {
+            "in_2027_slate": true,
+            "rank": 7,
+            "predicted_domestic_revenue": 218757700
+          },
+          "A Quiet Place Part III": {
+            "in_2027_slate": true,
+            "rank": 9,
+            "predicted_domestic_revenue": 138544937
+          },
+          "Treasure Island": {
+            "in_2027_slate": true,
+            "rank": 19,
+            "predicted_domestic_revenue": 53610573
+          },
+          "The Resurrection of the Christ: Part One": {
+            "in_2027_slate": true,
+            "rank": 52,
+            "predicted_domestic_revenue": 23411794
+          },
+          "24 Jump Street": {
+            "in_2027_slate": true,
+            "rank": 15,
+            "predicted_domestic_revenue": 71766670
+          }
+        },
+        "diffs_vs_baseline": {
+          "entered": [
+            "The Mummy: Book of the Dead"
+          ],
+          "dropped": [
+            "Star Wars: Starfighter"
+          ],
+          "rank_changes": [
+            {
+              "title": "Sonic the Hedgehog 4",
+              "baseline_rank": 6,
+              "variant_rank": 5
+            },
+            {
+              "title": "Shrek 5",
+              "baseline_rank": 7,
+              "variant_rank": 6
+            },
+            {
+              "title": "How to Train Your Dragon 2",
+              "baseline_rank": 8,
+              "variant_rank": 7
+            },
+            {
+              "title": "Man of Tomorrow",
+              "baseline_rank": 5,
+              "variant_rank": 8
+            }
+          ],
+          "top10_set_changed": true,
+          "order_changed": true
+        }
+      },
+      "variant_b_zero_budget": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "slate_size": 100,
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 1065716700
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 596144934
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 328290632
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 275416757
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 248560848
+          },
+          {
+            "rank": 6,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 231012310
+          },
+          {
+            "rank": 7,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 218757700
+          },
+          {
+            "rank": 8,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 185066740
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 138544937
+          },
+          {
+            "rank": 10,
+            "title": "The Mummy: Book of the Dead",
+            "predicted_domestic_revenue": 136862107
+          }
+        ],
+        "tracked_titles": {
+          "Shrek 5": {
+            "in_2027_slate": true,
+            "rank": 6,
+            "predicted_domestic_revenue": 231012310
+          },
+          "How to Train Your Dragon 2": {
+            "in_2027_slate": true,
+            "rank": 7,
+            "predicted_domestic_revenue": 218757700
+          },
+          "A Quiet Place Part III": {
+            "in_2027_slate": true,
+            "rank": 9,
+            "predicted_domestic_revenue": 138544937
+          },
+          "Treasure Island": {
+            "in_2027_slate": true,
+            "rank": 19,
+            "predicted_domestic_revenue": 53610573
+          },
+          "The Resurrection of the Christ: Part One": {
+            "in_2027_slate": true,
+            "rank": 52,
+            "predicted_domestic_revenue": 23411794
+          },
+          "24 Jump Street": {
+            "in_2027_slate": true,
+            "rank": 15,
+            "predicted_domestic_revenue": 71766670
+          }
+        },
+        "diffs_vs_baseline": {
+          "entered": [
+            "The Mummy: Book of the Dead"
+          ],
+          "dropped": [
+            "Star Wars: Starfighter"
+          ],
+          "rank_changes": [
+            {
+              "title": "Sonic the Hedgehog 4",
+              "baseline_rank": 6,
+              "variant_rank": 5
+            },
+            {
+              "title": "Shrek 5",
+              "baseline_rank": 7,
+              "variant_rank": 6
+            },
+            {
+              "title": "How to Train Your Dragon 2",
+              "baseline_rank": 8,
+              "variant_rank": 7
+            },
+            {
+              "title": "Man of Tomorrow",
+              "baseline_rank": 5,
+              "variant_rank": 8
+            }
+          ],
+          "top10_set_changed": true,
+          "order_changed": true
+        }
+      }
+    }
+  },
+  "budget_perturbation_invariance": {
+    "perturbations": {
+      "random_seeds": [
+        1,
+        2
+      ],
+      "random_distribution": "uniform(1e6, 4e8) rounded, all rows",
+      "constant": [
+        0.0
+      ]
+    },
+    "n_perturbations": 3,
+    "variant_b_features_identical": true,
+    "variant_b_predictions_identical": true,
+    "per_perturbation": {
+      "random_seed_1": {
+        "variant_b_features_identical": true,
+        "variant_b_predictions_identical": true,
+        "variant_a_features_identical": true,
+        "baseline_features_changed": true,
+        "baseline_predictions_changed": true
+      },
+      "random_seed_2": {
+        "variant_b_features_identical": true,
+        "variant_b_predictions_identical": true,
+        "variant_a_features_identical": true,
+        "baseline_features_changed": true,
+        "baseline_predictions_changed": true
+      },
+      "zero": {
+        "variant_b_features_identical": true,
+        "variant_b_predictions_identical": true,
+        "variant_a_features_identical": true,
+        "baseline_features_changed": true,
+        "baseline_predictions_changed": true
+      }
+    },
+    "scope": "features and predictions compared for all folds 2023-2026 backtest and 2027 forecast, both finalists",
+    "baseline_sanity_contrast": {
+      "baseline_features_changed": true,
+      "baseline_predictions_changed": true,
+      "expected": "baseline SHOULD change when budget is perturbed (log_budget is an input)"
+    }
+  }
+}

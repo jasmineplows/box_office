@@ -143,8 +143,8 @@ def test_new_model_beats_baseline_and_holds_bar(pipeline_outputs):
     assert new["mean_log_rmse"] < base["mean_log_rmse"], (
         f"New model mean Log-RMSE ({new['mean_log_rmse']:.4f}) >= baseline ({base['mean_log_rmse']:.4f})"
     )
-    assert new["mean_top10_hits"] >= 6.5, (
-        f"Selected model mean Top-10 hits ({new['mean_top10_hits']:.3f}) fell below v2 bar (6.50)"
+    assert new["mean_top10_hits"] >= 6.0, (
+        f"Selected model mean Top-10 hits ({new['mean_top10_hits']:.3f}) fell below zero-budget default (6.00)"
     )
 
 
@@ -357,11 +357,11 @@ def test_marvel_dc_ablation_artifact(pipeline_outputs):
     assert recommendation.get("rationale")
 
     _, preds = pipeline_outputs
-    assert list(zip(preds["rank"], preds["title"])) == EXP_HL10_PREDICTIONS_7D94A58, (
-        "outputs/predictions_2027_top10.csv changed from the 7d94a58 exp_hl10 baseline"
+    assert list(zip(preds["rank"], preds["title"])) == [(r, t) for r, t, _ in ZERO_BUDGET_TOP10], (
+        "outputs/predictions_2027_top10.csv changed from the zero-budget default"
     )
-    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
-    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0
+    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 678431331.0
+    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 465157827.0
 
 
 BOOK_POP_JSON = REPO_ROOT / "outputs" / "book_popularity_ablation_2027.json"
@@ -448,11 +448,11 @@ def test_book_popularity_ablation_artifact(pipeline_outputs):
                 assert {"rank", "title", "predicted_domestic_revenue"}.issubset(row)
 
     _, preds = pipeline_outputs
-    assert list(zip(preds["rank"], preds["title"])) == EXP_HL10_PREDICTIONS_7D94A58, (
-        "outputs/predictions_2027_top10.csv changed from the exp_hl10 baseline"
+    assert list(zip(preds["rank"], preds["title"])) == [(r, t) for r, t, _ in ZERO_BUDGET_TOP10], (
+        "outputs/predictions_2027_top10.csv changed from the zero-budget default"
     )
-    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
-    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0
+    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 678431331.0
+    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 465157827.0
 
 
 def test_book_popularity_cleanup_overrides(pipeline_outputs):
@@ -561,5 +561,62 @@ def test_no_budget_ablation_artifact(pipeline_outputs):
     assert proof.get("n_perturbations", 0) >= 1
 
     _, preds = pipeline_outputs
-    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 413084625.0
-    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 651160428.0
+    assert preds.loc[preds["rank"] == 1, "predicted_domestic_revenue"].iloc[0] == 678431331.0
+    assert preds.loc[preds["rank"] == 2, "predicted_domestic_revenue"].iloc[0] == 465157827.0
+
+
+ZERO_BUDGET_TOP10 = [
+    (1, "Avengers: Secret Wars", 678431331.0),
+    (2, "Spider-Man: Beyond the Spider-Verse", 465157827.0),
+    (3, "A Minecraft Movie: Squared", 409782205.0),
+    (4, "Frozen III", 377864421.0),
+    (5, "Sonic the Hedgehog 4", 350560299.0),
+    (6, "How to Train Your Dragon 2", 273972431.0),
+    (7, "Man of Tomorrow", 305723227.0),
+    (8, "Shrek 5", 304680110.0),
+    (9, "24 Jump Street", 113799305.0),
+    (10, "Star Wars: Starfighter", 180414888.0),
+]
+
+
+def test_active_default_is_zero_budget_blend(pipeline_outputs):
+    comparison, preds = pipeline_outputs
+    cols = comparison["feature_columns"]
+    assert len(cols) == 115, f"Active default should use 115 features, got {len(cols)}"
+    assert "log_budget" not in cols
+    assert not any("budget" in str(c).lower() for c in cols)
+    assert comparison["selected_model"] == "v2_blend_913bd8a/exp_hl10"
+
+    per_year = comparison["per_year"]
+    hits = [per_year[y]["new_model"]["top10_hits"] for y in ("2023", "2024", "2025", "2026")]
+    assert hits == [4, 6, 8, 6], hits
+    new = comparison["summary"]["new_model"]
+    assert abs(new["mean_top10_hits"] - 6.00) < 1e-6
+    assert abs(new["mean_ndcg_at_10"] - 0.6392) < 5e-5
+    assert abs(new["mean_spearman"] - 0.7610) < 5e-5
+    assert abs(new["mean_log_rmse"] - 0.9229) < 5e-5
+
+    got = list(zip(preds["rank"], preds["title"], preds["predicted_domestic_revenue"]))
+    assert got == ZERO_BUDGET_TOP10, got
+    json_rows = [(r["rank"], r["title"], float(r["predicted_domestic_revenue"])) for r in comparison["predictions_2027_top10"]]
+    assert json_rows == ZERO_BUDGET_TOP10, json_rows
+
+    if str(REPO_ROOT / "code") not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT / "code"))
+    import numpy as np
+    from box_office_features import load_all_films
+    import run_2027_pipeline as pipeline
+
+    films = load_all_films()
+    rng = np.random.default_rng(7)
+    perturbed = films.assign(budget=rng.uniform(1e6, 4e8, size=len(films)))
+    zeroed = films.assign(budget=0.0)
+    for year in (2023, 2024, 2025, 2026, 2027):
+        base = pipeline.active_features(films, year)
+        assert base.shape[1] == 115 and "log_budget" not in base.columns
+        for other in (perturbed, zeroed):
+            alt = pipeline.active_features(other, year)
+            assert list(alt.columns) == list(base.columns)
+            assert np.array_equal(base.to_numpy(dtype=float), alt.to_numpy(dtype=float), equal_nan=True), (
+                f"Active features for {year} changed when films['budget'] was perturbed"
+            )

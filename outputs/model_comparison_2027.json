@@ -1,7 +1,7 @@
 {
   "selected_model": "v2_blend_913bd8a/exp_hl10",
   "feature_tier": "tmdb_v2",
-  "model_description": "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, distributor, cast, calendar, genre, release-window competition and prior-year market features. Pandemic years 2020-2021 are down-weighted to 0.3 and training years decay exponentially with a 10-year half-life (weight 0.5 ** ((Y-1-year)/10), so the latest training year counts 1.0). The ranking score is the standardized mean regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is expm1 of the mean regressor log prediction. Blank BOM distributors on the 2027 calendar are resolved from the primary TMDB production company (history keeps its BOM distributors).",
+  "model_description": "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on 115 leakage-free tmdb_v2 features (log_budget excluded: zero TMDB budget input) covering franchise, distributor, cast, calendar, genre, release-window competition and prior-year market features. Pandemic years 2020-2021 are down-weighted to 0.3 and training years decay exponentially with a 10-year half-life (weight 0.5 ** ((Y-1-year)/10), so the latest training year counts 1.0). The ranking score is the standardized mean regressor log prediction plus 3.0 times the standardized ranker score; predicted revenue is expm1 of the mean regressor log prediction. Blank BOM distributors on the 2027 calendar are resolved from the primary TMDB production company (history keeps its BOM distributors).",
   "baseline_description": "Last year's XGBoost regressor on log1p domestic revenue (n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, median imputation, pandemic years weighted 0.3) using the baseline feature set: calendar, genre, studio, sequel/title flags, franchise prior revenue and cast prior revenue, with no distributor, competition or market features. The repo's per-fold grid search was replaced by these fixed settings.",
   "data_sources": [
     "data/dataset_domestic_processed.csv (2010-2025 history)",
@@ -129,8 +129,7 @@
     "is_musical_genre",
     "is_biopic_genre",
     "runtime_tmdb",
-    "in_collection",
-    "log_budget"
+    "in_collection"
   ],
   "per_year": {
     "2023": {
@@ -172,20 +171,20 @@
         "n_eval": 140,
         "top10_hits": 4,
         "top10_recall": 0.4,
-        "ndcg_at_10": 0.4091646572545589,
-        "spearman": 0.8089619830775899,
-        "log_rmse": 0.9605073936784229,
+        "ndcg_at_10": 0.504944216801408,
+        "spearman": 0.8187999593278159,
+        "log_rmse": 0.9472277341173742,
         "predicted_top10": [
           "Guardians of the Galaxy Vol. 3",
           "Indiana Jones and the Dial of Destiny",
-          "Aquaman and the Lost Kingdom",
+          "Spider-Man: Across the Spider-Verse",
           "Ant-Man and the Wasp: Quantumania",
+          "Aquaman and the Lost Kingdom",
           "The Marvels",
           "Mission: Impossible - Dead Reckoning Part One",
-          "Fast X",
-          "Spider-Man: Across the Spider-Verse",
+          "The Super Mario Bros. Movie",
           "The Flash",
-          "The Little Mermaid"
+          "Fast X"
         ],
         "actual_top10": [
           "Barbie",
@@ -238,22 +237,22 @@
       "new_model": {
         "train_max_year": 2023,
         "n_eval": 168,
-        "top10_hits": 7,
-        "top10_recall": 0.7,
-        "ndcg_at_10": 0.7691353957547064,
-        "spearman": 0.7559429466994916,
-        "log_rmse": 0.8424338866545406,
+        "top10_hits": 6,
+        "top10_recall": 0.6,
+        "ndcg_at_10": 0.6393058959869096,
+        "spearman": 0.7715191583355282,
+        "log_rmse": 0.8322213916945812,
         "predicted_top10": [
-          "Deadpool & Wolverine",
           "Despicable Me 4",
           "Mufasa: The Lion King",
-          "Inside Out 2",
           "Dune: Part Two",
+          "Inside Out 2",
+          "Deadpool & Wolverine",
           "Gladiator II",
-          "Twisters",
-          "Joker: Folie \u00e0 Deux",
-          "Wicked",
-          "Red One"
+          "Venom: The Last Dance",
+          "Furiosa: A Mad Max Saga",
+          "Moana 2",
+          "Joker: Folie \u00e0 Deux"
         ],
         "actual_top10": [
           "Inside Out 2",
@@ -306,22 +305,22 @@
       "new_model": {
         "train_max_year": 2024,
         "n_eval": 190,
-        "top10_hits": 9,
-        "top10_recall": 0.9,
-        "ndcg_at_10": 0.7532629734945007,
-        "spearman": 0.8471764052364771,
-        "log_rmse": 0.7643703708470966,
+        "top10_hits": 8,
+        "top10_recall": 0.8,
+        "ndcg_at_10": 0.6617653995392259,
+        "spearman": 0.8343310282687524,
+        "log_rmse": 0.7778181394815912,
         "predicted_top10": [
           "Avatar: Fire and Ash",
           "Wicked: For Good",
-          "Jurassic World Rebirth",
           "How to Train Your Dragon",
+          "Jurassic World Rebirth",
+          "Zootopia 2",
           "Captain America: Brave New World",
           "A Minecraft Movie",
-          "Zootopia 2",
-          "Superman",
           "Mission: Impossible - The Final Reckoning",
-          "Lilo & Stitch"
+          "Superman",
+          "Thunderbolts*"
         ],
         "actual_top10": [
           "A Minecraft Movie",
@@ -374,22 +373,22 @@
       "new_model": {
         "train_max_year": 2025,
         "n_eval": 166,
-        "top10_hits": 7,
-        "top10_recall": 0.7,
-        "ndcg_at_10": 0.7909898795317384,
-        "spearman": 0.6147752687396293,
-        "log_rmse": 1.1155113168825561,
+        "top10_hits": 6,
+        "top10_recall": 0.6,
+        "ndcg_at_10": 0.750733119196265,
+        "spearman": 0.619361058824301,
+        "log_rmse": 1.1342762499791044,
         "predicted_top10": [
           "Avengers: Doomsday",
-          "Toy Story 5",
           "Spider-Man: Brand New Day",
+          "Toy Story 5",
           "The Super Mario Galaxy Movie",
           "Dune: Part Three",
-          "The Devil Wears Prada 2",
           "Star Wars: The Mandalorian and Grogu",
+          "The Devil Wears Prada 2",
           "The Odyssey",
-          "Moana",
-          "Michael"
+          "Practical Magic 2",
+          "Moana"
         ],
         "actual_top10": [
           "Spider-Man: Brand New Day",
@@ -414,92 +413,92 @@
       "mean_log_rmse": 1.1492104746820446
     },
     "new_model": {
-      "mean_top10_hits": 6.75,
-      "mean_ndcg_at_10": 0.6806382265088761,
-      "mean_spearman": 0.7567141509382969,
-      "mean_log_rmse": 0.9207057420156541
+      "mean_top10_hits": 6.0,
+      "mean_ndcg_at_10": 0.639187157880952,
+      "mean_spearman": 0.7610028011890994,
+      "mean_log_rmse": 0.9228858788181628
     }
   },
   "predictions_2027_top10": [
     {
       "rank": 1,
-      "title": "Spider-Man: Beyond the Spider-Verse",
-      "release_date": "2027-06-18",
-      "distributor": "Columbia Pictures",
-      "predicted_domestic_revenue": 413084625.0,
-      "score": 13.186492
-    },
-    {
-      "rank": 2,
       "title": "Avengers: Secret Wars",
       "release_date": "2027-12-17",
       "distributor": "Walt Disney Studios Motion Pictures",
-      "predicted_domestic_revenue": 651160428.0,
-      "score": 13.082282
+      "predicted_domestic_revenue": 678431331.0,
+      "score": 12.625223
+    },
+    {
+      "rank": 2,
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "release_date": "2027-06-18",
+      "distributor": "Columbia Pictures",
+      "predicted_domestic_revenue": 465157827.0,
+      "score": 11.36785
     },
     {
       "rank": 3,
-      "title": "Frozen III",
-      "release_date": "2027-11-24",
-      "distributor": "Walt Disney Studios Motion Pictures",
-      "predicted_domestic_revenue": 352908363.0,
-      "score": 10.029072
-    },
-    {
-      "rank": 4,
       "title": "A Minecraft Movie: Squared",
       "release_date": "2027-07-23",
       "distributor": "Warner Bros.",
-      "predicted_domestic_revenue": 332907693.0,
-      "score": 9.698599
+      "predicted_domestic_revenue": 409782205.0,
+      "score": 9.910756
+    },
+    {
+      "rank": 4,
+      "title": "Frozen III",
+      "release_date": "2027-11-24",
+      "distributor": "Walt Disney Studios Motion Pictures",
+      "predicted_domestic_revenue": 377864421.0,
+      "score": 9.275939
     },
     {
       "rank": 5,
       "title": "Sonic the Hedgehog 4",
       "release_date": "2027-03-19",
       "distributor": "Paramount Pictures",
-      "predicted_domestic_revenue": 302168928.0,
-      "score": 9.282464
+      "predicted_domestic_revenue": 350560299.0,
+      "score": 7.179021
     },
     {
       "rank": 6,
-      "title": "Man of Tomorrow",
-      "release_date": "2027-07-09",
-      "distributor": "Warner Bros.",
-      "predicted_domestic_revenue": 349071276.0,
-      "score": 8.399063
+      "title": "How to Train Your Dragon 2",
+      "release_date": "2027-05-21",
+      "distributor": "Universal Pictures",
+      "predicted_domestic_revenue": 273972431.0,
+      "score": 7.04341
     },
     {
       "rank": 7,
-      "title": "Star Wars: Starfighter",
-      "release_date": "2027-05-28",
-      "distributor": "Walt Disney Studios Motion Pictures",
-      "predicted_domestic_revenue": 182605813.0,
-      "score": 7.441334
+      "title": "Man of Tomorrow",
+      "release_date": "2027-07-09",
+      "distributor": "Warner Bros.",
+      "predicted_domestic_revenue": 305723227.0,
+      "score": 6.160756
     },
     {
       "rank": 8,
-      "title": "Treasure Island",
-      "release_date": "2027-11-11",
-      "distributor": "Columbia Pictures",
-      "predicted_domestic_revenue": 109683798.0,
-      "score": 6.598693
+      "title": "Shrek 5",
+      "release_date": "2027-06-30",
+      "distributor": "Universal Pictures",
+      "predicted_domestic_revenue": 304680110.0,
+      "score": 5.734753
     },
     {
       "rank": 9,
-      "title": "The Resurrection of the Christ: Part One",
-      "release_date": "2027-05-06",
-      "distributor": "Lionsgate",
-      "predicted_domestic_revenue": 87045374.0,
-      "score": 6.488214
-    },
-    {
-      "rank": 10,
       "title": "24 Jump Street",
       "release_date": "2027-12-10",
       "distributor": "Columbia Pictures",
-      "predicted_domestic_revenue": 106616933.0,
-      "score": 5.852449
+      "predicted_domestic_revenue": 113799305.0,
+      "score": 5.290513
+    },
+    {
+      "rank": 10,
+      "title": "Star Wars: Starfighter",
+      "release_date": "2027-05-28",
+      "distributor": "Walt Disney Studios Motion Pictures",
+      "predicted_domestic_revenue": 180414888.0,
+      "score": 5.18426
     }
   ]
 }

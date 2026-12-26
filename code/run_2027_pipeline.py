@@ -27,7 +27,7 @@ FEATURE_TIER = "tmdb_v2"
 
 MODEL_DESCRIPTION = (
     "Rank-blend ensemble: LightGBM LambdaRank (NDCG@10, one query per release year) plus CatBoost, "
-    "LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on leakage-free franchise, "
+    "LightGBM, XGBoost and Ridge log1p-revenue regressors, trained on 115 leakage-free tmdb_v2 features (log_budget excluded: zero TMDB budget input) covering franchise, "
     "distributor, cast, calendar, genre, release-window competition and prior-year market features. "
     "Pandemic years 2020-2021 are down-weighted to 0.3 and training years decay exponentially with a 10-year "
     "half-life (weight 0.5 ** ((Y-1-year)/10), so the latest training year counts 1.0). The ranking score is the standardized mean "
@@ -56,8 +56,15 @@ def fold_split(films: pd.DataFrame, year: int) -> tuple[pd.DataFrame, pd.DataFra
     return visible, fold_features.loc[visible.index]
 
 
+def active_features(films: pd.DataFrame, year: int) -> pd.DataFrame:
+    """Default-model features for films up to ``year``: tmdb_v2 without log_budget (115 columns, no TMDB budget)."""
+    _, features = fold_split(films, year)
+    return features.drop(columns=["log_budget"])
+
+
 def run_fold(films: pd.DataFrame, year: int) -> dict:
-    visible, features = fold_split(films, year)
+    visible = films[films["year"] <= year]
+    features = active_features(films, year)
     train_mask = (visible["year"] < year).to_numpy()
     eval_mask = (visible["year"] == year).to_numpy()
     train, evaluation = visible[train_mask], visible[eval_mask]
@@ -94,7 +101,7 @@ def summarize(per_year: dict[str, dict]) -> dict:
 
 
 def predict_forecast_year(films: pd.DataFrame) -> pd.DataFrame:
-    features = build_features(films, tier=FEATURE_TIER)
+    features = active_features(films, FORECAST_YEAR)
     train = films[films["year"] < FORECAST_YEAR]
     slate = films[films["year"] == FORECAST_YEAR]
     weights = recency_weights(train["year"], FORECAST_YEAR, PANDEMIC_YEARS, RECENCY_SCHEME)
@@ -123,7 +130,7 @@ def main() -> None:
         "baseline_description": BASELINE_DESCRIPTION,
         "data_sources": DATA_SOURCES,
         "validation_years": VALIDATION_YEARS,
-        "feature_columns": list(build_features(films, tier=FEATURE_TIER).columns),
+        "feature_columns": list(active_features(films, FORECAST_YEAR).columns),
         "per_year": per_year,
         "summary": summarize(per_year),
         "predictions_2027_top10": predictions.to_dict(orient="records"),

@@ -1,0 +1,2406 @@
+{
+  "protocol": "Strictly < Y expanding window on 2023-2026 (features rebuilt from films <= Y), 2020-2021 x0.3 plus the finalist's decay config, backfill_distributor='forecast' for 2027. Book features joined on (tmdb_id, year). Non-default ablation; tmdb_v2 defaults are unchanged.",
+  "finalists": [
+    "v2_blend_913bd8a/exp_hl10",
+    "bayesian_ridge_v2/exp_hl7"
+  ],
+  "missing_data_convention": "Flags 0 and counts NaN for films outside the 488-film target set or where a source is unavailable; availability indicators mark usable rows.",
+  "variants": {
+    "baseline_tmdb_v2": {
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget"
+      ]
+    },
+    "variant_a_lit_keywords": {
+      "added_features": [
+        "kw_literary_extra"
+      ],
+      "n_features": 117,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget",
+        "kw_literary_extra"
+      ]
+    },
+    "variant_b_wiki_views": {
+      "added_features": [
+        "wiki_book_views_prev_yr_log",
+        "wiki_book_views_available"
+      ],
+      "n_features": 118,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget",
+        "wiki_book_views_prev_yr_log",
+        "wiki_book_views_available"
+      ]
+    },
+    "variant_c_openlibrary_logs": {
+      "added_features": [
+        "ol_want_to_read_pre_y_log",
+        "ol_already_read_pre_y_log",
+        "ol_total_logs_pre_y_log",
+        "ol_logs_available"
+      ],
+      "n_features": 120,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget",
+        "ol_want_to_read_pre_y_log",
+        "ol_already_read_pre_y_log",
+        "ol_total_logs_pre_y_log",
+        "ol_logs_available"
+      ]
+    },
+    "variant_d_combined": {
+      "added_features": [
+        "kw_literary_extra",
+        "wiki_book_views_prev_yr_log",
+        "wiki_book_views_available",
+        "ol_want_to_read_pre_y_log",
+        "ol_already_read_pre_y_log",
+        "ol_total_logs_pre_y_log",
+        "ol_logs_available"
+      ],
+      "n_features": 123,
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget",
+        "kw_literary_extra",
+        "wiki_book_views_prev_yr_log",
+        "wiki_book_views_available",
+        "ol_want_to_read_pre_y_log",
+        "ol_already_read_pre_y_log",
+        "ol_total_logs_pre_y_log",
+        "ol_logs_available"
+      ]
+    }
+  },
+  "literary_keyword_overlap": {
+    "cache_target_films": 488,
+    "kw_novel": 426,
+    "kw_literary_extra": 71,
+    "both": 9,
+    "literary_extra_only": 62,
+    "coverage_json_kw_overlap": 9,
+    "films_in_model_table_with_literary_extra": 71,
+    "models_with_book_row_matched": 484
+  },
+  "feature_availability": {
+    "wiki_available_rows_by_year": {
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 20,
+      "2017": 19,
+      "2018": 22,
+      "2019": 11,
+      "2020": 7,
+      "2021": 7,
+      "2022": 9,
+      "2023": 19,
+      "2024": 12,
+      "2025": 20,
+      "2026": 19,
+      "2027": 9
+    },
+    "ol_available_rows_by_year": {
+      "2010": 0,
+      "2011": 0,
+      "2012": 0,
+      "2013": 0,
+      "2014": 0,
+      "2015": 0,
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 14,
+      "2020": 9,
+      "2021": 8,
+      "2022": 12,
+      "2023": 19,
+      "2024": 16,
+      "2025": 20,
+      "2026": 19,
+      "2027": 9
+    }
+  },
+  "open_library_cutoff": "film_year >= 2019; earlier years NaN (dump starts 2017-10-27, latest shelf dates).",
+  "results": {
+    "baseline_tmdb_v2": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.4091646572545589,
+            "spearman": 0.8089619830775899,
+            "log_rmse": 0.9605073936784229
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7691353957547064,
+            "spearman": 0.7559429466994916,
+            "log_rmse": 0.8424338866545406
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7532629734945007,
+            "spearman": 0.8471764052364771,
+            "log_rmse": 0.7643703708470966
+          },
+          "2026": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7909898795317384,
+            "spearman": 0.6147752687396293,
+            "log_rmse": 1.1155113168825561
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6806382265088761,
+          "mean_spearman": 0.7567141509382969,
+          "mean_log_rmse": 0.9207057420156541
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.5793822547701268,
+            "spearman": 0.8554534729766905,
+            "log_rmse": 0.9846934364283684
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7659133324732543,
+            "spearman": 0.882064831915909,
+            "log_rmse": 0.8375622865204472
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7375898919939382,
+            "spearman": 0.8960910128724955,
+            "log_rmse": 0.7821194675269633
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7212611345375392,
+            "spearman": 0.6576109555259689,
+            "log_rmse": 1.135965593437515
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 7.0,
+          "mean_ndcg_at_10": 0.7010366534437146,
+          "mean_spearman": 0.822805068322766,
+          "mean_log_rmse": 0.9350851959783235
+        }
+      }
+    },
+    "variant_a_lit_keywords": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.5049188169131981,
+            "spearman": 0.8040965691729994,
+            "log_rmse": 0.9564737326478547
+          },
+          "2024": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.6755431952162929,
+            "spearman": 0.7544737792846373,
+            "log_rmse": 0.8444631085049608
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6542027772476158,
+            "spearman": 0.8566905920997957,
+            "log_rmse": 0.761959937562545
+          },
+          "2026": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7909898795317384,
+            "spearman": 0.634049753723659,
+            "log_rmse": 1.1088955791545136
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6564136672272113,
+          "mean_spearman": 0.7623276735702729,
+          "mean_log_rmse": 0.9179480894674685
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.5793822547701268,
+            "spearman": 0.8573209172349019,
+            "log_rmse": 0.9795544114108636
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7627190120503541,
+            "spearman": 0.8812676092876934,
+            "log_rmse": 0.839717065098713
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7367913118882132,
+            "spearman": 0.896981546361541,
+            "log_rmse": 0.7810564548139883
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7255964964964935,
+            "spearman": 0.6553888936256732,
+            "log_rmse": 1.1349308544494179
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 7.0,
+          "mean_ndcg_at_10": 0.7011222688012969,
+          "mean_spearman": 0.8227397416274524,
+          "mean_log_rmse": 0.9338146964432457
+        }
+      }
+    },
+    "variant_b_wiki_views": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.45852267951526526,
+            "spearman": 0.8109387624797247,
+            "log_rmse": 0.9590614060402018
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7086572476783186,
+            "spearman": 0.7400060867316429,
+            "log_rmse": 0.8490405732549522
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6542027772476158,
+            "spearman": 0.836832919996326,
+            "log_rmse": 0.7664040418139907
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.752732529147385,
+            "spearman": 0.6443913924615173,
+            "log_rmse": 1.1103421456079243
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6435288083971462,
+          "mean_spearman": 0.7580422904173028,
+          "mean_log_rmse": 0.9212120416792673
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.5291538462097757,
+            "spearman": 0.851803865872528,
+            "log_rmse": 0.9910676022403916
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7627190120503541,
+            "spearman": 0.8814473007372277,
+            "log_rmse": 0.8406706630498919
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6708284744928906,
+            "spearman": 0.8949083004194607,
+            "log_rmse": 0.7858633072238461
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7255964964964935,
+            "spearman": 0.6566429025847539,
+            "log_rmse": 1.1359076015136684
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6720744573123785,
+          "mean_spearman": 0.8212005924034925,
+          "mean_log_rmse": 0.9383772935069497
+        }
+      }
+    },
+    "variant_c_openlibrary_logs": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.41610484171601597,
+            "spearman": 0.8083978137349452,
+            "log_rmse": 0.9645164777736406
+          },
+          "2024": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.6106728200887821,
+            "spearman": 0.7724252081796588,
+            "log_rmse": 0.8448719464175071
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6503399741298954,
+            "spearman": 0.8294199722692421,
+            "log_rmse": 0.7634278399179485
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7496551234711278,
+            "spearman": 0.6338792294928216,
+            "log_rmse": 1.1118084975261668
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.0,
+          "mean_ndcg_at_10": 0.6066931898514554,
+          "mean_spearman": 0.7610305559191669,
+          "mean_log_rmse": 0.9211561904088158
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.5291538462097757,
+            "spearman": 0.8508329697944883,
+            "log_rmse": 0.9960878340231225
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7659133324732543,
+            "spearman": 0.8815206958363333,
+            "log_rmse": 0.8409715906495484
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7383532161073447,
+            "spearman": 0.8963849414111196,
+            "log_rmse": 0.7815604182409087
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7557335416327042,
+            "spearman": 0.6602344052311588,
+            "log_rmse": 1.1295072575708975
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 7.0,
+          "mean_ndcg_at_10": 0.6972884841057698,
+          "mean_spearman": 0.8222432530682751,
+          "mean_log_rmse": 0.9370317751211192
+        }
+      }
+    },
+    "variant_d_combined": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.46406665324567964,
+            "spearman": 0.8055310462612743,
+            "log_rmse": 0.9652793693857494
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.6350484218116123,
+            "spearman": 0.7540941494616776,
+            "log_rmse": 0.8506614674693912
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.652413910725189,
+            "spearman": 0.843677255967143,
+            "log_rmse": 0.7685945297226241
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7404960125594465,
+            "spearman": 0.6433813643250192,
+            "log_rmse": 1.1169559393591044
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6230062495854818,
+          "mean_spearman": 0.7616709540037786,
+          "mean_log_rmse": 0.9253728264842174
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.5222136617483186,
+            "spearman": 0.8514605535206085,
+            "log_rmse": 0.9916238590227003
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7627190120503541,
+            "spearman": 0.8793859107985565,
+            "log_rmse": 0.8437496264933485
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6708284744928906,
+            "spearman": 0.8957725902889861,
+            "log_rmse": 0.7854302983516882
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7557335416327042,
+            "spearman": 0.6569629634487871,
+            "log_rmse": 1.1294878502341712
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6778736724810669,
+          "mean_spearman": 0.8208955045142345,
+          "mean_log_rmse": 0.937572908525477
+        }
+      }
+    }
+  },
+  "sensitivity_2027": {
+    "v2_blend_913bd8a": {
+      "baseline_tmdb_v2": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 413084625
+          },
+          {
+            "rank": 2,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 651160428
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 352908363
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 332907693
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 302168928
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 349071276
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 182605813
+          },
+          {
+            "rank": 8,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 109683798
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 87045374
+          },
+          {
+            "rank": 10,
+            "title": "24 Jump Street",
+            "predicted_domestic_revenue": 106616933
+          }
+        ]
+      },
+      "variant_a_lit_keywords": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 633152396
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 418820807
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 339381101
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 341513994
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 300096878
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 365975658
+          },
+          {
+            "rank": 7,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 111027679
+          },
+          {
+            "rank": 8,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 185250336
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 96525096
+          },
+          {
+            "rank": 10,
+            "title": "Narnia: The Magician's Nephew",
+            "predicted_domestic_revenue": 36736818
+          }
+        ]
+      },
+      "variant_b_wiki_views": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 592508316
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 432827459
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 333488437
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 353324445
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 356398477
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 309531958
+          },
+          {
+            "rank": 7,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 115822938
+          },
+          {
+            "rank": 8,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 192395068
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 89242653
+          },
+          {
+            "rank": 10,
+            "title": "Narnia: The Magician's Nephew",
+            "predicted_domestic_revenue": 39805562
+          }
+        ]
+      },
+      "variant_c_openlibrary_logs": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 656134891
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 432874789
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 356003446
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 362097734
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 314802454
+          },
+          {
+            "rank": 6,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 180773969
+          },
+          {
+            "rank": 7,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 361047604
+          },
+          {
+            "rank": 8,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 121886767
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 88982237
+          },
+          {
+            "rank": 10,
+            "title": "Narnia: The Magician's Nephew",
+            "predicted_domestic_revenue": 41045982
+          }
+        ]
+      },
+      "variant_d_combined": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 398263621
+          },
+          {
+            "rank": 2,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 597481615
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 323348941
+          },
+          {
+            "rank": 4,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 291374834
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 342094815
+          },
+          {
+            "rank": 6,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 322223757
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 175923524
+          },
+          {
+            "rank": 8,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 84814405
+          },
+          {
+            "rank": 9,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 128056786
+          },
+          {
+            "rank": 10,
+            "title": "Narnia: The Magician's Nephew",
+            "predicted_domestic_revenue": 41650020
+          }
+        ]
+      }
+    },
+    "bayesian_ridge_v2": {
+      "baseline_tmdb_v2": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 867275018
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 548211850
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 291330325
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 236304775
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 219930401
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 202002274
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 186049766
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 170358637
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 132839522
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 128201662
+          }
+        ]
+      },
+      "variant_a_lit_keywords": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 865124154
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 553403158
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 283654026
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 235219687
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 218022204
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 198577305
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 181826429
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 163152247
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 131377162
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 124429737
+          }
+        ]
+      },
+      "variant_b_wiki_views": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 860630244
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 541307287
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 286788363
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 231584363
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 216975343
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 199015143
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 185534172
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 164564672
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 131417923
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 123898246
+          }
+        ]
+      },
+      "variant_c_openlibrary_logs": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 881343709
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 535675660
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 282665205
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 233451825
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 217932505
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 196267707
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 181778573
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 160737078
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 127143064
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 119495156
+          }
+        ]
+      },
+      "variant_d_combined": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 885439949
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 536935712
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 275942464
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 232488892
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 216442264
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 192482232
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 175715646
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 154694210
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 126720673
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 116058042
+          }
+        ]
+      }
+    }
+  },
+  "leakage_audit": {
+    "wiki_window_end_ok": true,
+    "wiki_check": "176 films with views: all film_year >= 2016 and window_months <= 12 (<= 6 for 2016); windows are defined to end at (Y-1)-12-31 by fetch_book_popularity.py.",
+    "ol_log_dates_ok": true,
+    "ol_check": "117 films with OL logs: every max_log_date year < film_year (latest margin: 1 year(s)).",
+    "ol_usage_cutoff": "OL counts used only for film_year >= 2019; earlier years are NaN with ol_logs_available=0 (dump starts 2017-10-27 and keeps each user's latest shelf date).",
+    "notes": [
+      "2016 films: Wikipedia views cover only Jul-Dec 2015 (6 months; the pageviews API starts 2015-07), so the 2016 value is roughly half-year and not comparable with 12-month later years. 2010-2015 are NaN.",
+      "2027 films: the Y-1 = 2026 Wikipedia window includes a partial December 2026 (data pulled before 2026-12-31) and OL logs run to 2026-11-30; 2027 book features are therefore slightly understated versus complete-year training rows. 2027 is forecast-only and never in a training or scoring fold of the 2023-2026 backtest.",
+      "Backtest folds for year Y use only cache columns dated < Y; training rows keep their own pre-Y values."
+    ]
+  },
+  "coverage_stats": {
+    "n_targets": 488,
+    "kw_novel": 426,
+    "kw_literary_extra": 71,
+    "kw_overlap": 9,
+    "union": 488,
+    "wiki_resolution_method_counts": {
+      "wikidata_p144": 330,
+      "unresolved": 136,
+      "manual_override": 7,
+      "wikipedia_search": 4,
+      "direct_title:(novel)": 4,
+      "direct_title:bare": 3,
+      "wikidata_p144_hop2": 3,
+      "direct_title:(short story)": 1
+    },
+    "wiki_resolved": 352,
+    "wiki_match_rate": 0.7213,
+    "wiki_views_available": 176,
+    "wiki_window_months_counts": {
+      "0": 312,
+      "12": 147,
+      "6": 20,
+      "10": 2,
+      "5": 2,
+      "2": 1,
+      "11": 1,
+      "4": 1,
+      "3": 1,
+      "8": 1
+    },
+    "wiki_views_note": "2010-2015 unavailable (API starts 2015-07); 2016 covers Jul-Dec 2015 only (6 months)",
+    "ol_status_counts": {
+      "ok": 323,
+      "no_book_title": 136,
+      "no_match": 29
+    },
+    "ol_match_method_counts": {
+      "exact_author": 287,
+      "exact": 28,
+      "manual_override": 6,
+      "subtitle_author": 2
+    },
+    "ol_unavailable_reasons": [
+      "manual override: no canonical Open Library work (series, folk tale or competing translations)",
+      "no source book resolved",
+      "no title match with first_publish_year < film year"
+    ],
+    "ol_dump": {
+      "url": "https://openlibrary.org/data/ol_dump_reading-log_latest.txt.gz",
+      "error": null,
+      "lines": 13503908,
+      "min_date": "2017-10-27",
+      "max_date": "2026-11-30",
+      "shelves": {
+        "Want to Read": 147758,
+        "Currently Reading": 7803,
+        "Already Read": 44381,
+        "Stopped Reading": 58
+      },
+      "header_ok": true
+    },
+    "max_log_date_year_lt_film_year_all_rows": true,
+    "wiki_override_audit": {
+      "file": "data/book_popularity_audit.json",
+      "unresolved": 25,
+      "confirmed_correct": 15,
+      "replaced": 7,
+      "ol_work_key_overrides": 13,
+      "ol_work_keys_all_end_in_W": true
+    },
+    "ol_note": "Counts use reading-log events dated before Y-01-01 only. Dump rows carry each user's latest shelf date, so a book re-shelved later is excluded from earlier years (undercount, never leak).",
+    "sanity_titles": [
+      {
+        "query": "Dune",
+        "found": true,
+        "tmdb_id": 693134,
+        "title": "Dune: Part Two",
+        "film_year": 2024,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Dune (novel)",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 1719594,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL893414W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 1612.0,
+        "ol_already_read_pre_y": 443.0,
+        "ol_total_logs_pre_y": 2173.0,
+        "max_log_date": "2023-12-31"
+      },
+      {
+        "query": "Dune",
+        "found": true,
+        "tmdb_id": 1170608,
+        "title": "Dune: Part Three",
+        "film_year": 2026,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Dune Messiah",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 739078,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL893461W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 503.0,
+        "ol_already_read_pre_y": 229.0,
+        "ol_total_logs_pre_y": 772.0,
+        "max_log_date": "2025-12-29"
+      },
+      {
+        "query": "Project Hail Mary",
+        "found": true,
+        "tmdb_id": 687163,
+        "title": "Project Hail Mary",
+        "film_year": 2026,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Project Hail Mary",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 1618373,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL21745884W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 601.0,
+        "ol_already_read_pre_y": 214.0,
+        "ol_total_logs_pre_y": 838.0,
+        "max_log_date": "2025-12-31"
+      },
+      {
+        "query": "The Hunger Games",
+        "found": true,
+        "tmdb_id": 70160,
+        "title": "The Hunger Games",
+        "film_year": 2012,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "The Hunger Games (novel)",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": null,
+        "wiki_views_window_months": 0,
+        "ol_work_key": "/works/OL5735363W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 0.0,
+        "ol_already_read_pre_y": 0.0,
+        "ol_total_logs_pre_y": 0.0,
+        "max_log_date": NaN
+      },
+      {
+        "query": "The Hunger Games",
+        "found": true,
+        "tmdb_id": 101299,
+        "title": "The Hunger Games: Catching Fire",
+        "film_year": 2013,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Catching Fire",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": null,
+        "wiki_views_window_months": 0,
+        "ol_work_key": "/works/OL5735360W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 0.0,
+        "ol_already_read_pre_y": 0.0,
+        "ol_total_logs_pre_y": 0.0,
+        "max_log_date": NaN
+      },
+      {
+        "query": "The Hunger Games",
+        "found": true,
+        "tmdb_id": 131631,
+        "title": "The Hunger Games: Mockingjay - Part 1",
+        "film_year": 2014,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Mockingjay",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": null,
+        "wiki_views_window_months": 0,
+        "ol_work_key": "/works/OL14908941W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 0.0,
+        "ol_already_read_pre_y": 0.0,
+        "ol_total_logs_pre_y": 0.0,
+        "max_log_date": NaN
+      },
+      {
+        "query": "The Hunger Games",
+        "found": true,
+        "tmdb_id": 131634,
+        "title": "The Hunger Games: Mockingjay - Part 2",
+        "film_year": 2015,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Mockingjay",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": null,
+        "wiki_views_window_months": 0,
+        "ol_work_key": "/works/OL14908941W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 0.0,
+        "ol_already_read_pre_y": 0.0,
+        "ol_total_logs_pre_y": 0.0,
+        "max_log_date": NaN
+      },
+      {
+        "query": "The Hunger Games",
+        "found": true,
+        "tmdb_id": 695721,
+        "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+        "film_year": 2023,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "The Ballad of Songbirds and Snakes",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 907632,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL20716197W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 304.0,
+        "ol_already_read_pre_y": 31.0,
+        "ol_total_logs_pre_y": 348.0,
+        "max_log_date": "2022-12-30"
+      },
+      {
+        "query": "The Hunger Games",
+        "found": true,
+        "tmdb_id": 1300968,
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "film_year": 2026,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Sunrise on the Reaping",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 2378641,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL43426400W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 724.0,
+        "ol_already_read_pre_y": 23.0,
+        "ol_total_logs_pre_y": 771.0,
+        "max_log_date": "2025-12-30"
+      },
+      {
+        "query": "Wicked",
+        "found": true,
+        "tmdb_id": 402431,
+        "title": "Wicked",
+        "film_year": 2024,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Wicked (Maguire novel)",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 129294,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL66218W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 1.0,
+        "ol_already_read_pre_y": 0.0,
+        "ol_total_logs_pre_y": 1.0,
+        "max_log_date": "2020-10-12"
+      },
+      {
+        "query": "Wicked",
+        "found": true,
+        "tmdb_id": 975773,
+        "title": "Wicked Little Letters",
+        "film_year": 2024,
+        "kw_novel": 0,
+        "kw_literary_extra": 0,
+        "in_targets": false,
+        "wiki_book_title": null,
+        "wiki_resolution_method": null,
+        "wiki_views_prev_yr": null,
+        "wiki_views_window_months": null,
+        "ol_work_key": null,
+        "ol_status": null,
+        "ol_want_to_read_pre_y": null,
+        "ol_already_read_pre_y": null,
+        "ol_total_logs_pre_y": null,
+        "max_log_date": null
+      },
+      {
+        "query": "Wicked",
+        "found": true,
+        "tmdb_id": 967941,
+        "title": "Wicked: For Good",
+        "film_year": 2025,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Wicked (Maguire novel)",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 2171402,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL66218W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 176.0,
+        "ol_already_read_pre_y": 11.0,
+        "ol_total_logs_pre_y": 191.0,
+        "max_log_date": "2024-12-31"
+      },
+      {
+        "query": "Oppenheimer",
+        "found": true,
+        "tmdb_id": 872585,
+        "title": "Oppenheimer",
+        "film_year": 2023,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "American Prometheus",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 189826,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL1905682W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 20.0,
+        "ol_already_read_pre_y": 8.0,
+        "ol_total_logs_pre_y": 29.0,
+        "max_log_date": "2022-12-28"
+      },
+      {
+        "query": "The Odyssey",
+        "found": true,
+        "tmdb_id": 1368337,
+        "title": "The Odyssey",
+        "film_year": 2026,
+        "kw_novel": 0,
+        "kw_literary_extra": 1,
+        "in_targets": true,
+        "wiki_book_title": "Odyssey",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 2758893,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL26446888W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 112.0,
+        "ol_already_read_pre_y": 9.0,
+        "ol_total_logs_pre_y": 129.0,
+        "max_log_date": "2025-12-28"
+      },
+      {
+        "query": "Treasure Island",
+        "found": true,
+        "tmdb_id": 1710881,
+        "title": "Treasure Island",
+        "film_year": 2027,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Treasure Island",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 549592,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL24034W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 1045.0,
+        "ol_already_read_pre_y": 212.0,
+        "ol_total_logs_pre_y": 1338.0,
+        "max_log_date": "2026-11-30"
+      },
+      {
+        "query": "The Magician's Nephew",
+        "found": true,
+        "tmdb_id": 1147572,
+        "title": "Narnia: The Magician's Nephew",
+        "film_year": 2027,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "The Magician's Nephew",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 598876,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL71042W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 812.0,
+        "ol_already_read_pre_y": 227.0,
+        "ol_total_logs_pre_y": 1077.0,
+        "max_log_date": "2026-11-30"
+      },
+      {
+        "query": "The Nightingale",
+        "found": true,
+        "tmdb_id": 458896,
+        "title": "The Nightingale",
+        "film_year": 2027,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "The Nightingale (Hannah novel)",
+        "wiki_resolution_method": "wikidata_p144",
+        "wiki_views_prev_yr": 599153,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL17116910W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 855.0,
+        "ol_already_read_pre_y": 105.0,
+        "ol_total_logs_pre_y": 1017.0,
+        "max_log_date": "2026-11-30"
+      },
+      {
+        "query": "Tomorrow, and Tomorrow, and Tomorrow",
+        "found": true,
+        "tmdb_id": 1284510,
+        "title": "Tomorrow, and Tomorrow, and Tomorrow",
+        "film_year": 2027,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": "Tomorrow, and Tomorrow, and Tomorrow (novel)",
+        "wiki_resolution_method": "direct_title:(novel)",
+        "wiki_views_prev_yr": 282059,
+        "wiki_views_window_months": 12,
+        "ol_work_key": "/works/OL26004554W",
+        "ol_status": "ok",
+        "ol_want_to_read_pre_y": 335.0,
+        "ol_already_read_pre_y": 60.0,
+        "ol_total_logs_pre_y": 404.0,
+        "max_log_date": "2026-11-23"
+      },
+      {
+        "query": "The Hunt for Gollum",
+        "found": true,
+        "tmdb_id": 1090869,
+        "title": "The Lord of the Rings: The Hunt for Gollum",
+        "film_year": 2027,
+        "kw_novel": 1,
+        "kw_literary_extra": 0,
+        "in_targets": true,
+        "wiki_book_title": NaN,
+        "wiki_resolution_method": "unresolved",
+        "wiki_views_prev_yr": null,
+        "wiki_views_window_months": 0,
+        "ol_work_key": NaN,
+        "ol_status": "no_book_title",
+        "ol_want_to_read_pre_y": NaN,
+        "ol_already_read_pre_y": NaN,
+        "ol_total_logs_pre_y": NaN,
+        "max_log_date": NaN
+      }
+    ]
+  },
+  "sanity_check_samples": [
+    {
+      "query": "Dune",
+      "title": "Dune: Part Two",
+      "film_year": 2024,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Dune (novel)",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 1719594.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 1612.0,
+      "ol_already_read_pre_y": 443.0,
+      "ol_total_logs_pre_y": 2173.0,
+      "ol_max_log_date": "2023-12-31",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Dune",
+      "title": "Dune: Part Three",
+      "film_year": 2026,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Dune Messiah",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 739078.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 503.0,
+      "ol_already_read_pre_y": 229.0,
+      "ol_total_logs_pre_y": 772.0,
+      "ol_max_log_date": "2025-12-29",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Project Hail Mary",
+      "title": "Project Hail Mary",
+      "film_year": 2026,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Project Hail Mary",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 1618373.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 601.0,
+      "ol_already_read_pre_y": 214.0,
+      "ol_total_logs_pre_y": 838.0,
+      "ol_max_log_date": "2025-12-31",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "The Hunger Games",
+      "title": "The Hunger Games",
+      "film_year": 2012,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "The Hunger Games (novel)",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": null,
+      "wiki_views_window_months": 0,
+      "ol_want_to_read_pre_y": 0.0,
+      "ol_already_read_pre_y": 0.0,
+      "ol_total_logs_pre_y": 0.0,
+      "ol_max_log_date": null,
+      "ol_used_in_model": false
+    },
+    {
+      "query": "The Hunger Games",
+      "title": "The Hunger Games: Catching Fire",
+      "film_year": 2013,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Catching Fire",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": null,
+      "wiki_views_window_months": 0,
+      "ol_want_to_read_pre_y": 0.0,
+      "ol_already_read_pre_y": 0.0,
+      "ol_total_logs_pre_y": 0.0,
+      "ol_max_log_date": null,
+      "ol_used_in_model": false
+    },
+    {
+      "query": "The Hunger Games",
+      "title": "The Hunger Games: Mockingjay - Part 1",
+      "film_year": 2014,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Mockingjay",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": null,
+      "wiki_views_window_months": 0,
+      "ol_want_to_read_pre_y": 0.0,
+      "ol_already_read_pre_y": 0.0,
+      "ol_total_logs_pre_y": 0.0,
+      "ol_max_log_date": null,
+      "ol_used_in_model": false
+    },
+    {
+      "query": "The Hunger Games",
+      "title": "The Hunger Games: Mockingjay - Part 2",
+      "film_year": 2015,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Mockingjay",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": null,
+      "wiki_views_window_months": 0,
+      "ol_want_to_read_pre_y": 0.0,
+      "ol_already_read_pre_y": 0.0,
+      "ol_total_logs_pre_y": 0.0,
+      "ol_max_log_date": null,
+      "ol_used_in_model": false
+    },
+    {
+      "query": "The Hunger Games",
+      "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+      "film_year": 2023,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "The Ballad of Songbirds and Snakes",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 907632.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 304.0,
+      "ol_already_read_pre_y": 31.0,
+      "ol_total_logs_pre_y": 348.0,
+      "ol_max_log_date": "2022-12-30",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "The Hunger Games",
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "film_year": 2026,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Sunrise on the Reaping",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 2378641.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 724.0,
+      "ol_already_read_pre_y": 23.0,
+      "ol_total_logs_pre_y": 771.0,
+      "ol_max_log_date": "2025-12-30",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Wicked",
+      "title": "Wicked",
+      "film_year": 2024,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Wicked (Maguire novel)",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 129294.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 1.0,
+      "ol_already_read_pre_y": 0.0,
+      "ol_total_logs_pre_y": 1.0,
+      "ol_max_log_date": "2020-10-12",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Wicked",
+      "title": "Wicked: For Good",
+      "film_year": 2025,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Wicked (Maguire novel)",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 2171402.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 176.0,
+      "ol_already_read_pre_y": 11.0,
+      "ol_total_logs_pre_y": 191.0,
+      "ol_max_log_date": "2024-12-31",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Oppenheimer",
+      "title": "Oppenheimer",
+      "film_year": 2023,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "American Prometheus",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 189826.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 20.0,
+      "ol_already_read_pre_y": 8.0,
+      "ol_total_logs_pre_y": 29.0,
+      "ol_max_log_date": "2022-12-28",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "The Odyssey",
+      "title": "The Odyssey",
+      "film_year": 2026,
+      "kw_novel": 0,
+      "kw_literary_extra": 1,
+      "wiki_book_title": "Odyssey",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 2758893.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 112.0,
+      "ol_already_read_pre_y": 9.0,
+      "ol_total_logs_pre_y": 129.0,
+      "ol_max_log_date": "2025-12-28",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Treasure Island",
+      "title": "Treasure Island",
+      "film_year": 2027,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Treasure Island",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 549592.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 1045.0,
+      "ol_already_read_pre_y": 212.0,
+      "ol_total_logs_pre_y": 1338.0,
+      "ol_max_log_date": "2026-11-30",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Narnia: The Magician's Nephew",
+      "title": "Narnia: The Magician's Nephew",
+      "film_year": 2027,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "The Magician's Nephew",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 598876.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 812.0,
+      "ol_already_read_pre_y": 227.0,
+      "ol_total_logs_pre_y": 1077.0,
+      "ol_max_log_date": "2026-11-30",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "The Nightingale",
+      "title": "The Nightingale",
+      "film_year": 2027,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "The Nightingale (Hannah novel)",
+      "wiki_resolution_method": "wikidata_p144",
+      "wiki_views_prev_yr": 599153.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 855.0,
+      "ol_already_read_pre_y": 105.0,
+      "ol_total_logs_pre_y": 1017.0,
+      "ol_max_log_date": "2026-11-30",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "Tomorrow, and Tomorrow, and Tomorrow",
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "film_year": 2027,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": "Tomorrow, and Tomorrow, and Tomorrow (novel)",
+      "wiki_resolution_method": "direct_title:(novel)",
+      "wiki_views_prev_yr": 282059.0,
+      "wiki_views_window_months": 12,
+      "ol_want_to_read_pre_y": 335.0,
+      "ol_already_read_pre_y": 60.0,
+      "ol_total_logs_pre_y": 404.0,
+      "ol_max_log_date": "2026-11-23",
+      "ol_used_in_model": true
+    },
+    {
+      "query": "The Lord of the Rings: The Hunt for Gollum",
+      "title": "The Lord of the Rings: The Hunt for Gollum",
+      "film_year": 2027,
+      "kw_novel": 1,
+      "kw_literary_extra": 0,
+      "wiki_book_title": null,
+      "wiki_resolution_method": "unresolved",
+      "wiki_views_prev_yr": null,
+      "wiki_views_window_months": 0,
+      "ol_want_to_read_pre_y": null,
+      "ol_already_read_pre_y": null,
+      "ol_total_logs_pre_y": null,
+      "ol_max_log_date": null,
+      "ol_used_in_model": false
+    }
+  ],
+  "recommendation": {
+    "choice": "baseline",
+    "selected_variant": "baseline_tmdb_v2",
+    "rationale": "Judged on 2023-2026 means averaged over both finalists (never 2026 alone): baseline_tmdb_v2: hits 6.875, NDCG 0.6908, Spearman 0.7898, Log-RMSE 0.9279; variant_a_lit_keywords: hits 6.750, NDCG 0.6788, Spearman 0.7925, Log-RMSE 0.9259; variant_b_wiki_views: hits 6.500, NDCG 0.6578, Spearman 0.7896, Log-RMSE 0.9298; variant_c_openlibrary_logs: hits 6.500, NDCG 0.6520, Spearman 0.7916, Log-RMSE 0.9291; variant_d_combined: hits 6.625, NDCG 0.6504, Spearman 0.7913, Log-RMSE 0.9315. Rule: a variant must not lower mean hits, must raise mean NDCG@10 and keep Spearman within 0.005 of baseline; among passers pick the highest hits then NDCG, otherwise keep baseline. No variant passed. Decision: keep the baseline tmdb_v2 feature set. With four 10-film slates a one-hit total difference (0.25 mean) is within noise; this ablation does not change the default pipeline or its predictions.",
+    "mean_by_variant_averaged_over_finalists": {
+      "baseline_tmdb_v2": {
+        "mean_top10_hits": 6.875,
+        "mean_ndcg_at_10": 0.6908374399762953,
+        "mean_spearman": 0.7897596096305315,
+        "mean_log_rmse": 0.9278954689969888
+      },
+      "variant_a_lit_keywords": {
+        "mean_top10_hits": 6.75,
+        "mean_ndcg_at_10": 0.6787679680142541,
+        "mean_spearman": 0.7925337075988627,
+        "mean_log_rmse": 0.9258813929553571
+      },
+      "variant_b_wiki_views": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6578016328547623,
+        "mean_spearman": 0.7896214414103977,
+        "mean_log_rmse": 0.9297946675931085
+      },
+      "variant_c_openlibrary_logs": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6519908369786126,
+        "mean_spearman": 0.791636904493721,
+        "mean_log_rmse": 0.9290939827649676
+      },
+      "variant_d_combined": {
+        "mean_top10_hits": 6.625,
+        "mean_ndcg_at_10": 0.6504399610332743,
+        "mean_spearman": 0.7912832292590066,
+        "mean_log_rmse": 0.9314728675048471
+      }
+    },
+    "passing_variants": []
+  }
+}

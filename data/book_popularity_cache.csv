@@ -1,0 +1,489 @@
+tmdb_id,title,film_year,kw_novel,kw_literary_extra,wiki_book_title,wiki_resolution_method,wiki_views_prev_yr,wiki_views_window_months,wiki_book_views_prev_yr_log,wiki_book_views_available,ol_work_key,ol_first_publish_year,ol_want_to_read_pre_y,ol_already_read_pre_y,ol_currently_reading_pre_y,ol_total_logs_pre_y,ol_want_to_read_pre_y_log,ol_already_read_pre_y_log,ol_total_logs_pre_y_log,max_log_date,ol_status,ol_match_method,ol_unavailable_reason
+12155,Alice in Wonderland,2010,1,0,Alice's Adventures in Wonderland,wikidata_p144,,0,,0,/works/OL138052W,1865,0,0,0,0,0,0,0,,ok,exact_author,
+24021,The Twilight Saga: Eclipse,2010,1,0,Eclipse (Meyer novel),wikidata_p144,,0,,0,/works/OL5720025W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+12444,Harry Potter and the Deathly Hallows: Part 1,2010,1,0,Harry Potter and the Deathly Hallows,wikidata_p144,,0,,0,/works/OL82586W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+10191,How to Train Your Dragon,2010,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+38757,Tangled,2010,0,1,Rapunzel,wikidata_p144,,0,,0,/works/OL45428W,1960,0,0,0,0,0,0,0,,ok,exact_author,
+44264,True Grit,2010,1,0,True Grit (novel),wikidata_p144,,0,,0,/works/OL104535W,1968,0,0,0,0,0,0,0,,ok,exact_author,
+18823,Clash of the Titans,2010,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+11324,Shutter Island,2010,1,0,Shutter Island,wikidata_p144,,0,,0,/works/OL17200W,2003,0,0,0,0,0,0,0,,ok,exact_author,
+10140,The Chronicles of Narnia: The Voyage of the Dawn Treader,2010,1,0,The Voyage of the Dawn Treader,wikidata_p144,,0,,0,/works/OL71132W,1952,0,0,0,0,0,0,0,,ok,exact_author,
+37799,The Social Network,2010,1,0,The Accidental Billionaires,wikidata_p144,,0,,0,/works/OL14924461W,2009,0,0,0,0,0,0,0,,ok,subtitle_author,
+23168,The Town,2010,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+32657,Percy Jackson & the Olympians: The Lightning Thief,2010,1,0,The Lightning Thief,wikidata_p144,,0,,0,/works/OL492658W,2005,0,0,0,0,0,0,0,,ok,exact_author,
+38167,Eat Pray Love,2010,1,0,Eat Pray Love (book),wikidata_p144,,0,,0,/works/OL41815W,2001,0,0,0,0,0,0,0,,ok,exact_author,
+22971,Dear John,2010,1,0,Dear John (novel),wikidata_p144,,0,,0,/works/OL54815W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+33217,Diary of a Wimpy Kid,2010,1,0,Diary of a Wimpy Kid (novel),wikidata_p144,,0,,0,/works/OL8483260W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+37950,Charlie St. Cloud,2010,1,0,The Death and Life of Charlie St. Cloud,wikidata_p144,,0,,0,/works/OL19941102W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+41210,The Switch,2010,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+44115,127 Hours,2010,1,0,Between a Rock and a Hard Place (book),wikidata_p144,,0,,0,/works/OL8453734W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+11439,The Ghost Writer,2010,1,0,The Ghost (novel),wikidata_p144,,0,,0,/works/OL4297219W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+41402,Let Me In,2010,1,0,Let the Right One In (novel),wikidata_p144,,0,,0,/works/OL13751135W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+39013,Winter's Bone,2010,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+43923,It's Kind of a Funny Story,2010,1,0,It's Kind of a Funny Story,wikidata_p144,,0,,0,/works/OL5850286W,2000,0,0,0,0,0,0,0,,ok,exact_author,
+42188,Never Let Me Go,2010,1,0,Never Let Me Go (novel),wikidata_p144,,0,,0,/works/OL59038W,2005,0,0,0,0,0,0,0,,ok,exact_author,
+43949,Flipped,2010,1,0,Flipped (novel),wikidata_p144,,0,,0,/works/OL549470W,2001,0,0,0,0,0,0,0,,ok,exact_author,
+12445,Harry Potter and the Deathly Hallows: Part 2,2011,1,0,Harry Potter and the Deathly Hallows,wikidata_p144,,0,,0,/works/OL82586W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+50619,The Twilight Saga: Breaking Dawn - Part 1,2011,1,0,Breaking Dawn,wikidata_p144,,0,,0,/works/OL5720022W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+50014,The Help,2011,1,0,The Help,wikidata_p144,,0,,0,/works/OL11999891W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+65754,The Girl with the Dragon Tattoo,2011,1,0,The Girl with the Dragon Tattoo,wikidata_p144,,0,,0,/works/OL44102866W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+74465,We Bought a Zoo,2011,0,1,We Bought a Zoo (book),wikidata_p144,,0,,0,/works/OL9324425W,2008,0,0,0,0,0,0,0,,ok,exact,
+44826,Hugo,2011,1,0,The Invention of Hugo Cabret,wikidata_p144,,0,,0,/works/OL50231W,1920,0,0,0,0,0,0,0,,ok,exact_author,
+38050,The Adjustment Bureau,2011,0,1,Adjustment Team,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+55787,Water for Elephants,2011,1,0,Water for Elephants,wikidata_p144,,0,,0,/works/OL5813796W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+50348,The Lincoln Lawyer,2011,1,0,The Lincoln Lawyer,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+59436,Midnight in Paris,2011,1,0,A Moveable Feast,wikidata_p144,,0,,0,/works/OL63064W,1964,0,0,0,0,0,0,0,,ok,exact_author,
+46529,I Am Number Four,2011,1,0,I Am Number Four,wikidata_p144,,0,,0,/works/OL15615982W,2010,0,0,0,0,0,0,0,,ok,exact,
+60307,Diary of a Wimpy Kid: Rodrick Rules,2011,1,0,Diary of a Wimpy Kid: Rodrick Rules,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+43959,Soul Surfer,2011,1,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+49022,Something Borrowed,2011,1,0,Something Borrowed (novel),wikidata_p144,,0,,0,/works/OL5724635W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+64685,Extremely Loud & Incredibly Close,2011,1,0,Extremely Loud & Incredibly Close,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+38117,Beastly,2011,1,1,Beastly,wikidata_p144,,0,,0,/works/OL5713342W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+49021,Killer Elite,2011,1,0,The Feather Men,wikidata_p144,,0,,0,/works/OL2191650W,1991,0,0,0,0,0,0,0,,ok,exact_author,
+50321,Mars Needs Moms,2011,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+60935,The Thing,2011,1,0,Who Goes There?,wikidata_p144,,0,,0,/works/OL3892381W,1948,0,0,0,0,0,0,0,,ok,exact_author,
+75900,My Week with Marilyn,2011,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+63492,What's Your Number?,2011,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+51828,One Day,2011,1,0,One Day (novel),wikidata_p144,,0,,0,/works/OL15424701W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+23514,The Rum Diary,2011,1,0,The Rum Diary (novel),wikidata_p144,,0,,0,/works/OL158099W,1998,0,0,0,0,0,0,0,,ok,exact_author,
+73937,The Big Year,2011,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+48231,A Dangerous Method,2011,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+63311,The Skin I Live In,2011,1,0,Tarantula (novel),wikidata_p144,,0,,0,/works/OL24696665W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+71859,We Need to Talk About Kevin,2011,1,0,We Need to Talk About Kevin,wikidata_p144,,0,,0,/works/OL3359138W,2003,0,0,0,0,0,0,0,,ok,exact_author,
+70160,The Hunger Games,2012,1,0,The Hunger Games (novel),wikidata_p144,,0,,0,/works/OL5735363W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+49051,The Hobbit: An Unexpected Journey,2012,1,0,The Hobbit,wikidata_p144,,0,,0,/works/OL27482W,1937,0,0,0,0,0,0,0,,ok,exact_author,
+50620,The Twilight Saga: Breaking Dawn - Part 2,2012,1,0,Breaking Dawn,wikidata_p144,,0,,0,/works/OL5720022W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+73723,The Lorax,2012,1,0,The Lorax,wikidata_p144,,0,,0,/works/OL261155W,1911,0,0,0,0,0,0,0,,ok,exact_author,
+58595,Snow White and the Huntsman,2012,0,1,Snow White,wikipedia_search,,0,,0,/works/OL412310W,1979,0,0,0,0,0,0,0,,ok,exact,
+82695,Les Misérables,2012,1,0,Les Misérables,wikidata_p144,,0,,0,/works/OL1063588W,1862,0,0,0,0,0,0,0,,ok,exact_author,
+82693,Silver Linings Playbook,2012,1,0,The Silver Linings Playbook,wikidata_p144,,0,,0,/works/OL20661837W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+72545,Journey 2: The Mysterious Island,2012,1,0,The Mysterious Island,wikidata_p144,,0,,0,/works/OL17596501W,1895,0,0,0,0,0,0,0,,ok,exact_author,
+67660,Think Like a Man,2012,1,0,"Act Like a Lady, Think Like a Man",wikidata_p144,,0,,0,/works/OL14954267W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+57165,Wrath of the Titans,2012,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+75780,Jack Reacher,2012,1,0,One Shot (novel),wikidata_p144,,0,,0,/works/OL52953W,2005,0,0,0,0,0,0,0,,ok,exact_author,
+49529,John Carter,2012,1,0,A Princess of Mars,wikidata_p144,,0,,0,/works/OL1418187W,1912,0,0,0,0,0,0,0,,ok,exact_author,
+77877,The Lucky One,2012,1,0,The Lucky One (novel),wikidata_p144,,0,,0,/works/OL14873834W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+65086,The Woman in Black,2012,1,0,The Woman in Black (Hill novel),wikidata_p144,,0,,0,/works/OL937096W,1984,0,0,0,0,0,0,0,,ok,exact_author,
+75174,The Grey,2012,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+82650,Diary of a Wimpy Kid: Dog Days,2012,1,0,Diary of a Wimpy Kid: Dog Days (novel),wikidata_p144,,0,,0,/works/OL46860593W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+74534,The Best Exotic Marigold Hotel,2012,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+76494,What to Expect When You're Expecting,2012,1,0,What to Expect When You're Expecting,wikidata_p144,,0,,0,/works/OL521324W,1995,0,0,0,0,0,0,0,,ok,exact_author,
+82633,Lawless,2012,1,0,The Wettest County in the World,wikidata_p144,,0,,0,/works/OL5817723W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+83542,Cloud Atlas,2012,1,0,Cloud Atlas (novel),wikidata_p144,,0,,0,/works/OL482454W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+54054,One for the Money,2012,1,0,One for the Money (novel),wikidata_p144,,0,,0,/works/OL48035W,1994,0,0,0,0,0,0,0,,ok,exact_author,
+94348,Alex Cross,2012,1,0,Cross (novel),wikidata_p144,,0,,0,/works/OL167148W,1684,0,0,0,0,0,0,0,,ok,exact_author,
+51739,The Secret World of Arrietty,2012,1,0,The Borrowers (novel),wikidata_p144,,0,,0,/works/OL78564W,1952,0,0,0,0,0,0,0,,ok,exact_author,
+84892,The Perks of Being a Wallflower,2012,1,0,The Perks of Being a Wallflower,wikidata_p144,,0,,0,/works/OL875437W,1999,0,0,0,0,0,0,0,,ok,exact_author,
+64689,Killing Them Softly,2012,1,0,Cogan's Trade,wikidata_p144,,0,,0,/works/OL492411W,1974,0,0,0,0,0,0,0,,ok,exact_author,
+96724,Anna Karenina,2012,1,0,Anna Karenina,wikidata_p144,,0,,0,/works/OL44552713W,1944,0,0,0,0,0,0,0,,ok,exact_author,
+70670,Headhunters,2012,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+101299,The Hunger Games: Catching Fire,2013,1,0,Catching Fire,wikidata_p144,,0,,0,/works/OL5735360W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+109445,Frozen,2013,1,1,The Snow Queen,wikidata_p144,,0,,0,/works/OL43235906W,1969,0,0,0,0,0,0,0,,ok,exact_author,
+57158,The Hobbit: The Desolation of Smaug,2013,1,0,The Hobbit,wikidata_p144,,0,,0,/works/OL27482W,1937,0,0,0,0,0,0,0,,ok,exact_author,
+68728,Oz the Great and Powerful,2013,1,0,List of Oz books,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+72190,World War Z,2013,1,0,World War Z,wikidata_p144,,0,,0,/works/OL5969057W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+64682,The Great Gatsby,2013,1,0,The Great Gatsby,wikidata_p144,,0,,0,/works/OL468431W,1920,0,0,0,0,0,0,0,,ok,exact_author,
+193756,Lone Survivor,2013,1,0,Lone Survivor (book),wikidata_p144,,0,,0,/works/OL9247039W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+109451,Cloudy with a Chance of Meatballs 2,2013,1,0,Cloudy with a Chance of Meatballs,wikidata_p144,,0,,0,/works/OL15136173W,1978,0,0,0,0,0,0,0,,ok,exact_author,
+106646,The Wolf of Wall Street,2013,1,0,The Wolf of Wall Street (book),wikidata_p144,,0,,0,/works/OL8383186W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+112949,Safe Haven,2013,1,0,Safe Haven (novel),wikidata_p144,,0,,0,/works/OL15250292W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+76285,Percy Jackson: Sea of Monsters,2013,1,0,The Sea of Monsters,wikidata_p144,,0,,0,/works/OL492646W,2005,0,0,0,0,0,0,0,,ok,exact_author,
+82654,Warm Bodies,2013,1,0,Warm Bodies,wikidata_p144,,0,,0,/works/OL17080407W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+81005,Jack the Giant Slayer,2013,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+80274,Ender's Game,2013,1,0,Ender's Game,wikidata_p144,,0,,0,/works/OL49488W,1985,0,0,0,0,0,0,0,,ok,exact_author,
+76203,12 Years a Slave,2013,0,1,Twelve Years a Slave,wikidata_p144,,0,,0,/works/OL78871W,1853,0,0,0,0,0,0,0,,ok,exact_author,
+60304,Hansel & Gretel: Witch Hunters,2013,0,1,Hansel and Gretel,wikidata_p144,,0,,0,/works/OL21286621W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+205220,Philomena,2013,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+112205,The Family,2013,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+133805,Carrie,2013,1,0,Carrie (novel),wikidata_p144,,0,,0,/works/OL81626W,1974,0,0,0,0,0,0,0,,ok,exact_author,
+123553,The Mortal Instruments: City of Bones,2013,1,0,City of Bones (Clare novel),wikidata_p144,,0,,0,/works/OL8455255W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+72710,The Host,2013,1,0,The Host (novel),wikidata_p144,,0,,0,/works/OL5720033W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+203833,The Book Thief,2013,1,0,The Book Thief,wikidata_p144,,0,,0,/works/OL5819456W,1998,0,0,0,0,0,0,0,,ok,exact_author,
+204082,Homefront,2013,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+109491,Beautiful Creatures,2013,1,0,Beautiful Creatures (novel),wikidata_p144,,0,,0,/works/OL21045836W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+119283,Parker,2013,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+115348,Paranoia,2013,1,0,Paranoia (novel),wikidata_p144,,0,,0,/works/OL2720842W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+157386,The Spectacular Now,2013,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+179144,The Great Beauty,2013,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+156711,Austenland,2013,1,0,Austenland,wikidata_p144,,0,,0,/works/OL5738588W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+190859,American Sniper,2014,1,0,American Sniper (book),wikidata_p144,,0,,0,/works/OL16471099W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+131631,The Hunger Games: Mockingjay - Part 1,2014,1,0,Mockingjay,wikidata_p144,,0,,0,/works/OL14908941W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+122917,The Hobbit: The Battle of the Five Armies,2014,1,0,The Hobbit,wikidata_p144,,0,,0,/works/OL27482W,1937,0,0,0,0,0,0,0,,ok,exact_author,
+102651,Maleficent,2014,0,1,Histoires ou contes du temps passé,wikidata_p144,,0,,0,/works/OL20199670W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+210577,Gone Girl,2014,1,0,Gone Girl (novel),wikidata_p144,,0,,0,/works/OL16239762W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+157350,Divergent,2014,1,0,Divergent (novel),wikidata_p144,,0,,0,/works/OL15719630W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+224141,Into the Woods,2014,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+222935,The Fault in Our Stars,2014,1,0,The Fault in Our Stars,wikidata_p144,,0,,0,/works/OL16444438W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+227306,Unbroken,2014,1,0,Unbroken (book),wikidata_p144,,0,,0,/works/OL15455841W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+198663,The Maze Runner,2014,1,0,The Maze Runner,wikidata_p144,,0,,0,/works/OL6027236W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+137113,Edge of Tomorrow,2014,1,0,All You Need Is Kill,wikidata_p144,,0,,0,/works/OL13683648W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+236751,Heaven Is for Real,2014,1,0,Heaven Is for Real,wikidata_p144,,0,,0,/works/OL15485054W,2010,0,0,0,0,0,0,0,,ok,exact,
+218778,"Alexander and the Terrible, Horrible, No Good, Very Bad Day",2014,1,0,"Alexander and the Terrible, Horrible, No Good, Very Bad Day",wikidata_p144,,0,,0,/works/OL1932036W,1972,0,0,0,0,0,0,0,,ok,exact_author,
+184098,Think Like a Man Too,2014,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+228194,The Hundred-Foot Journey,2014,1,0,The Hundred-Foot Journey,wikidata_p144,,0,,0,/works/OL20403938W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+170687,The Boxtrolls,2014,1,0,Here Be Monsters!,wikidata_p144,,0,,0,/works/OL3001767W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+137094,Jack Ryan: Shadow Recruit,2014,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+249164,If I Stay,2014,1,0,If I Stay,wikidata_p144,,0,,0,/works/OL14932974W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+227156,The Giver,2014,1,0,The Giver,wikidata_p144,,0,,0,/works/OL1846076W,1993,0,0,0,0,0,0,0,,ok,exact_author,
+228970,Wild,2014,0,1,Wild (memoir),wikidata_p144,,0,,0,/works/OL16142316W,1767,0,0,0,0,0,0,0,,ok,exact_author,
+266856,The Theory of Everything,2014,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+239678,This Is Where I Leave You,2014,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+239571,The Best of Me,2014,1,0,The Best of Me (novel),wikidata_p144,,0,,0,/works/OL15729059W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+169917,A Walk Among the Tombstones,2014,1,0,A Walk Among the Tombstones (novel),wikidata_p144,,0,,0,/works/OL48407W,1992,0,0,0,0,0,0,0,,ok,exact_author,
+254904,The November Man,2014,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+226857,Endless Love,2014,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+218043,Left Behind,2014,1,0,Left Behind (novel),wikidata_p144,,0,,0,/works/OL137696W,1995,0,0,0,0,0,0,0,,ok,exact_author,
+137321,Winter's Tale,2014,1,0,Winter's Tale (novel),wikidata_p144,,0,,0,/works/OL2952075W,1983,0,0,0,0,0,0,0,,ok,exact_author,
+171274,Inherent Vice,2014,1,0,Inherent Vice,wikidata_p144,,0,,0,/works/OL2636648W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+203739,Vampire Academy,2014,1,0,Vampire Academy (novel),wikidata_p144,,0,,0,/works/OL8488892W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+97370,Under the Skin,2014,1,0,Under the Skin (novel),wikidata_p144,,0,,0,/works/OL56004W,2000,0,0,0,0,0,0,0,,ok,exact_author,
+264656,The Homesman,2014,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+181886,Enemy,2014,1,0,The Double (Saramago novel),wikidata_p144,,0,,0,/works/OL24595836W,1957,0,0,0,0,0,0,0,,ok,exact,
+149871,The Tale of The Princess Kaguya,2014,0,1,The Tale of the Bamboo Cutter,wikidata_p144,,0,,0,/works/OL38700230W,1956,0,0,0,0,0,0,0,,ok,exact,
+192132,Palo Alto,2014,1,0,Palo Alto (short story collection),wikidata_p144,,0,,0,/works/OL15572017W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+131634,The Hunger Games: Mockingjay - Part 2,2015,1,0,Mockingjay,wikidata_p144,,0,,0,/works/OL14908941W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+286217,The Martian,2015,1,0,The Martian (Weir novel),wikidata_p144,,0,,0,/works/OL17091839W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+150689,Cinderella,2015,0,1,Cinderella,direct_title:bare,,0,,0,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+206647,Spectre,2015,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+281957,The Revenant,2015,1,0,The Revenant (novel),wikidata_p144,,0,,0,/works/OL5850182W,2002,0,0,0,0,0,0,0,,ok,exact_author,
+216015,Fifty Shades of Grey,2015,1,0,Fifty Shades of Grey,wikidata_p144,,0,,0,/works/OL16336633W,2000,0,0,0,0,0,0,0,,ok,exact_author,
+294254,Maze Runner: The Scorch Trials,2015,1,0,The Scorch Trials,wikidata_p144,,0,,0,/works/OL15414803W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+257445,Goosebumps,2015,1,0,Goosebumps,manual_override,,0,,0,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+116149,Paddington,2015,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+318846,The Big Short,2015,1,0,The Big Short,wikidata_p144,,0,,0,/works/OL15118378W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+287903,Krampus,2015,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+167073,Brooklyn,2015,1,0,Brooklyn (novel),wikidata_p144,,0,,0,/works/OL931863W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+228205,The Longest Ride,2015,1,0,The Longest Ride (novel),wikidata_p144,,0,,0,/works/OL17746362W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+272693,The DUFF,2015,1,0,The DUFF (novel),wikidata_p144,,0,,0,/works/OL16095089W,2010,0,0,0,0,0,0,0,,ok,exact,
+286565,Paper Towns,2015,1,0,Paper Towns (novel),wikidata_p144,,0,,0,/works/OL11822690W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+68737,Seventh Son,2015,1,0,The Spook's Apprentice,wikidata_p144,,0,,0,/works/OL275974W,2004,0,0,0,0,0,0,0,,ok,exact_author,
+264644,Room,2015,1,0,Room (novel),wikidata_p144,,0,,0,/works/OL15212619W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+258480,Carol,2015,1,0,The Price of Salt,wikidata_p144,,0,,0,/works/OL59448W,1952,0,0,0,0,0,0,0,,ok,exact_author,
+250734,Far from the Madding Crowd,2015,1,0,Far from the Madding Crowd,wikidata_p144,,0,,0,/works/OL44995W,1874,0,0,0,0,0,0,0,,ok,exact_author,
+306819,The Danish Girl,2015,1,0,The Danish Girl,wikidata_p144,,0,,0,/works/OL30557W,2000,0,0,0,0,0,0,0,,ok,exact_author,
+210860,Mortdecai,2015,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+228066,Victor Frankenstein,2015,1,0,Frankenstein,wikidata_p144,,0,,0,/works/OL34872997W,1963,0,0,0,0,0,0,0,,ok,exact_author,
+181283,Child 44,2015,1,0,Child 44,wikidata_p144,,0,,0,/works/OL9364988W,2008,0,0,0,0,0,0,0,,ok,exact_author,
+242828,When Marnie Was There,2015,1,0,When Marnie Was There (novel),wikidata_p144,,0,,0,/works/OL45895W,2002,0,0,0,0,0,0,0,,ok,exact_author,
+278927,The Jungle Book,2016,1,0,The Jungle Book,wikidata_p144,538163,6,13.1959,1,/works/OL19870W,1893,0,0,0,0,0,0,0,,ok,exact,
+259316,Fantastic Beasts and Where to Find Them,2016,1,0,Fantastic Beasts and Where to Find Them (book),wikidata_p144_hop2,,0,,0,/works/OL13716952W,2001,0,0,0,0,0,0,0,,ok,exact_author,
+363676,Sully,2016,0,1,Highest Duty,wikidata_p144,,0,,0,/works/OL15158416W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+329865,Arrival,2016,0,1,Story of Your Life,wikidata_p144,21379,6,9.97021,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+283366,Miss Peregrine's Home for Peculiar Children,2016,1,0,Miss Peregrine's Home for Peculiar Children,wikidata_p144,223800,6,12.3185,1,/works/OL16151508W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+241259,Alice Through the Looking Glass,2016,1,0,Through the Looking-Glass,wikidata_p144,328132,6,12.7012,1,/works/OL151406W,1865,0,0,0,0,0,0,0,,ok,exact_author,
+346685,The Girl on the Train,2016,1,0,The Girl on the Train (novel),wikidata_p144,614890,6,13.3292,1,/works/OL17112428W,2014,0,0,0,0,0,0,0,,ok,exact_author,
+339984,Miracles from Heaven,2016,1,0,Miracles from Heaven (book),wikidata_p144,,0,,0,/works/OL20028241W,2015,0,0,0,0,0,0,0,,ok,exact,
+343611,Jack Reacher: Never Go Back,2016,1,0,Never Go Back (novel),wikidata_p144,,0,,0,/works/OL37897530W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+296096,Me Before You,2016,1,0,Me Before You (novel),wikidata_p144,,0,,0,/works/OL28353073W,2012,0,0,0,0,0,0,0,,ok,exact_author,
+267935,The BFG,2016,1,0,The BFG,wikidata_p144,356227,6,12.7833,1,/works/OL45885W,1980,0,0,0,0,0,0,0,,ok,exact_author,
+334543,Lion,2016,1,0,A Long Way Home (book),wikidata_p144,,0,,0,/works/OL17853175W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+259694,How to Be Single,2016,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+328387,Nerve,2016,1,0,Nerve (Ryan novel),manual_override,,0,,0,/works/OL16486386W,2012,0,0,0,0,0,0,0,,ok,manual_override,
+335778,Risen,2016,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+299687,The 5th Wave,2016,1,0,The 5th Wave (novel),wikidata_p144,519417,6,13.1605,1,/works/OL45968537W,2015,0,0,0,0,0,0,0,,ok,exact,
+207932,Inferno,2016,1,0,Inferno (Brown novel),wikidata_p144,157368,6,11.9663,1,/works/OL16804289W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+271969,Ben-Hur,2016,1,0,Ben-Hur: A Tale of the Christ,wikidata_p144,75643,6,11.2338,1,/works/OL20133399W,2015,0,0,0,0,0,0,0,,ok,exact_author,
+95610,Bridget Jones's Baby,2016,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+279641,Whiskey Tango Foxtrot,2016,1,0,The Taliban Shuffle,wikidata_p144,29508,6,10.2925,1,/works/OL15691324W,2011,0,0,0,0,0,0,0,,ok,exact,
+369883,Middle School: The Worst Years of My Life,2016,1,0,Middle School: The Worst Years of My Life,wikidata_p144,19994,6,9.90324,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+330483,The Choice,2016,1,0,The Choice (novel),wikidata_p144,152608,6,11.9356,1,/works/OL54809W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+58431,Pride and Prejudice and Zombies,2016,1,0,Pride and Prejudice and Zombies,wikidata_p144,218977,6,12.2967,1,/works/OL15093171W,2009,0,0,0,0,0,0,0,,ok,exact_author,
+340666,Nocturnal Animals,2016,1,0,Tony and Susan,wikidata_p144,,0,,0,/works/OL2635661W,1993,0,0,0,0,0,0,0,,ok,exact_author,
+259695,Live by Night,2016,1,0,Live by Night,wikidata_p144,75714,6,11.2347,1,/works/OL20879149W,2012,0,0,0,0,0,0,0,,ok,exact_author,
+317557,Queen of Katwe,2016,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+68730,Silence,2016,1,0,Silence (Endō novel),wikidata_p144,,0,,0,/works/OL15391655W,1980,0,0,0,0,0,0,0,,ok,exact_author,
+371645,Hunt for the Wilderpeople,2016,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+353326,The Man Who Knew Infinity,2016,1,0,The Man Who Knew Infinity (book),wikidata_p144,,0,,0,/works/OL3333455W,1991,0,0,0,0,0,0,0,,ok,exact_author,
+258230,A Monster Calls,2016,1,0,A Monster Calls,wikidata_p144,64997,6,11.0821,1,/works/OL16341254W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+298382,The Dressmaker,2016,1,0,The Dressmaker (Ham novel),wikidata_p144,68021,6,11.1276,1,/works/OL20025072W,2015,0,0,0,0,0,0,0,,ok,exact_author,
+290098,The Handmaiden,2016,1,0,Fingersmith (novel),wikidata_p144,30159,6,10.3143,1,/works/OL551015W,2002,0,0,0,0,0,0,0,,ok,exact_author,
+293767,Billy Lynn's Long Halftime Walk,2016,1,0,Billy Lynn's Long Halftime Walk,wikidata_p144,31823,6,10.368,1,/works/OL16664755W,2012,0,0,0,0,0,0,0,,ok,exact_author,
+309809,The Little Prince,2016,1,0,The Little Prince,wikidata_p144,557077,6,13.2305,1,/works/OL43264921W,1945,0,0,0,0,0,0,0,,ok,exact_author,
+381902,The Monkey King 2,2016,1,0,Journey to the West,wikidata_p144,351726,6,12.7706,1,/works/OL9079942W,2000,0,0,0,0,0,0,0,,ok,exact_author,
+321612,Beauty and the Beast,2017,0,1,Beauty and the Beast,wikidata_p144_hop2,757237,12,13.5374,1,/works/OL40421234W,2016,0,0,0,0,0,0,0,,ok,exact_author,
+353486,Jumanji: Welcome to the Jungle,2017,1,0,Jumanji (picture book),wikidata_p144,87535,12,11.3798,1,/works/OL3743769W,1981,0,0,0,0,0,0,0,,ok,exact_author,
+346364,It,2017,1,0,It (novel),wikidata_p144,1266242,12,14.0516,1,/works/OL81613W,1986,0,0,0,0,0,0,0,,ok,exact_author,
+406997,Wonder,2017,1,0,Wonder (Palacio novel),wikidata_p144,364652,12,12.8067,1,/works/OL16142094W,2001,0,0,0,0,0,0,0,,ok,exact_author,
+341174,Fifty Shades Darker,2017,1,0,Fifty Shades Darker,wikidata_p144,1682822,12,14.336,1,/works/OL16550681W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+392044,Murder on the Orient Express,2017,1,0,Murder on the Orient Express,wikidata_p144,343033,12,12.7456,1,/works/OL471576W,1933,0,0,0,0,0,0,0,,ok,exact_author,
+364689,Ferdinand,2017,1,0,The Story of Ferdinand,wikidata_p144,168353,12,12.0338,1,/works/OL4649312W,1936,0,0,0,0,0,0,0,,ok,exact_author,
+268531,Captain Underpants: The First Epic Movie,2017,1,0,Captain Underpants,wikidata_p144,468668,12,13.0577,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+381289,A Dog's Purpose,2017,1,0,A Dog's Purpose (novel),wikidata_p144,,0,,0,/works/OL15572356W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+345938,The Shack,2017,1,0,The Shack (Young novel),wikidata_p144,,0,,0,/works/OL4417939W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+353491,The Dark Tower,2017,1,0,The Dark Tower (series),manual_override,1363974,12,14.1259,1,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+415842,American Assassin,2017,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+379149,The Foreigner,2017,1,0,The Chinaman (novel),wikidata_p144,258,12,5.55683,1,/works/OL4048777W,1992,0,0,0,0,0,0,0,,ok,exact_author,
+290512,The Mountain Between Us,2017,1,0,The Mountain Between Us (novel),wikidata_p144,972,2,6.88038,1,/works/OL14906859W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+446791,All the Money in the World,2017,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+371638,The Disaster Artist,2017,1,0,The Disaster Artist,wikidata_p144,233447,12,12.3607,1,/works/OL17952085W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+417830,Diary of a Wimpy Kid: The Long Haul,2017,1,0,Diary of a Wimpy Kid: The Long Haul,wikidata_p144,115650,12,11.6583,1,/works/OL24581912W,2014,0,0,0,0,0,0,0,,ok,exact,
+398818,Call Me by Your Name,2017,1,0,Call Me by Your Name (novel),wikidata_p144,,0,,0,/works/OL8034526W,2007,0,0,0,0,0,0,0,,ok,exact_author,
+336000,The Glass Castle,2017,0,1,The Glass Castle,wikidata_p144,255368,12,12.4505,1,/works/OL46760W,2005,0,0,0,0,0,0,0,,ok,exact_author,
+397837,Before I Fall,2017,1,0,Before I Fall,wikidata_p144,175849,12,12.0774,1,/works/OL13763445W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+314095,The Lost City of Z,2017,1,0,The Lost City of Z (book),wikidata_p144,87295,12,11.3771,1,/works/OL11930023W,2000,0,0,0,0,0,0,0,,ok,exact_author,
+372343,The Snowman,2017,1,0,The Snowman (Nesbø novel),wikidata_p144,38981,11,10.5709,1,/works/OL15172146W,2010,0,0,0,0,0,0,0,,ok,exact_author,
+347026,A United Kingdom,2017,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+180863,T2 Trainspotting,2017,1,0,Porno (novel),wikidata_p144,913077,12,13.7246,1,/works/OL816254W,2002,0,0,0,0,0,0,0,,ok,exact_author,
+411873,The Little Hours,2017,1,0,The Decameron,wikidata_p144,243798,12,12.4041,1,/works/OL31357796W,1872,0,0,0,0,0,0,0,,ok,exact_author,
+383709,Wonderstruck,2017,1,0,Wonderstruck (novel),wikidata_p144,,0,,0,/works/OL15936008W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+449856,Lucky,2017,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+360920,The Grinch,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+455207,Crazy Rich Asians,2018,1,0,Crazy Rich Asians (novel),wikidata_p144,,0,,0,/works/OL17924837W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+400650,Mary Poppins Returns,2018,1,0,Mary Poppins (book series),manual_override,,0,,0,/works/OL262141W,1934,0,0,0,0,0,0,0,,ok,manual_override,
+338952,Fantastic Beasts: The Crimes of Grindelwald,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+345940,The Meg,2018,1,0,Meg: A Novel of Deep Terror,wikidata_p144,136572,12,11.8246,1,/works/OL19634045W,2017,0,0,0,0,0,0,0,,ok,exact_author,
+333339,Ready Player One,2018,1,0,Ready Player One,wikidata_p144,1936560,12,14.4764,1,/works/OL15936512W,2008,5,0,0,5,1.79176,0,1.79176,2017-12-31,ok,exact_author,
+381719,Peter Rabbit,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+407451,A Wrinkle in Time,2018,1,0,A Wrinkle in Time,wikidata_p144,1526269,12,14.2383,1,/works/OL41495W,1962,2,1,0,3,1.09861,0.693147,1.38629,2017-12-31,ok,exact_author,
+337167,Fifty Shades Freed,2018,1,0,Fifty Shades Freed,wikidata_p144,1964576,12,14.4908,1,/works/OL16550682W,2011,1,0,0,1,0.693147,0,0.693147,2017-12-27,ok,exact_author,
+446894,Smallfoot,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+463821,The House with a Clock in Its Walls,2018,1,0,The House with a Clock in Its Walls,wikidata_p144,61927,12,11.0337,1,/works/OL3338193W,1973,0,0,0,0,0,0,0,,ok,exact_author,
+336843,Maze Runner: The Death Cure,2018,1,0,The Death Cure,wikidata_p144,466287,12,13.0526,1,/works/OL16099103W,2011,1,0,0,1,0.693147,0,0.693147,2017-12-31,ok,exact_author,
+426543,The Nutcracker and the Four Realms,2018,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+484247,A Simple Favor,2018,1,0,A Simple Favor (novel),wikidata_p144,,0,,0,/works/OL19715168W,2017,0,0,0,0,0,0,0,,ok,exact_author,
+487558,BlacKkKlansman,2018,1,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+401981,Red Sparrow,2018,1,0,Red Sparrow (novel),wikidata_p144,,0,,0,/works/OL17695866W,2013,0,0,0,0,0,0,0,,ok,exact_author,
+442062,Goosebumps 2: Haunted Halloween,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+429351,12 Strong,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+369972,First Man,2018,1,0,First Man: The Life of Neil A. Armstrong,wikidata_p144,27504,12,10.2221,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+346648,Paddington 2,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+449176,"Love, Simon",2018,1,0,Simon vs. the Homo Sapiens Agenda,wikidata_p144,187597,12,12.1421,1,/works/OL17357353W,2015,2,0,0,2,1.09861,0,1.09861,2017-12-28,ok,exact_author,
+395990,Death Wish,2018,1,0,Death Wish (novel),wikidata_p144,37205,12,10.5242,1,/works/OL2961375W,1972,0,0,0,0,0,0,0,,ok,exact_author,
+300668,Annihilation,2018,1,0,Annihilation (VanderMeer novel),wikidata_p144,770123,12,13.5543,1,/works/OL17268007W,2014,0,0,0,0,0,0,0,,ok,exact_author,
+470044,The Hate U Give,2018,1,0,The Hate U Give,wikidata_p144,151248,10,11.9267,1,/works/OL17714701W,2017,0,0,0,0,0,0,0,,ok,exact_author,
+457136,Mary Queen of Scots,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+428078,Mortal Engines,2018,1,0,Mortal Engines,wikidata_p144,573189,12,13.259,1,/works/OL5826881W,2001,0,0,0,0,0,0,0,,ok,exact_author,
+399402,Hunter Killer,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+446807,The Girl in the Spider's Web,2018,1,0,The Girl in the Spider's Web,wikidata_p144,269244,12,12.5034,1,/works/OL17358382W,2015,0,0,0,0,0,0,0,,ok,exact_author,
+445651,The Darkest Minds,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+432527,Padmaavat,2018,0,1,Padmavat,wikidata_p144,275614,12,12.5268,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+451915,Beautiful Boy,2018,1,1,Beautiful Boy: A Father's Journey Through His Son's Addiction,wikidata_p144,25944,12,10.1637,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+472451,Boy Erased,2018,0,1,Boy Erased: A Memoir,wikidata_p144,28055,12,10.242,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+465136,Every Day,2018,1,0,Every Day (novel),wikidata_p144,79,12,4.38203,1,/works/OL16617537W,2012,0,0,0,0,0,0,0,,ok,exact_author,
+443463,Leave No Trace,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+440161,The Sisters Brothers,2018,1,0,The Sisters Brothers,wikidata_p144,45651,12,10.7288,1,/works/OL16190670W,2011,0,0,0,0,0,0,0,,ok,exact_author,
+398181,You Were Never Really Here,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+430447,Mary and The Witch's Flower,2018,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+433498,Papillon,2018,1,0,Banco (novel),wikidata_p144,8519,12,9.05017,1,/works/OL963639W,1900,0,0,0,0,0,0,0,,ok,exact_author,
+447856,Pad Man,2018,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+444539,The Bookshop,2018,1,0,The Bookshop,wikidata_p144,6535,12,8.78508,1,/works/OL20770W,1978,0,0,0,0,0,0,0,,ok,exact_author,
+517839,Border,2018,0,1,Let the Old Dreams Die,wikidata_p144,12229,12,9.41165,1,/works/OL19633914W,2012,0,0,0,0,0,0,0,,ok,exact_author,
+491584,Burning,2018,0,1,The Elephant Vanishes,manual_override,26299,12,10.1773,1,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+489928,Blaze,2018,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+420817,Aladdin,2019,0,1,Aladdin,direct_title:bare,631030,12,13.3551,1,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+512200,Jumanji: The Next Level,2019,1,0,Jumanji (picture book),wikidata_p144,227943,12,12.3369,1,/works/OL3743769W,1981,10,2,0,12,2.3979,1.09861,2.56495,2018-12-19,ok,exact_author,
+474350,It Chapter Two,2019,1,0,It (novel),wikidata_p144,1517999,12,14.2329,1,/works/OL81613W,1986,163,8,12,183,5.09987,2.19722,5.21494,2018-12-30,ok,exact_author,
+166428,How to Train Your Dragon: The Hidden World,2019,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+359724,Ford v Ferrari,2019,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+420809,Maleficent: Mistress of Evil,2019,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+331482,Little Women,2019,1,0,Little Women,wikidata_p144,1159246,12,13.9633,1,/works/OL29983W,1848,27,2,4,33,3.3322,1.09861,3.52636,2018-12-28,ok,exact_author,
+417384,Scary Stories to Tell in the Dark,2019,1,0,Scary Stories to Tell in the Dark,wikidata_p144,213429,12,12.2711,1,/works/OL268379W,1981,0,0,0,0,0,0,0,,ok,exact_author,
+157433,Pet Sematary,2019,1,0,Pet Sematary,wikidata_p144,836484,12,13.637,1,/works/OL81631W,1983,62,4,2,68,4.14313,1.60944,4.23411,2018-12-31,ok,exact_author,
+508763,A Dog's Way Home,2019,1,0,A Dog's Way Home (novel),wikidata_p144,,0,,0,/works/OL18825181W,2017,0,0,0,0,0,0,0,,ok,exact_author,
+514439,Breakthrough,2019,1,1,The Impossible (book),wikidata_p144,,0,,0,/works/OL20210760W,2017,0,0,0,0,0,0,0,,ok,exact_author,
+515001,Jojo Rabbit,2019,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+501170,Doctor Sleep,2019,1,0,Doctor Sleep (novel),wikidata_p144,482618,12,13.087,1,/works/OL16806877W,2013,14,0,0,14,2.70805,0,2.70805,2018-12-29,ok,exact_author,
+536869,Cats,2019,0,1,Old Possum's Book of Practical Cats,wikidata_p144,137641,12,11.8324,1,/works/OL1142289W,1939,4,0,0,4,1.60944,0,1.60944,2018-07-31,ok,exact_author,
+522924,The Art of Racing in the Rain,2019,1,0,The Art of Racing in the Rain,wikidata_p144,92088,12,11.4305,1,/works/OL2756026W,2008,12,0,1,13,2.56495,0,2.63906,2018-10-19,ok,exact_author,
+511322,The Good Liar,2019,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+537915,After,2019,1,0,After (Todd novel),wikidata_p144,,0,,0,/works/OL17606353W,2015,13,0,1,14,2.63906,0,2.70805,2018-12-27,ok,exact_author,
+504562,Motherless Brooklyn,2019,1,0,Motherless Brooklyn (novel),wikidata_p144,,0,,0,/works/OL74409W,1999,2,0,0,2,1.09861,0,1.09861,2018-12-27,ok,exact_author,
+535167,The Wandering Earth,2019,1,0,The Wandering Earth (novella),wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+472674,The Goldfinch,2019,1,0,The Goldfinch (novel),wikidata_p144,416901,12,12.9406,1,/works/OL16809803W,2013,7,3,1,11,2.07944,1.38629,2.48491,2018-12-22,ok,exact_author,
+615453,Ne Zha,2019,0,1,Investiture of the Gods,wikidata_p144,42902,12,10.6667,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+433502,The Aftermath,2019,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+494974,Red Joan,2019,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+471853,Transit,2019,1,0,Transit (Seghers novel),wikidata_p144,,0,,0,/works/OL8769633W,1944,0,0,0,0,0,0,0,,ok,exact_author,
+448119,Dolittle,2020,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+570670,The Invisible Man,2020,1,0,The Invisible Man,wikidata_p144,411578,12,12.9278,1,/works/OL52266W,0,185,11,19,215,5.22575,2.48491,5.37528,2019-12-30,ok,exact_author,
+481848,The Call of the Wild,2020,1,0,The Call of the Wild,wikidata_p144,497135,12,13.1166,1,/works/OL14942956W,1903,42,6,3,51,3.7612,1.94591,3.95124,2019-12-22,ok,exact_author,
+492611,The Turning,2020,1,0,The Turn of the Screw,wikidata_p144,665432,12,13.4082,1,/works/OL276386W,1898,14,6,1,21,2.70805,1.94591,3.09104,2019-11-22,ok,exact_author,
+542224,Gretel & Hansel,2020,0,1,Hansel and Gretel,wikidata_p144,632300,12,13.3571,1,/works/OL21286621W,2006,0,0,0,0,0,0,0,,ok,exact_author,
+581032,News of the World,2020,1,0,News of the World (novel),wikidata_p144,3366,4,8.12178,1,/works/OL19351465W,2016,1,0,0,1,0.693147,0,0.693147,2019-06-21,ok,exact_author,
+556678,Emma.,2020,1,0,Emma (novel),wikidata_p144,486870,12,13.0958,1,/works/OL66513W,1815,31,4,1,36,3.46574,1.60944,3.61092,2019-12-28,ok,exact,
+596161,Let Him Go,2020,1,0,Let Him Go (novel),direct_title:(novel),,0,,0,/works/OL21258261W,2013,0,0,0,0,0,0,0,,ok,exact,
+466622,The Rhythm Section,2020,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+523781,Words on Bathroom Walls,2020,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+613504,After We Collided,2020,1,0,After We Collided (novel),wikidata_p144,,0,,0,/works/OL20131294W,2014,4,1,2,7,1.60944,0.693147,2.07944,2019-11-26,ok,exact_author,
+548473,Color Out of Space,2020,0,1,The Colour Out of Space,wikidata_p144,263744,12,12.4827,1,/works/OL15136326W,1967,6,0,0,6,1.94591,0,1.94591,2019-12-17,ok,exact_author,
+520946,100% Wolf,2020,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+370172,No Time to Die,2021,1,0,You Only Live Twice (novel),wikidata_p144,57934,12,10.9671,1,/works/OL267791W,1964,5,1,0,6,1.79176,0.693147,1.94591,2020-12-20,ok,exact_author,
+585245,Clifford the Big Red Dog,2021,1,0,Clifford the Big Red Dog,wikidata_p144,219145,12,12.2975,1,/works/OL73128W,1963,17,9,1,27,2.89037,2.30259,3.3322,2020-12-15,ok,exact,
+522478,Peter Rabbit 2: The Runaway,2021,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+559907,The Green Knight,2021,0,1,Sir Gawain and the Green Knight,manual_override,524956,12,13.1711,1,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+412656,Chaos Walking,2021,1,0,The Knife of Never Letting Go,wikidata_p144,225962,12,12.3281,1,/works/OL6073271W,2008,14,2,2,18,2.70805,1.09861,2.94444,2020-12-23,ok,exact_author,
+597208,Nightmare Alley,2021,1,0,Nightmare Alley (novel),wikidata_p144,80509,12,11.2961,1,/works/OL7425056W,1946,0,0,0,0,0,0,0,,ok,exact_author,
+617653,The Last Duel,2021,1,0,"The Last Duel: A True Story of Crime, Scandal, and Trial by Combat in Medieval France",wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+516329,Antlers,2021,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+749274,Cry Macho,2021,1,0,Cry Macho,wikidata_p144,12382,3,9.42408,1,/works/OL3240494W,1975,0,0,0,0,0,0,0,,ok,exact_author,
+578701,Those Who Wish Me Dead,2021,1,0,Those Who Wish Me Dead (novel),wikidata_p144,,0,,0,/works/OL21514622W,2014,0,0,0,0,0,0,0,,ok,exact_author,
+581734,Nomadland,2021,1,0,Nomadland: Surviving America in the Twenty-First Century,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+769749,Finding You,2021,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+758866,Drive My Car,2021,0,1,Men Without Women (Murakami short story collection),direct_title:(short story),276,12,5.62402,1,/works/OL34944508W,2017,0,0,0,0,0,0,0,,ok,manual_override,
+744275,After We Fell,2021,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+644583,The Mauritanian,2021,1,0,Guantánamo Diary (memoir),wikidata_p144,,0,,0,/works/OL19991335W,2015,1,0,0,1,0.693147,0,0.693147,2020-07-21,ok,exact_author,
+433501,City of Lies,2021,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+718930,Bullet Train,2022,1,0,Bullet Train (novel),wikidata_p144,,0,,0,/works/OL45967564W,2021,0,0,0,0,0,0,0,,ok,subtitle_author,
+629542,The Bad Guys,2022,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+338953,Fantastic Beasts: The Secrets of Dumbledore,2022,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+682507,Where the Crawdads Sing,2022,1,0,Where the Crawdads Sing,wikidata_p144,865164,12,13.6707,1,/works/OL18766691W,2018,615,26,21,662,6.42325,3.29584,6.49677,2021-12-31,ok,exact_author,
+756999,The Black Phone,2022,0,1,20th Century Ghosts,wikidata_p144,23913,12,10.0822,1,/works/OL278107W,2007,20,6,1,27,3.04452,1.94591,3.3322,2021-08-18,ok,exact_author,
+937278,A Man Called Otto,2022,1,0,A Man Called Ove (novel),wikidata_p144,137169,12,11.829,1,/works/OL46915677W,2015,0,0,0,0,0,0,0,,ok,exact_author,
+830784,"Lyle, Lyle, Crocodile",2022,1,0,"Lyle, Lyle, Crocodile",wikidata_p144,20143,12,9.91066,1,/works/OL1503162W,1965,15,5,0,20,2.77259,1.79176,3.04452,2021-11-17,ok,exact_author,
+505026,Death on the Nile,2022,1,0,Death on the Nile,wikidata_p144,328245,12,12.7015,1,/works/OL471724W,1937,181,31,11,223,5.20401,3.46574,5.41165,2021-12-14,ok,exact_author,
+639933,The Northman,2022,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+754609,Mrs. Harris Goes to Paris,2022,1,0,Mrs. 'Arris Goes to Paris,wikidata_p144,10790,12,9.28647,1,/works/OL4134100W,1958,4,1,0,5,1.60944,0.693147,1.79176,2021-07-06,ok,exact_author,
+532710,Firestarter,2022,1,0,Firestarter (novel),wikidata_p144,82262,12,11.3177,1,/works/OL81623W,1980,118,24,5,147,4.77912,3.21888,4.99721,2021-12-19,ok,exact_author,
+698508,Redeeming Love,2022,1,0,Redeeming Love (novel),wikidata_p144,,0,,0,/works/OL21435W,1991,193,23,19,235,5.26786,3.17805,5.46383,2021-12-29,ok,exact_author,
+791177,Bones and All,2022,1,0,Bones & All (novel),direct_title:(novel),,0,,0,/works/OL20000760W,2015,2,0,0,2,1.09861,0,1.09861,2021-11-25,ok,exact,
+837881,She Said,2022,1,0,She Said (book),wikidata_p144,14627,12,9.59069,1,/works/OL20128063W,2019,5,2,0,7,1.79176,1.09861,2.07944,2021-09-06,ok,exact_author,
+716532,Mr Malcolm's List,2022,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+245842,The King's Daughter,2022,1,0,The Moon and the Sun,wikidata_p144,25637,12,10.1518,1,/works/OL1921494W,1997,0,0,0,0,0,0,0,,ok,exact_author,
+744276,After Ever Happy,2022,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+872585,Oppenheimer,2023,1,0,American Prometheus,wikidata_p144,189826,12,12.1539,1,/works/OL1905682W,2005,20,8,1,29,3.04452,2.19722,3.4012,2022-12-28,ok,exact_author,
+447277,The Little Mermaid,2023,0,1,The Little Mermaid,wikidata_p144,850991,12,13.6542,1,/works/OL19323225W,1993,1,0,0,1,0.693147,0,0.693147,2022-09-12,ok,exact_author,
+787699,Wonka,2023,1,0,Charlie and the Chocolate Factory,wikidata_p144,573356,12,13.2593,1,/works/OL45790W,1964,1217,217,90,1524,7.10497,5.3845,7.32975,2022-12-30,ok,exact_author,
+695721,The Hunger Games: The Ballad of Songbirds & Snakes,2023,1,0,The Ballad of Songbirds and Snakes,wikidata_p144,907632,12,13.7186,1,/works/OL20716197W,2020,304,31,13,348,5.72031,3.46574,5.85507,2022-12-30,ok,exact_author,
+615656,Meg 2: The Trench,2023,1,0,The Trench (novel),wikidata_p144,60916,12,11.0173,1,/works/OL8450511W,1999,5,0,0,5,1.79176,0,1.79176,2019-09-29,ok,exact_author,
+466420,Killers of the Flower Moon,2023,1,0,Killers of the Flower Moon (book),wikidata_p144,,0,,0,/works/OL17778665W,2017,86,12,0,98,4.46591,2.56495,4.59512,2022-12-20,ok,exact_author,
+807172,The Exorcist: Believer,2023,1,0,The Exorcist (novel),wikidata_p144,153038,12,11.9384,1,/works/OL927199W,1971,188,18,12,218,5.24175,2.94444,5.38907,2022-12-27,ok,exact_author,
+558915,The Color Purple,2023,1,0,The Color Purple,wikidata_p144,425712,12,12.9615,1,/works/OL273644W,1976,856,100,48,1004,6.75344,4.61512,6.91274,2022-12-30,ok,exact_author,
+508883,The Boy and the Heron,2023,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+532408,The Boogeyman,2023,1,0,The Boogeyman (short story),wikidata_p144,50313,12,10.826,1,/works/OL2695190W,1980,0,0,0,0,0,0,0,,ok,exact,
+945729,A Haunting in Venice,2023,1,0,Hallowe'en Party,wikidata_p144,83842,12,11.3367,1,/works/OL471832W,1969,44,23,3,70,3.80666,3.17805,4.26268,2022-12-25,ok,exact_author,
+631842,Knock at the Cabin,2023,1,0,The Cabin at the End of the World,wikidata_p144,457267,12,13.033,1,/works/OL19742707W,2018,34,1,1,36,3.55535,0.693147,3.61092,2022-11-19,ok,exact_author,
+792307,Poor Things,2023,1,0,Poor Things,wikidata_p144,58661,12,10.9795,1,/works/OL2466636W,1992,22,1,2,25,3.13549,0.693147,3.2581,2022-12-25,ok,exact_author,
+1020006,Priscilla,2023,0,1,Elvis and Me,wikidata_p144,64148,12,11.069,1,/works/OL5110680W,1985,372,11,18,401,5.92158,2.48491,5.99645,2022-12-23,ok,exact_author,
+555285,"Are You There God? It's Me, Margaret.",2023,1,0,"Are You There God? It's Me, Margaret.",wikidata_p144,160995,12,11.9891,1,/works/OL268217W,1970,251,21,24,296,5.52943,3.09104,5.69373,2022-12-27,ok,exact_author,
+635910,The Last Voyage of the Demeter,2023,1,0,Dracula,wikidata_p144,1125359,12,13.9336,1,/works/OL85892W,1897,478,180,51,709,6.1717,5.1985,6.56526,2022-12-30,ok,exact_author,
+467244,The Zone of Interest,2023,1,0,The Zone of Interest (novel),wikidata_p144,,0,,0,/works/OL19982554W,2014,2,0,0,2,1.09861,0,1.09861,2020-07-29,ok,exact_author,
+758336,Love Again,2023,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+753336,Origin,2023,1,0,Caste: The Origins of Our Discontents,wikidata_p144,64529,12,11.0749,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+1024773,It Lives Inside,2023,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+676710,The Amazing Maurice,2023,1,0,The Amazing Maurice and His Educated Rodents,wikidata_p144,51697,12,10.8532,1,/works/OL453885W,2001,36,24,1,61,3.61092,3.21888,4.12713,2022-12-28,ok,exact_author,
+994108,All of Us Strangers,2023,1,0,Strangers (Yamada novel),wikidata_p144,11951,12,9.38865,1,/works/OL5769591W,2003,4,0,0,4,1.60944,0,1.60944,2022-09-03,ok,exact_author,
+980078,Winnie the Pooh: Blood and Honey,2023,1,0,Winnie-the-Pooh (book),wikipedia_search,196274,12,12.1873,1,/works/OL476641W,1925,187,48,12,247,5.23644,3.89182,5.51343,2022-12-28,ok,exact,
+798362,The Marsh King's Daughter,2023,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+856289,Creation of the Gods I: Kingdom of Storms,2023,1,0,Investiture of the Gods,wikidata_p144,68459,12,11.134,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+1016084,BlackBerry,2023,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+664341,Eileen,2023,1,0,Eileen (novel),wikidata_p144,66795,12,11.1094,1,/works/OL17625870W,2015,25,6,2,33,3.2581,1.94591,3.52636,2022-12-29,ok,exact_author,
+402431,Wicked,2024,1,0,Wicked (Maguire novel),wikidata_p144,129294,12,11.7699,1,/works/OL66218W,1995,1,0,0,1,0.693147,0,0.693147,2020-10-12,ok,exact_author,
+693134,Dune: Part Two,2024,1,0,Dune (novel),wikidata_p144,1719594,12,14.3576,1,/works/OL893414W,1965,1612,443,118,2173,7.38585,6.09582,7.68432,2023-12-31,ok,exact_author,
+1079091,It Ends with Us,2024,1,0,It Ends with Us,wikidata_p144,1268833,12,14.0536,1,/works/OL18020194W,2012,32322,1090,1788,35200,10.3835,6.99485,10.4688,2023-12-31,ok,exact_author,
+1184918,The Wild Robot,2024,1,0,The Wild Robot (book series),wikidata_p144,,0,,0,/works/OL17365087W,2016,169,12,6,187,5.1358,2.56495,5.23644,2023-12-01,ok,exact_author,
+426063,Nosferatu,2024,1,0,Dracula,wikidata_p144,1413838,12,14.1618,1,/works/OL85892W,1897,781,258,84,1123,6.66185,5.55683,7.02465,2023-12-29,ok,exact_author,
+661539,A Complete Unknown,2024,1,0,Dylan Goes Electric!,wikidata_p144,,0,,0,/works/OL20006578W,2015,1,0,0,1,0.693147,0,0.693147,2020-07-21,ok,exact_author,
+1206617,The Best Christmas Pageant Ever,2024,1,0,The Best Christmas Pageant Ever,wikidata_p144,46505,12,10.7473,1,/works/OL3534104W,1972,75,16,7,98,4.33073,2.83321,4.59512,2023-12-22,ok,exact_author,
+1008409,The Bikeriders,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1217690,Homestead,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+799583,The Ministry of Ungentlemanly Warfare,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1086747,The Watchers,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+826510,Harold and the Purple Crayon,2024,1,0,Harold and the Purple Crayon,wikidata_p144,74638,12,11.2204,1,/works/OL3544186W,1955,167,51,5,223,5.12396,3.95124,5.41165,2023-12-20,ok,exact_author,
+839033,The Lord of the Rings: The War of the Rohirrim,2024,1,0,The Lord of the Rings,wikipedia_search,2208206,12,14.6077,1,/works/OL27448W,1954,1344,122,100,1566,7.20415,4.81218,7.35692,2023-12-31,ok,exact,
+507241,The Killer's Game,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1059128,Queer,2024,1,0,Queer (novel),wikidata_p144,60417,12,11.009,1,/works/OL258141W,1985,19,6,1,26,2.99573,1.94591,3.29584,2023-12-21,ok,exact_author,
+1357633,Solo Leveling -ReAwakening-,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1155828,Sing Sing,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1028196,Nickel Boys,2024,1,0,The Nickel Boys,wikidata_p144,110544,12,11.6132,1,/works/OL20072032W,2019,103,11,1,115,4.64439,2.48491,4.75359,2023-12-14,ok,exact_author,
+1088514,The Room Next Door,2024,1,0,What Are You Going Through,wikidata_p144,2098,12,7.64922,1,/works/OL20935205W,2020,13,1,0,14,2.63906,0.693147,2.70805,2023-12-27,ok,exact_author,
+1082195,The Order,2024,1,0,The Silent Brotherhood (book),wikidata_p144,,0,,0,/works/OL2183624W,1989,1,0,0,1,0.693147,0,0.693147,2023-12-11,ok,exact_author,
+1102493,Small Things Like These,2024,1,0,Small Things like These,wikidata_p144,,0,,0,/works/OL23020966W,2020,42,5,1,48,3.7612,1.79176,3.89182,2023-12-19,ok,exact_author,
+1032472,Touch,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+785542,The Outrun,2024,0,1,The Outrun,wikidata_p144,46714,12,10.7518,1,/works/OL20052277W,2015,6,5,0,11,1.94591,1.79176,2.48491,2023-12-11,ok,exact_author,
+975511,The Return,2024,0,1,Odyssey,wikidata_p144,1168885,12,13.9716,1,/works/OL40486321W,2017,0,0,0,0,0,0,0,,ok,exact_author,
+472221,The Goat Life,2024,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+967941,Wicked: For Good,2025,1,0,Wicked (Maguire novel),wikidata_p144,2171402,12,14.5909,1,/works/OL66218W,1995,176,11,4,191,5.17615,2.48491,5.2575,2024-12-31,ok,exact_author,
+1087192,How to Train Your Dragon,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+774370,Dog Man,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1125257,Freakier Friday,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+447273,Snow White,2025,0,1,Snow White,wikidata_p144,679164,12,13.4286,1,/works/OL412310W,1979,19,2,2,23,2.99573,1.09861,3.17805,2024-03-25,ok,exact_author,
+1175942,The Bad Guys 2,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1197137,Black Phone 2,2025,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1368166,The Housemaid,2025,1,0,The Housemaid (novel),wikidata_p144,,0,,0,/works/OL27729743W,2022,500,12,19,531,6.21661,2.56495,6.27664,2024-12-31,ok,exact_author,
+1054867,One Battle After Another,2025,1,0,Vineland,wikidata_p144,157730,12,11.9686,1,/works/OL2636662W,1990,25,8,2,35,3.2581,2.19722,3.58352,2024-12-07,ok,exact_author,
+1181107,The King of Kings,2025,1,0,The Life of Our Lord,wikidata_p144,10275,12,9.23757,1,/works/OL14870139W,1934,10,1,0,11,2.3979,0.693147,2.48491,2024-12-25,ok,exact_author,
+1327862,Regretting You,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+696506,Mickey 17,2025,1,0,Mickey7,wikidata_p144,235774,12,12.3706,1,/works/OL24546118W,2022,30,3,1,34,3.43399,1.38629,3.55535,2024-11-14,ok,exact_author,
+516729,Paddington in Peru,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1087891,The Amateur,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1124620,The Monkey,2025,0,1,The Monkey,wikidata_p144,210007,12,12.2549,1,/works/OL149146W,1989,5,2,0,7,1.79176,1.09861,2.07944,2024-08-14,ok,exact_author,
+798645,The Running Man,2025,1,0,The Running Man (novel),wikidata_p144,200194,12,12.207,1,/works/OL149188W,1982,139,53,7,199,4.94164,3.98898,5.29832,2024-12-15,ok,exact_author,
+1197306,A Working Man,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+604079,The Long Walk,2025,1,0,The Long Walk (novel),wikidata_p144,103610,12,11.5484,1,/works/OL9973101W,1979,228,60,9,297,5.43372,4.11087,5.69709,2024-12-16,ok,exact_author,
+1083433,I Know What You Did Last Summer,2025,1,0,I Know What You Did Last Summer (novel),direct_title:(novel),63406,12,11.0573,1,/works/OL29699W,1973,131,13,7,151,4.8828,2.63906,5.02388,2024-11-25,ok,exact,
+980477,Ne Zha 2,2025,0,1,Investiture of the Gods,wikidata_p144,127953,12,11.7594,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+1230368,Springsteen: Deliver Me from Nowhere,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1245993,Caught Stealing,2025,1,0,Caught Stealing (novel),wikidata_p144,,0,,0,/works/OL5732047W,2004,2,2,2,6,1.09861,1.09861,1.94591,2024-09-18,ok,exact_author,
+1267905,The Roses,2025,1,0,The War of the Roses (novel),wikidata_p144,13534,12,9.51303,1,/works/OL2046810W,1981,4,1,0,5,1.60944,0.693147,1.79176,2024-06-21,ok,exact_author,
+1214931,Nuremberg,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+858024,Hamnet,2025,1,0,Hamnet (novel),wikidata_p144,109158,12,11.6006,1,/works/OL20743965W,2020,102,16,2,120,4.63473,2.83321,4.79579,2024-12-28,ok,exact_author,
+1325678,Sarah's Oil,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1196791,Soul on Fire,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+713364,Clown in a Cornfield,2025,1,0,Clown in a Cornfield,wikidata_p144,27829,12,10.2339,1,/works/OL21887830W,2020,26,4,0,30,3.29584,1.60944,3.43399,2024-08-29,ok,exact,
+842924,The Life of Chuck,2025,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+765897,The Unbreakable Boy,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1033148,Die My Love,2025,1,0,"Die, My Love",wikipedia_search,170604,5,12.0471,1,/works/OL17867077W,2012,7,2,0,9,2.07944,1.09861,2.30259,2024-09-10,ok,manual_override,
+1186563,The Friend,2025,1,0,The Friend (novel),wikidata_p144,35764,12,10.4847,1,/works/OL19665493W,2018,7,1,1,9,2.07944,0.693147,2.30259,2024-09-21,ok,exact_author,
+1086497,The Penguin Lessons,2025,0,1,The Penguin Lessons (book),wikidata_p144,,0,,0,/works/OL20015799W,2015,11,1,1,13,2.48491,0.693147,2.63906,2024-11-26,ok,exact,
+639988,No Other Choice,2025,1,0,The Ax (novel),wikidata_p144,5960,5,8.69299,1,/works/OL19144W,1997,8,1,0,9,2.19722,0.693147,2.30259,2024-11-09,ok,exact_author,
+324544,In the Lost Lands,2025,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1155281,Creation of the Gods II: Demon Force,2025,1,0,Investiture of the Gods,wikidata_p144,127953,12,11.7594,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+1214684,Kiss of the Spider Woman,2025,1,0,Kiss of the Spider Woman (novel),wikidata_p144,41473,12,10.6328,1,/works/OL35929753W,2021,0,0,0,0,0,0,0,,ok,exact,
+1242434,Highest 2 Lowest,2025,1,0,King's Ransom (novel),wikidata_p144_hop2,28147,12,10.2452,1,/works/OL167051W,1959,1,1,0,2,0.693147,0.693147,1.09861,2024-12-03,ok,manual_override,
+1092506,On Swift Horses,2025,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1257009,Primitive War,2025,1,0,Primitive War: Opiate Undertow,wikidata_p144,,0,,0,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+891584,The History of Sound,2025,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1185528,Legends of the Condor Heroes: The Gallants,2025,1,0,The Legend of the Condor Heroes,wikidata_p144,132134,12,11.7916,1,,,,,,,,,,,no_match,,no title match with first_publish_year < film year
+1246049,Dracula,2026,1,0,Dracula,wikidata_p144,1525111,12,14.2376,1,/works/OL85892W,1897,1769,408,169,2346,7.47873,6.01372,7.76089,2025-12-31,ok,exact_author,
+1316092,"""Wuthering Heights""",2026,1,0,Wuthering Heights,wikidata_p144,2529406,12,14.7435,1,/works/OL21177W,1846,2333,336,171,2840,7.75534,5.82008,7.95191,2025-12-31,ok,exact_author,
+1159831,The Bride!,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1146058,The Pout-Pout Fish,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+687163,Project Hail Mary,2026,1,0,Project Hail Mary,wikidata_p144,1618373,12,14.2969,1,/works/OL21745884W,2021,601,214,23,838,6.40026,5.37064,6.73221,2025-12-31,ok,exact_author,
+1314481,The Devil Wears Prada 2,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1384216,The Dog Stars,2026,1,0,The Dog Stars,wikidata_p144,143937,12,11.8771,1,/works/OL16451377W,2012,28,12,1,41,3.3673,2.56495,3.73767,2025-12-05,ok,exact_author,
+1117898,The Cat in the Hat,2026,1,0,The Cat in the Hat,wikidata_p144,380524,12,12.8493,1,/works/OL1898309W,1957,1144,204,81,1429,7.04316,5.32301,7.26543,2025-12-31,ok,exact_author,
+1260649,Jumanji 3,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1368337,The Odyssey,2026,0,1,Odyssey,wikidata_p144,2758893,12,14.8303,1,/works/OL26446888W,1946,112,9,8,129,4.72739,2.30259,4.86753,2025-12-28,ok,manual_override,
+1300968,The Hunger Games: Sunrise on the Reaping,2026,1,0,Sunrise on the Reaping,wikidata_p144,2378641,12,14.682,1,/works/OL43426400W,2025,724,23,24,771,6.58617,3.17805,6.64898,2025-12-30,ok,exact_author,
+1170608,Dune: Part Three,2026,1,0,Dune Messiah,wikidata_p144,739078,12,13.5132,1,/works/OL893461W,1969,503,229,40,772,6.22258,5.43808,6.65028,2025-12-29,ok,exact_author,
+1283515,Verity,2026,1,0,Verity (novel),wikidata_p144,443261,12,13.0019,1,/works/OL20068530W,2018,4485,237,137,4859,8.40872,5.47227,8.48879,2025-12-29,ok,exact_author,
+1302904,Practical Magic 2,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1301421,The Sheep Detectives,2026,1,0,Three Bags Full,wikidata_p144,80508,12,11.2961,1,/works/OL770529W,1993,1,0,0,1,0.693147,0,0.693147,2025-10-15,ok,exact,
+1567605,Ebenezer,2026,1,0,A Christmas Carol,wikidata_p144,908895,12,13.72,1,/works/OL32466W,1843,659,195,54,908,6.49224,5.27811,6.81235,2025-12-29,ok,exact_author,
+1400837,Other Mommy,2026,1,0,Incidents Around the House,wikidata_p144,22668,8,10.0288,1,/works/OL37623101W,2024,34,4,3,41,3.55535,1.60944,3.73767,2025-12-04,ok,exact_author,
+791523,Wildwood,2026,1,0,Wildwood (novel),wikidata_p144,46030,12,10.7371,1,/works/OL15941425W,2011,34,7,2,43,3.55535,2.07944,3.78419,2025-10-15,ok,exact_author,
+1367642,Reminders of Him,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1308767,Young Washington,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1171145,Crime 101,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+656908,Ramayana,2026,0,1,Ramayana,wikidata_p144,831558,12,13.6311,1,/works/OL396062W,1829,10,0,2,12,2.3979,0,2.56495,2025-12-09,ok,exact,
+1195803,Wicker,2026,1,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1439808,Hadestown: The Musical,2026,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1503762,Sense and Sensibility,2026,1,0,Sense and Sensibility,wikidata_p144,586829,12,13.2825,1,/works/OL66562W,1811,834,102,64,1000,6.72743,4.63473,6.90875,2025-12-31,ok,exact,
+1255833,Whalefall,2026,1,0,Whalefall (novel),wikidata_p144,43495,12,10.6804,1,/works/OL31102787W,2023,12,5,0,17,2.56495,1.79176,2.89037,2025-12-04,ok,exact_author,
+639988,No Other Choice,2026,1,0,The Ax (novel),wikidata_p144,103733,12,11.5496,1,/works/OL19144W,1997,20,4,0,24,3.04452,1.60944,3.21888,2025-12-12,ok,exact_author,
+1706702,Daniel and the Fiery Furnace,2026,0,1,Book of Daniel,manual_override,292555,12,12.5864,1,,,,,,,,,,,no_match,,"manual override: no canonical Open Library work (series, folk tale or competing translations)"
+539745,Animal Farm,2026,1,0,Animal Farm,wikidata_p144,1472491,12,14.2025,1,/works/OL1168007W,1945,3287,973,275,4535,8.09803,6.88141,8.4198,2025-12-31,ok,exact_author,
+1284465,The Death of Robin Hood,2026,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1422041,La bola negra,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+619979,Deep Water,2026,1,0,Deep Water (Highsmith novel),wikidata_p144,31840,12,10.3685,1,/works/OL59432W,1957,28,5,3,36,3.3673,1.79176,3.61092,2025-12-29,ok,exact_author,
+1287141,Pillion,2026,1,0,Box Hill (novel),wikidata_p144,,0,,0,/works/OL29342274W,2005,9,2,0,11,2.30259,1.09861,2.48491,2025-12-09,ok,exact_author,
+1397485,Girls Like Girls,2026,1,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1140521,The Magic Faraway Tree,2026,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+621304,Children of Blood and Bone,2027,1,0,Children of Blood and Bone,wikidata_p144,460844,12,13.0408,1,/works/OL19659793W,2017,404,48,24,476,6.00389,3.89182,6.16752,2026-11-29,ok,exact_author,
+1630464,Clarissa,2027,1,0,Mrs Dalloway,wikidata_p144,275014,12,12.5246,1,/works/OL39349W,1925,576,80,19,675,6.35784,4.39445,6.51619,2026-11-25,ok,exact_author,
+1206628,The Third Parent,2027,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1147572,Narnia: The Magician's Nephew,2027,1,0,The Magician's Nephew,wikidata_p144,598876,12,13.3028,1,/works/OL71042W,1955,812,227,38,1077,6.70073,5.42935,6.98286,2026-11-30,ok,exact_author,
+1297467,The Exorcist: Martyrs,2027,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1175842,Momo,2027,1,0,Momo (novel),wikidata_p144,71999,12,11.1844,1,/works/OL35111538W,2011,14,0,2,16,2.70805,0,2.83321,2026-11-09,ok,exact_author,
+458896,The Nightingale,2027,1,0,The Nightingale (Hannah novel),wikidata_p144,599153,12,13.3033,1,/works/OL17116910W,2000,855,105,57,1017,6.75227,4.66344,6.9256,2026-11-30,ok,exact_author,
+1109469,Beach Read,2027,1,0,Beach Read,wikidata_p144,105621,12,11.5676,1,/works/OL20734329W,2020,653,42,10,705,6.48311,3.7612,6.55962,2026-11-30,ok,exact_author,
+1482214,Skeletons,2027,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1646360,Fake Skating,2027,1,0,Fake Skating,direct_title:bare,53832,10,10.8936,1,/works/OL42416566W,2025,150,8,8,166,5.01728,2.19722,5.11799,2026-11-30,ok,exact,
+1658611,The Comebacker,2027,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1755624,Sleepover,2027,0,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1673868,Charlie vs the Chocolate Factory,2027,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1710881,Treasure Island,2027,1,0,Treasure Island,wikidata_p144,549592,12,13.2169,1,/works/OL24034W,1880,1045,212,81,1338,6.95273,5.36129,7.19968,2026-11-30,ok,exact_author,
+727389,Seasons,2027,1,1,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1284510,"Tomorrow, and Tomorrow, and Tomorrow",2027,1,0,"Tomorrow, and Tomorrow, and Tomorrow (novel)",direct_title:(novel),282059,12,12.5499,1,/works/OL26004554W,2022,335,60,9,404,5.81711,4.11087,6.00389,2026-11-23,ok,exact,
+1611116,The Housemaid's Secret,2027,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved
+1090869,The Lord of the Rings: The Hunt for Gollum,2027,1,0,,unresolved,,0,,0,,,,,,,,,,,no_book_title,,no source book resolved

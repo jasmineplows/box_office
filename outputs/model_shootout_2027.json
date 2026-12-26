@@ -1,0 +1,4573 @@
+{
+  "protocol": "Expanding window: for Y in 2023-2026 features are rebuilt from films <= Y, models train on years < Y and are scored on the full BOM slate of Y. Inner blend weights use out-of-fold years 2017..Y-1 only.",
+  "validation_years": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "distributor_backfill": "forecast rows only (2027 calendar); history keeps BOM distributors as in 913bd8a",
+  "selected_model": "v2_blend_913bd8a",
+  "candidates_passing_looser_first_pass_bar": [
+    "bayesian_ridge_v2",
+    "ridge_reg_v2"
+  ],
+  "selection_rationale": "Keep the 913bd8a blend unless a candidate has >= +0.5 mean Top-10 hits (two extra hits across the four slates), higher mean NDCG@10, Spearman within 0.005 and no-worse hits in >= 3 of the 4 years 2023-2026. Incumbent: 6.50 hits, NDCG 0.621, Spearman 0.759, log-RMSE 0.923. Top 5 by hits then NDCG: logreg_top10_v2 (6.75 hits, NDCG 0.665), bayesian_ridge_v2 (6.75 hits, NDCG 0.654), ridge_reg_v2 (6.75 hits, NDCG 0.643), xgb_reg_v2 (6.50 hits, NDCG 0.694), extratrees_reg_v2 (6.50 hits, NDCG 0.667). With the looser first-pass bar (+0.25 hits, i.e. one extra hit) these also passed: ['bayesian_ridge_v2', 'ridge_reg_v2']; the bar was raised to +0.5 after that run because 51 candidates were compared. Feature tiers on the 5-model blend (mean hits): {'non_tmdb': 4.5, 'tmdb_v2': 6.5, 'tmdb_v3': 6.5}. No candidate cleanly beat the incumbent, so it stays. 51 models were compared on the same four slates, so small gaps are within selection noise (each year is one 10-film draw); 2026 was not used alone.",
+  "skipped_models": {
+    "tabpfn": "Skipped: no GPU on box (CPU-only), PyTorch not installed in /tmp/box_office_venv, and TabPFN v2 weights require gated HuggingFace authentication.",
+    "pytorch_tabular_net": "Skipped: PyTorch not installed in /tmp/box_office_venv (used scikit-learn MLPRegressor / MLPClassifier instead)."
+  },
+  "feature_ablations": {
+    "non_tmdb": {
+      "description": "Exact 913bd8a 5-model blend (LambdaRank x3 + catboost/lightgbm/xgboost/ridge) on the non_tmdb feature set",
+      "n_features": 62,
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.41173852844235076,
+          "spearman": 0.7522498439245316,
+          "log_rmse": 1.071254348105142
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5764365496741972,
+          "spearman": 0.708709852539029,
+          "log_rmse": 0.9418608357591185
+        },
+        "2025": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.5637161351199305,
+          "spearman": 0.787911314061769,
+          "log_rmse": 0.8583731997035119
+        },
+        "2026": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.5876475238531155,
+          "spearman": 0.5597090594276946,
+          "log_rmse": 1.189247581165323
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.5,
+        "mean_ndcg_at_10": 0.5348846842723984,
+        "mean_spearman": 0.702145017488256,
+        "mean_log_rmse": 1.0151839911832738
+      }
+    },
+    "tmdb_v2": {
+      "description": "Exact 913bd8a 5-model blend (LambdaRank x3 + catboost/lightgbm/xgboost/ridge) on the tmdb_v2 feature set",
+      "n_features": 116,
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4111611075188715,
+          "spearman": 0.8035892541051951,
+          "log_rmse": 0.9669501838549218
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.628800825307141,
+          "spearman": 0.757471589453276,
+          "log_rmse": 0.8426271256055933
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6551331366336197,
+          "spearman": 0.8268638437279937,
+          "log_rmse": 0.7712460225766947
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7902265554183319,
+          "spearman": 0.6497511002092202,
+          "log_rmse": 1.1122375311864605
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6213304062194911,
+        "mean_spearman": 0.7594189468739212,
+        "mean_log_rmse": 0.9232652158059176
+      }
+    },
+    "tmdb_v3": {
+      "description": "Exact 913bd8a 5-model blend (LambdaRank x3 + catboost/lightgbm/xgboost/ridge) on the tmdb_v3 feature set",
+      "n_features": 174,
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5120976620613107,
+          "spearman": 0.8013413235461304,
+          "log_rmse": 0.947404564221954
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.5069222602416169,
+          "spearman": 0.7805265086016189,
+          "log_rmse": 0.843831386973254
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6486834987495614,
+          "spearman": 0.8380838658601129,
+          "log_rmse": 0.7275762800874582
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.8014198555825388,
+          "spearman": 0.6382315325537317,
+          "log_rmse": 1.1360028005000788
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6172808191587569,
+        "mean_spearman": 0.7645458076403985,
+        "mean_log_rmse": 0.9137037579456861
+      }
+    }
+  },
+  "models": {
+    "logreg_top10_v2": {
+      "description": "logreg_top10 on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5303325159230758,
+          "spearman": 0.7414365981905091,
+          "log_rmse": 1.269539334641562,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "Spider-Man: Across the Spider-Verse",
+            "Indiana Jones and the Dial of Destiny",
+            "The Super Mario Bros. Movie",
+            "The Flash",
+            "The Little Mermaid",
+            "Mission: Impossible - Dead Reckoning Part One"
+          ]
+        },
+        "2024": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.7821539692446893,
+          "spearman": 0.6908098579742944,
+          "log_rmse": 1.255116229492582,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Inside Out 2",
+            "Moana 2",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Twisters",
+            "Kung Fu Panda 4",
+            "Wicked",
+            "Joker: Folie \u00e0 Deux"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6281826407038014,
+          "spearman": 0.748780327782808,
+          "log_rmse": 1.169535706468101,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "Jurassic World Rebirth",
+            "Superman",
+            "A Minecraft Movie",
+            "Zootopia 2",
+            "The Bad Guys 2"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7211212634168717,
+          "spearman": 0.5678076486676156,
+          "log_rmse": 1.2035441212057783,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Moana",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.75,
+        "mean_ndcg_at_10": 0.6654475973221096,
+        "mean_spearman": 0.6872086081538067,
+        "mean_log_rmse": 1.2244338479520058
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "bayesian_ridge_v2": {
+      "description": "bayesian_ridge on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.4820056168986908,
+          "spearman": 0.8564790366266919,
+          "log_rmse": 1.0000766956229052,
+          "predicted_top10": [
+            "The Marvels",
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Spider-Man: Across the Spider-Verse",
+            "Wonka",
+            "The Super Mario Bros. Movie",
+            "The Little Mermaid",
+            "Shazam! Fury of the Gods"
+          ]
+        },
+        "2024": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.8097320148503883,
+          "spearman": 0.8836896475581765,
+          "log_rmse": 0.8321814062171953,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Moana 2",
+            "Twisters",
+            "Inside Out 2",
+            "Sonic the Hedgehog 3",
+            "Gladiator II",
+            "Wicked",
+            "Joker: Folie \u00e0 Deux"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6527103360160494,
+          "spearman": 0.8924623950801962,
+          "log_rmse": 0.7960834122077154,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "How to Train Your Dragon",
+            "Captain America: Brave New World",
+            "Mission: Impossible - The Final Reckoning",
+            "Superman",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "A Minecraft Movie",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6726865947071962,
+          "spearman": 0.6559293242649422,
+          "log_rmse": 1.1263475952738171,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Moana",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "Focker In-Law",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.75,
+        "mean_ndcg_at_10": 0.6542836406180812,
+        "mean_spearman": 0.8221401008825018,
+        "mean_log_rmse": 0.9386722773304081
+      }
+    },
+    "ridge_reg_v2": {
+      "description": "Standalone ridge (log1p regressor) on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.48000916663437826,
+          "spearman": 0.8547843418958794,
+          "log_rmse": 1.0062774595717319,
+          "predicted_top10": [
+            "The Marvels",
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Spider-Man: Across the Spider-Verse",
+            "Wonka",
+            "The Super Mario Bros. Movie",
+            "The Flash",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.8038822396293491,
+          "spearman": 0.8834618696644005,
+          "log_rmse": 0.8341488210345136,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Moana 2",
+            "Inside Out 2",
+            "Sonic the Hedgehog 3",
+            "Gladiator II",
+            "Wicked",
+            "Joker: Folie \u00e0 Deux"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.612709540472376,
+          "spearman": 0.8913216724183934,
+          "log_rmse": 0.8012973852729551,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "How to Train Your Dragon",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Mission: Impossible - The Final Reckoning",
+            "Superman",
+            "Wicked: For Good",
+            "A Minecraft Movie",
+            "Jurassic World Rebirth",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6741317153601809,
+          "spearman": 0.6570574076381739,
+          "log_rmse": 1.1219684069762428,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Moana",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Focker In-Law",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.75,
+        "mean_ndcg_at_10": 0.6426831655240711,
+        "mean_spearman": 0.8216563229042118,
+        "mean_log_rmse": 0.9409230182138608
+      }
+    },
+    "xgb_reg_v2": {
+      "description": "Standalone xgboost (log1p regressor) on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5079809183120855,
+          "spearman": 0.8567961085440696,
+          "log_rmse": 0.9955634220057613,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "Wonka",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7709005732760866,
+          "spearman": 0.8696851033891928,
+          "log_rmse": 0.8794727861468012,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Gladiator II",
+            "Twisters",
+            "Mufasa: The Lion King",
+            "Dune: Part Two",
+            "Joker: Folie \u00e0 Deux",
+            "Despicable Me 4",
+            "Wicked",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 9,
+          "ndcg_at_10": 0.7724816949783777,
+          "spearman": 0.8996478981047734,
+          "log_rmse": 0.8086402137363531,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "Captain America: Brave New World",
+            "Superman",
+            "A Minecraft Movie",
+            "Mission: Impossible - The Final Reckoning",
+            "How to Train Your Dragon",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7250369731632847,
+          "spearman": 0.6427596067448893,
+          "log_rmse": 1.1346406265046378,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "Focker In-Law",
+            "The Further Mis-Adventures of Cliff Booth",
+            "Practical Magic 2",
+            "The Odyssey",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6941000399324587,
+        "mean_spearman": 0.8172221791957313,
+        "mean_log_rmse": 0.9545792620983884
+      }
+    },
+    "extratrees_reg_v2": {
+      "description": "extratrees_reg on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4269817453497391,
+          "spearman": 0.8570716331067565,
+          "log_rmse": 0.9942324283692446,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "Spider-Man: Across the Spider-Verse",
+            "Fast X",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Shazam! Fury of the Gods",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7743836259806042,
+          "spearman": 0.8869051121586452,
+          "log_rmse": 0.8130596427319927,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Joker: Folie \u00e0 Deux",
+            "Venom: The Last Dance",
+            "Gladiator II",
+            "Moana 2",
+            "Sonic the Hedgehog 3",
+            "Dune: Part Two"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.682876235030175,
+          "spearman": 0.8926915893573376,
+          "log_rmse": 0.8383324312396617,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Superman",
+            "How to Train Your Dragon",
+            "Mission: Impossible - The Final Reckoning",
+            "Snow White",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7843681588464425,
+          "spearman": 0.6341022227177628,
+          "log_rmse": 1.1056653106488068,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Odyssey",
+            "The Devil Wears Prada 2",
+            "Focker In-Law",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Star Wars: The Mandalorian and Grogu"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6671524413017402,
+        "mean_spearman": 0.8176926393351256,
+        "mean_log_rmse": 0.9378224532474264
+      }
+    },
+    "elasticnet_v2": {
+      "description": "elasticnet on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4339671245502521,
+          "spearman": 0.8582415191467367,
+          "log_rmse": 0.9932323471992043,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Spider-Man: Across the Spider-Verse",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Wonka",
+            "Fast X",
+            "Meg 2: The Trench"
+          ]
+        },
+        "2024": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.8025851480493867,
+          "spearman": 0.8773890579297885,
+          "log_rmse": 0.8540159206220502,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Moana 2",
+            "Gladiator II",
+            "Inside Out 2",
+            "Sonic the Hedgehog 3",
+            "Twisters",
+            "Wicked",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.656782102393048,
+          "spearman": 0.8986698858839945,
+          "log_rmse": 0.784338040480049,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "Mission: Impossible - The Final Reckoning",
+            "Wicked: For Good",
+            "Superman",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7309075261967469,
+          "spearman": 0.6351778370968906,
+          "log_rmse": 1.1543601421429515,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "Moana",
+            "Hexed",
+            "Focker In-Law",
+            "The Odyssey",
+            "The Devil Wears Prada 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6560604752973584,
+        "mean_spearman": 0.8173695750143526,
+        "mean_log_rmse": 0.9464866126110638
+      }
+    },
+    "two_stage_blend_plus_ranker_v3": {
+      "description": "two_stage_blend_plus_ranker on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5120976620613107,
+          "spearman": 0.7976676627103045,
+          "log_rmse": 0.947404564221954,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Fast X",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.5862360953802636,
+          "spearman": 0.7570552620807635,
+          "log_rmse": 0.843831386973254,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Gladiator II",
+            "Inside Out 2",
+            "Venom: The Last Dance",
+            "Bad Boys: Ride or Die",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6486834987495614,
+          "spearman": 0.8344027608287736,
+          "log_rmse": 0.7275762800874582,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "How to Train Your Dragon",
+            "Zootopia 2",
+            "Thunderbolts*",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.805273510657165,
+          "spearman": 0.639963009359157,
+          "log_rmse": 1.1360028005000788,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "Michael",
+            "The Odyssey",
+            "The Devil Wears Prada 2",
+            "Moana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6380726917120751,
+        "mean_spearman": 0.7572721737447496,
+        "mean_log_rmse": 0.9137037579456861
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "logreg_top10_v3": {
+      "description": "logreg_top10 on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5234917683076731,
+          "spearman": 0.7135058423238421,
+          "log_rmse": 1.3121620310026376,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "The Little Mermaid",
+            "Spider-Man: Across the Spider-Verse",
+            "The Super Mario Bros. Movie",
+            "The Flash",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One"
+          ]
+        },
+        "2024": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.7552274853629108,
+          "spearman": 0.6858316455625494,
+          "log_rmse": 1.2690223719588587,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Dune: Part Two",
+            "Inside Out 2",
+            "Moana 2",
+            "Joker: Folie \u00e0 Deux",
+            "Deadpool & Wolverine",
+            "Twisters",
+            "Wicked",
+            "The Wild Robot"
+          ]
+        },
+        "2025": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.5529397862823692,
+          "spearman": 0.7261408320102176,
+          "log_rmse": 1.191572873714667,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "A Minecraft Movie",
+            "Mickey 17",
+            "The Bad Guys 2",
+            "Superman"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7182310221109021,
+          "spearman": 0.5696729214080055,
+          "log_rmse": 1.1999896593315722,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Moana",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Practical Magic 2",
+            "The Hunger Games: Sunrise on the Reaping",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6374725155159637,
+        "mean_spearman": 0.6737878103261536,
+        "mean_log_rmse": 1.2431867340019338
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "huber_v2": {
+      "description": "huber on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.4347586525423843,
+          "spearman": 0.8551954420370312,
+          "log_rmse": 1.0002081423337252,
+          "predicted_top10": [
+            "The Marvels",
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Spider-Man: Across the Spider-Verse",
+            "The Super Mario Bros. Movie",
+            "Wonka",
+            "Elemental",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.8108039226423306,
+          "spearman": 0.8845931665368205,
+          "log_rmse": 0.8440695146113356,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Inside Out 2",
+            "Moana 2",
+            "Sonic the Hedgehog 3",
+            "Wicked",
+            "Gladiator II",
+            "Joker: Folie \u00e0 Deux"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6167883793350223,
+          "spearman": 0.8925831157299883,
+          "log_rmse": 0.8040109111693347,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "How to Train Your Dragon",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "Wicked: For Good",
+            "Superman",
+            "Jurassic World Rebirth",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6741317153601809,
+          "spearman": 0.6629627929245562,
+          "log_rmse": 1.1400845494952743,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Moana",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Hexed",
+            "Focker In-Law"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6341206674699795,
+        "mean_spearman": 0.823833629307099,
+        "mean_log_rmse": 0.9470932794024174
+      }
+    },
+    "lgbm_ranker_v2": {
+      "description": "Standalone ranker (LambdaRank NDCG@10) on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4111611075188715,
+          "spearman": 0.7160642846916492,
+          "log_rmse": 1.3891591096113396,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Marvels",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Elemental"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6105317967009364,
+          "spearman": 0.5339430188291134,
+          "log_rmse": 1.5108773300030347,
+          "predicted_top10": [
+            "Mufasa: The Lion King",
+            "Dune: Part Two",
+            "Despicable Me 4",
+            "Inside Out 2",
+            "Gladiator II",
+            "Deadpool & Wolverine",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters",
+            "The Wild Robot",
+            "Wicked"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6501449029752964,
+          "spearman": 0.6205907438753954,
+          "log_rmse": 1.4616693548903987,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "How to Train Your Dragon",
+            "Captain America: Brave New World",
+            "A Minecraft Movie",
+            "Jurassic World Rebirth",
+            "Thunderbolts*",
+            "Superman",
+            "Zootopia 2",
+            "Snow White"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.815622389769389,
+          "spearman": 0.5847131585678589,
+          "log_rmse": 1.056160048654029,
+          "predicted_top10": [
+            "Toy Story 5",
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Devil Wears Prada 2",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Moana",
+            "Michael"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6218650492411233,
+        "mean_spearman": 0.6138278014910041,
+        "mean_log_rmse": 1.3544664607897006
+      }
+    },
+    "v2_blend_913bd8a": {
+      "description": "Exact 913bd8a 5-model blend (LambdaRank x3 + catboost/lightgbm/xgboost/ridge) on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4111611075188715,
+          "spearman": 0.8035892541051951,
+          "log_rmse": 0.9669501838549218,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Elemental"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.628800825307141,
+          "spearman": 0.757471589453276,
+          "log_rmse": 0.8426271256055933,
+          "predicted_top10": [
+            "Mufasa: The Lion King",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Gladiator II",
+            "Twisters",
+            "Joker: Folie \u00e0 Deux",
+            "The Wild Robot",
+            "Wicked"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6551331366336197,
+          "spearman": 0.8268638437279937,
+          "log_rmse": 0.7712460225766947,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "How to Train Your Dragon",
+            "A Minecraft Movie",
+            "Superman",
+            "Zootopia 2",
+            "Thunderbolts*",
+            "Snow White"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7902265554183319,
+          "spearman": 0.6497511002092202,
+          "log_rmse": 1.1122375311864605,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Devil Wears Prada 2",
+            "The Odyssey",
+            "Moana",
+            "Michael"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6213304062194911,
+        "mean_spearman": 0.7594189468739212,
+        "mean_log_rmse": 0.9232652158059176
+      }
+    },
+    "v3_blend_5model": {
+      "description": "Same 5-model blend (ranker_weight=3.0) on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5120976620613107,
+          "spearman": 0.8013413235461304,
+          "log_rmse": 0.947404564221954,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Fast X",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.5069222602416169,
+          "spearman": 0.7805265086016189,
+          "log_rmse": 0.843831386973254,
+          "predicted_top10": [
+            "Mufasa: The Lion King",
+            "Despicable Me 4",
+            "Gladiator II",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Venom: The Last Dance",
+            "Inside Out 2",
+            "Bad Boys: Ride or Die",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6486834987495614,
+          "spearman": 0.8380838658601129,
+          "log_rmse": 0.7275762800874582,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "How to Train Your Dragon",
+            "Zootopia 2",
+            "Mission: Impossible - The Final Reckoning",
+            "Superman",
+            "Thunderbolts*",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.8014198555825388,
+          "spearman": 0.6382315325537317,
+          "log_rmse": 1.1360028005000788,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "Michael",
+            "The Devil Wears Prada 2",
+            "The Odyssey",
+            "Ramayana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6172808191587569,
+        "mean_spearman": 0.7645458076403985,
+        "mean_log_rmse": 0.9137037579456861
+      }
+    },
+    "inner_cv_blend_v3": {
+      "description": "Blend weights (LambdaRank weight and regressor subset) tuned by inner expanding-window CV on out-of-fold years 2017..Y-1 only; objective mean(top10_hits/10 + NDCG@10); tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4181012919803286,
+          "spearman": 0.8249139805760113,
+          "log_rmse": 1.001631745692857,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Shazam! Fury of the Gods"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.5431703932374043,
+          "spearman": 0.8467921596319792,
+          "log_rmse": 0.8413037685992149,
+          "predicted_top10": [
+            "Mufasa: The Lion King",
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Gladiator II",
+            "Dune: Part Two",
+            "Venom: The Last Dance",
+            "Twisters",
+            "Inside Out 2",
+            "Bad Boys: Ride or Die",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6528575206352238,
+          "spearman": 0.886695797084334,
+          "log_rmse": 0.7273851563100161,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "How to Train Your Dragon",
+            "Zootopia 2",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning",
+            "Thunderbolts*",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.807259375967538,
+          "spearman": 0.6461491037639945,
+          "log_rmse": 1.1400117524134403,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Michael",
+            "Moana",
+            "The Devil Wears Prada 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6053471454551237,
+        "mean_spearman": 0.8011377602640798,
+        "mean_log_rmse": 0.927583105753882
+      },
+      "chosen_per_year": {
+        "2023": {
+          "ranker_weight": 1.0,
+          "regressors": [
+            "catboost"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
+          ]
+        },
+        "2024": {
+          "ranker_weight": 1.0,
+          "regressors": [
+            "catboost",
+            "xgboost",
+            "ridge"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "2025": {
+          "ranker_weight": 1.0,
+          "regressors": [
+            "catboost",
+            "lightgbm",
+            "ridge"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "2026": {
+          "ranker_weight": 1.0,
+          "regressors": [
+            "catboost",
+            "lightgbm",
+            "ridge"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        }
+      }
+    },
+    "lgbm_ranker_v3": {
+      "description": "Standalone ranker (LambdaRank NDCG@10) on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5120976620613107,
+          "spearman": 0.6948270263359715,
+          "log_rmse": 1.4084323782542356,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Fast X",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.45678712106031505,
+          "spearman": 0.5660470475240726,
+          "log_rmse": 1.4540724278634165,
+          "predicted_top10": [
+            "Mufasa: The Lion King",
+            "Gladiator II",
+            "Dune: Part Two",
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Venom: The Last Dance",
+            "Inside Out 2",
+            "Bad Boys: Ride or Die",
+            "Joker: Folie \u00e0 Deux",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6339529400412122,
+          "spearman": 0.6602151102013324,
+          "log_rmse": 1.3936706518159896,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "Mission: Impossible - The Final Reckoning",
+            "Superman",
+            "Zootopia 2",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7978262451067762,
+          "spearman": 0.5796472771871373,
+          "log_rmse": 1.0654005525236503,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Star Wars: The Mandalorian and Grogu",
+            "Dune: Part Three",
+            "Michael",
+            "The Devil Wears Prada 2",
+            "Ramayana",
+            "The Odyssey"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.5,
+        "mean_ndcg_at_10": 0.6001659920674035,
+        "mean_spearman": 0.6251841153121285,
+        "mean_log_rmse": 1.330394002614323
+      }
+    },
+    "xgb_reg_v3": {
+      "description": "Standalone xgboost (log1p regressor) on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4546904083528469,
+          "spearman": 0.8672835355492003,
+          "log_rmse": 0.939846368543479,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "Shazam! Fury of the Gods",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6547487942758706,
+          "spearman": 0.8768651687741041,
+          "log_rmse": 0.858325941332067,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Gladiator II",
+            "Bad Boys: Ride or Die",
+            "Wicked",
+            "Joker: Folie \u00e0 Deux",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 9,
+          "ndcg_at_10": 0.7719779132577941,
+          "spearman": 0.9045309609101287,
+          "log_rmse": 0.7535246345046371,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Mission: Impossible - The Final Reckoning",
+            "Captain America: Brave New World",
+            "Superman",
+            "How to Train Your Dragon",
+            "A Minecraft Movie",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7495325635265105,
+          "spearman": 0.6403197985190627,
+          "log_rmse": 1.1407966853333709,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Odyssey",
+            "Practical Magic 2",
+            "Focker In-Law",
+            "Hexed",
+            "The Further Mis-Adventures of Cliff Booth"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.25,
+        "mean_ndcg_at_10": 0.6577374198532555,
+        "mean_spearman": 0.822249865938124,
+        "mean_log_rmse": 0.9231234074283885
+      }
+    },
+    "lgbm_reg_v3": {
+      "description": "Standalone lightgbm (log1p regressor) on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.46779819146380447,
+          "spearman": 0.8618954996566561,
+          "log_rmse": 0.9597129352390945,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "Shazam! Fury of the Gods",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6350351471339801,
+          "spearman": 0.8742039637151564,
+          "log_rmse": 0.8693048509700447,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "Despicable Me 4",
+            "Sonic the Hedgehog 3",
+            "Twisters",
+            "Joker: Folie \u00e0 Deux",
+            "Gladiator II",
+            "Bad Boys: Ride or Die",
+            "Mufasa: The Lion King",
+            "Wicked"
+          ]
+        },
+        "2025": {
+          "top10_hits": 9,
+          "ndcg_at_10": 0.7528996219921134,
+          "spearman": 0.9045344600593981,
+          "log_rmse": 0.7517808154528929,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Captain America: Brave New World",
+            "Mission: Impossible - The Final Reckoning",
+            "Jurassic World Rebirth",
+            "Superman",
+            "How to Train Your Dragon",
+            "Lilo & Stitch",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7495325635265105,
+          "spearman": 0.6307074787992472,
+          "log_rmse": 1.1583999145932022,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Odyssey",
+            "Hexed",
+            "Focker In-Law",
+            "Moana",
+            "The Further Mis-Adventures of Cliff Booth"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.25,
+        "mean_ndcg_at_10": 0.6513163810291022,
+        "mean_spearman": 0.8178353505576145,
+        "mean_log_rmse": 0.9347996290638085
+      }
+    },
+    "catboost_pairlogit_v2": {
+      "description": "catboost_pairlogit on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.38575097725740637,
+          "spearman": 0.7948336957798104,
+          "log_rmse": 1.1988767139200793,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "The Flash",
+            "Spider-Man: Across the Spider-Verse",
+            "Fast X",
+            "Aquaman and the Lost Kingdom",
+            "Transformers: Rise of the Beasts"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6537392427155809,
+          "spearman": 0.7708522752798624,
+          "log_rmse": 1.1974650365953678,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Joker: Folie \u00e0 Deux",
+            "Inside Out 2",
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "Sonic the Hedgehog 3",
+            "Kung Fu Panda 4",
+            "Moana 2",
+            "Mufasa: The Lion King",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.7421532249174186,
+          "spearman": 0.7779702309875911,
+          "log_rmse": 1.1910972996758955,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Superman",
+            "A Minecraft Movie",
+            "Mission: Impossible - The Final Reckoning",
+            "Thunderbolts*",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7524599378817982,
+          "spearman": 0.6422506575020824,
+          "log_rmse": 1.0656330981454443,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Super Mario Galaxy Movie",
+            "Moana",
+            "The Odyssey",
+            "The Devil Wears Prada 2",
+            "The Hunger Games: Sunrise on the Reaping"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.25,
+        "mean_ndcg_at_10": 0.633525845693051,
+        "mean_spearman": 0.7464767148873366,
+        "mean_log_rmse": 1.1632680370841966
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "two_stage_blend_plus_ranker_v2": {
+      "description": "two_stage_blend_plus_ranker on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4111611075188715,
+          "spearman": 0.7976217419498567,
+          "log_rmse": 0.9669501838549218,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Elemental"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6819734003289815,
+          "spearman": 0.7514709073850261,
+          "log_rmse": 0.8426271256055933,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Inside Out 2",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Gladiator II",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters",
+            "The Wild Robot",
+            "Moana 2"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6542027772476158,
+          "spearman": 0.8312990154268745,
+          "log_rmse": 0.7712460225766947,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "How to Train Your Dragon",
+            "Zootopia 2",
+            "A Minecraft Movie",
+            "Superman",
+            "Thunderbolts*",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7376592351633389,
+          "spearman": 0.6684694138557497,
+          "log_rmse": 1.1122375311864605,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Devil Wears Prada 2",
+            "Moana",
+            "The Odyssey",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.25,
+        "mean_ndcg_at_10": 0.6212491300647018,
+        "mean_spearman": 0.7622152696543767,
+        "mean_log_rmse": 0.9232652158059176
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "catboost_top10_v2": {
+      "description": "catboost_top10 on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4156542294725027,
+          "spearman": 0.7820546041580456,
+          "log_rmse": 1.3194423156260324,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "Spider-Man: Across the Spider-Verse",
+            "Elemental",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Flash",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6665813772171888,
+          "spearman": 0.6576175571201839,
+          "log_rmse": 1.4362426739139642,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Despicable Me 4",
+            "Joker: Folie \u00e0 Deux",
+            "Mufasa: The Lion King",
+            "Gladiator II",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "The Wild Robot",
+            "Twisters",
+            "Red One"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6853767822974616,
+          "spearman": 0.74598450751661,
+          "log_rmse": 1.3633589244741076,
+          "predicted_top10": [
+            "Wicked: For Good",
+            "Avatar: Fire and Ash",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Jurassic World Rebirth",
+            "Superman",
+            "Thunderbolts*",
+            "How to Train Your Dragon",
+            "A Minecraft Movie",
+            "Mickey 17"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.8444694703619902,
+          "spearman": 0.5965842684838428,
+          "log_rmse": 1.081319698947579,
+          "predicted_top10": [
+            "Spider-Man: Brand New Day",
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Ramayana",
+            "The Odyssey",
+            "Digger",
+            "Michael",
+            "Moana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6530204648372857,
+        "mean_spearman": 0.6955602343196706,
+        "mean_log_rmse": 1.3000909032404206
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "catboost_top10_v3": {
+      "description": "catboost_top10 on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4430969470208855,
+          "spearman": 0.7455716533336915,
+          "log_rmse": 1.4139795176197207,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "The Little Mermaid",
+            "The Marvels",
+            "Fast X",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Flash",
+            "Elemental",
+            "The Super Mario Bros. Movie",
+            "Mission: Impossible - Dead Reckoning Part One"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6344894546722832,
+          "spearman": 0.6876513378472696,
+          "log_rmse": 1.41446825665002,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Joker: Folie \u00e0 Deux",
+            "Bad Boys: Ride or Die",
+            "Mufasa: The Lion King",
+            "Dune: Part Two",
+            "Gladiator II",
+            "Venom: The Last Dance",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6971525463931009,
+          "spearman": 0.7524771789858591,
+          "log_rmse": 1.3462561159828605,
+          "predicted_top10": [
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Avatar: Fire and Ash",
+            "Captain America: Brave New World",
+            "Thunderbolts*",
+            "How to Train Your Dragon",
+            "Jurassic World Rebirth",
+            "Snow White",
+            "A Minecraft Movie",
+            "Superman"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.8342323637251717,
+          "spearman": 0.5673328042709762,
+          "log_rmse": 1.0899601684872353,
+          "predicted_top10": [
+            "Spider-Man: Brand New Day",
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "Ramayana",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu",
+            "Michael",
+            "Moana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6522428279528604,
+        "mean_spearman": 0.6882582436094491,
+        "mean_log_rmse": 1.3161660146849592
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "lgbm_reg_v2": {
+      "description": "Standalone lightgbm (log1p regressor) on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.380980666530935,
+          "spearman": 0.8510713204082413,
+          "log_rmse": 1.0182441007848944,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "Shazam! Fury of the Gods",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7313716539479563,
+          "spearman": 0.8708480360801927,
+          "log_rmse": 0.8727538579989101,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Gladiator II",
+            "Joker: Folie \u00e0 Deux",
+            "Dune: Part Two",
+            "Inside Out 2",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Wicked",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 9,
+          "ndcg_at_10": 0.7562816999334697,
+          "spearman": 0.9007396326768056,
+          "log_rmse": 0.8010850885314209,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "How to Train Your Dragon",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7347389346895195,
+          "spearman": 0.6410045188921172,
+          "log_rmse": 1.1350550080722392,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "The Further Mis-Adventures of Cliff Booth",
+            "The Odyssey",
+            "Focker In-Law",
+            "Star Wars: The Mandalorian and Grogu",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6508432387754701,
+        "mean_spearman": 0.8159158770143393,
+        "mean_log_rmse": 0.9567845138468661
+      }
+    },
+    "catboost_yetirank_v2": {
+      "description": "catboost_yetirank on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.41610484171601597,
+          "spearman": 0.7616023721357378,
+          "log_rmse": 1.34078087382095,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Aquaman and the Lost Kingdom",
+            "Spider-Man: Across the Spider-Verse",
+            "The Flash",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7212329683186447,
+          "spearman": 0.6716056506635059,
+          "log_rmse": 1.399002012767273,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "Joker: Folie \u00e0 Deux",
+            "Despicable Me 4",
+            "Gladiator II",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Venom: The Last Dance",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6820384627310152,
+          "spearman": 0.6792347360547969,
+          "log_rmse": 1.4018204748703493,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Captain America: Brave New World",
+            "Superman",
+            "Jurassic World Rebirth",
+            "Thunderbolts*",
+            "A Minecraft Movie",
+            "Mission: Impossible - The Final Reckoning",
+            "How to Train Your Dragon"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7713336514423308,
+          "spearman": 0.621142381174125,
+          "log_rmse": 1.0745586597270642,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu",
+            "Focker In-Law",
+            "Ramayana",
+            "Michael"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6476774810520016,
+        "mean_spearman": 0.6833962850070414,
+        "mean_log_rmse": 1.3040405052964092
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "two_stage_blend_v2": {
+      "description": "two_stage_blend on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4208751524424874,
+          "spearman": 0.8290293553932875,
+          "log_rmse": 0.9669501838549218,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "The Flash",
+            "Fast X",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7432285017646046,
+          "spearman": 0.8211405724945916,
+          "log_rmse": 0.8426271256055933,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Inside Out 2",
+            "Deadpool & Wolverine",
+            "Mufasa: The Lion King",
+            "Dune: Part Two",
+            "Joker: Folie \u00e0 Deux",
+            "Gladiator II",
+            "Twisters",
+            "Moana 2",
+            "The Wild Robot"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6575495183256495,
+          "spearman": 0.8774807874835432,
+          "log_rmse": 0.7712460225766947,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "Superman",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "A Minecraft Movie",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7449760413263379,
+          "spearman": 0.6786326580136551,
+          "log_rmse": 1.1122375311864605,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Moana",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu",
+            "Practical Magic 2",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6416573034647698,
+        "mean_spearman": 0.8015708433462693,
+        "mean_log_rmse": 0.9232652158059176
+      }
+    },
+    "rf_reg_v3": {
+      "description": "rf_reg on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.44775022389138985,
+          "spearman": 0.8633737108025002,
+          "log_rmse": 0.9682959272528536,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "Shazam! Fury of the Gods",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7019090397691747,
+          "spearman": 0.876075538742348,
+          "log_rmse": 0.8391792776084843,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Joker: Folie \u00e0 Deux",
+            "Mufasa: The Lion King",
+            "Bad Boys: Ride or Die",
+            "Venom: The Last Dance",
+            "Gladiator II",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6567513715311858,
+          "spearman": 0.8995376749027894,
+          "log_rmse": 0.7872690947515276,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Jurassic World Rebirth",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7527538279322321,
+          "spearman": 0.6467341330482519,
+          "log_rmse": 1.1006128317587742,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Odyssey",
+            "Focker In-Law",
+            "Star Wars: The Mandalorian and Grogu",
+            "Practical Magic 2",
+            "The Devil Wears Prada 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6397911157809957,
+        "mean_spearman": 0.8214302643739724,
+        "mean_log_rmse": 0.92383928284291
+      }
+    },
+    "catboost_reg_v3": {
+      "description": "Standalone catboost (log1p regressor) on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4438965688167637,
+          "spearman": 0.8425519259937314,
+          "log_rmse": 1.001631745692857,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Fast X",
+            "Shazam! Fury of the Gods",
+            "Spider-Man: Across the Spider-Verse",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6287776508675269,
+          "spearman": 0.8627252233015981,
+          "log_rmse": 0.8883515929845159,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "Sonic the Hedgehog 3",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Joker: Folie \u00e0 Deux",
+            "Gladiator II",
+            "Bad Boys: Ride or Die",
+            "Inside Out 2"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6918057744012402,
+          "spearman": 0.9018366159727416,
+          "log_rmse": 0.7621446814932904,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "Superman",
+            "A Minecraft Movie",
+            "Thunderbolts*",
+            "The Bad Guys 2",
+            "How to Train Your Dragon"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7870980335597333,
+          "spearman": 0.6281574856858027,
+          "log_rmse": 1.1385206533177379,
+          "predicted_top10": [
+            "Spider-Man: Brand New Day",
+            "Avengers: Doomsday",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "The Odyssey",
+            "Hexed",
+            "Focker In-Law",
+            "Moana",
+            "The Further Mis-Adventures of Cliff Booth"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.637894506911316,
+        "mean_spearman": 0.8088178127384684,
+        "mean_log_rmse": 0.9476621683721003
+      }
+    },
+    "rf_reg_v2": {
+      "description": "rf_reg on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.39566461052072516,
+          "spearman": 0.8510538267852136,
+          "log_rmse": 1.0033494204927864,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Fast X",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Shazam! Fury of the Gods",
+            "Spider-Man: Across the Spider-Verse",
+            "Wonka"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7550506621674276,
+          "spearman": 0.8755643039140956,
+          "log_rmse": 0.8541002531858399,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Joker: Folie \u00e0 Deux",
+            "Gladiator II",
+            "Moana 2",
+            "Mufasa: The Lion King",
+            "Furiosa: A Mad Max Saga",
+            "Venom: The Last Dance"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6427516219495077,
+          "spearman": 0.8993049814763786,
+          "log_rmse": 0.8151384407675746,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Captain America: Brave New World",
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Jurassic World Rebirth",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "How to Train Your Dragon",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7325208145988812,
+          "spearman": 0.6520990876953651,
+          "log_rmse": 1.0932635536953712,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "The Devil Wears Prada 2",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Focker In-Law",
+            "The Further Mis-Adventures of Cliff Booth"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6314969273091354,
+        "mean_spearman": 0.8195055499677631,
+        "mean_log_rmse": 0.9414629170353931
+      }
+    },
+    "two_stage_blend_v3": {
+      "description": "two_stage_blend on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.4989812796616476,
+          "spearman": 0.830678129363652,
+          "log_rmse": 0.947404564221954,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Little Mermaid",
+            "Spider-Man: Across the Spider-Verse",
+            "The Flash",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6106728200887821,
+          "spearman": 0.8279194956999089,
+          "log_rmse": 0.843831386973254,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "Inside Out 2",
+            "Joker: Folie \u00e0 Deux",
+            "Bad Boys: Ride or Die",
+            "Twisters",
+            "Gladiator II",
+            "Venom: The Last Dance"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6494773482991264,
+          "spearman": 0.8939495335196631,
+          "log_rmse": 0.7275762800874582,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "Thunderbolts*",
+            "How to Train Your Dragon",
+            "A Minecraft Movie",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7416088517101775,
+          "spearman": 0.6454407723435933,
+          "log_rmse": 1.1360028005000788,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey",
+            "Moana",
+            "Star Wars: The Mandalorian and Grogu",
+            "Practical Magic 2",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6251850749399335,
+        "mean_spearman": 0.7994969827317043,
+        "mean_log_rmse": 0.9137037579456861
+      }
+    },
+    "huber_v3": {
+      "description": "huber on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4239495984319372,
+          "spearman": 0.8536428829933193,
+          "log_rmse": 1.0024311838254418,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Super Mario Bros. Movie",
+            "The Flash",
+            "Wonka",
+            "The Exorcist: Believer"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7259896962556284,
+          "spearman": 0.8755149520371106,
+          "log_rmse": 0.8665188838519465,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Twisters",
+            "Mufasa: The Lion King",
+            "Moana 2",
+            "Inside Out 2",
+            "Venom: The Last Dance",
+            "Gladiator II",
+            "The Fall Guy",
+            "Beetlejuice Beetlejuice"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6041159819882999,
+          "spearman": 0.9011700280369336,
+          "log_rmse": 0.7719424219943228,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Captain America: Brave New World",
+            "Mission: Impossible - The Final Reckoning",
+            "Zootopia 2",
+            "Wicked: For Good",
+            "How to Train Your Dragon",
+            "Superman",
+            "A Minecraft Movie",
+            "Jurassic World Rebirth",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7212611345375392,
+          "spearman": 0.6373421831036722,
+          "log_rmse": 1.202903331329904,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Focker In-Law",
+            "Toy Story 5",
+            "Moana",
+            "Dune: Part Three",
+            "Hexed",
+            "The Odyssey",
+            "Disclosure Day"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6188291028033511,
+        "mean_spearman": 0.8169175115427589,
+        "mean_log_rmse": 0.9609489552504038
+      }
+    },
+    "inner_cv_blend_v2": {
+      "description": "Blend weights (LambdaRank weight and regressor subset) tuned by inner expanding-window CV on out-of-fold years 2017..Y-1 only; objective mean(top10_hits/10 + NDCG@10); tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4181012919803286,
+          "spearman": 0.8391559764234713,
+          "log_rmse": 1.0039761301196035,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid",
+            "Elemental"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6167851989901966,
+          "spearman": 0.8302858549296911,
+          "log_rmse": 0.8731684994318835,
+          "predicted_top10": [
+            "Mufasa: The Lion King",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Gladiator II",
+            "Inside Out 2",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters",
+            "The Wild Robot",
+            "Wicked"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.658768868776394,
+          "spearman": 0.8478377444483811,
+          "log_rmse": 0.8012973852729551,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "How to Train Your Dragon",
+            "Captain America: Brave New World",
+            "A Minecraft Movie",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "Superman",
+            "Thunderbolts*",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7316804693243405,
+          "spearman": 0.6564566376556854,
+          "log_rmse": 1.105925125186537,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Moana",
+            "Focker In-Law",
+            "Star Wars: The Mandalorian and Grogu",
+            "Hexed",
+            "The Odyssey"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.6063339572678149,
+        "mean_spearman": 0.7934340533643073,
+        "mean_log_rmse": 0.9460917850027448
+      },
+      "chosen_per_year": {
+        "2023": {
+          "ranker_weight": 1.0,
+          "regressors": [
+            "lightgbm",
+            "xgboost"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
+          ]
+        },
+        "2024": {
+          "ranker_weight": 1.0,
+          "regressors": [
+            "lightgbm",
+            "xgboost"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ]
+        },
+        "2025": {
+          "ranker_weight": 2.0,
+          "regressors": [
+            "ridge"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        "2026": {
+          "ranker_weight": 0.0,
+          "regressors": [
+            "xgboost",
+            "ridge"
+          ],
+          "inner_years": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        }
+      }
+    },
+    "xgb_ranker_pairwise_v2": {
+      "description": "xgb_ranker_pairwise on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.3869311948893148,
+          "spearman": 0.7559147579488434,
+          "log_rmse": 1.2231157817441354,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "Fast X",
+            "Indiana Jones and the Dial of Destiny",
+            "Aquaman and the Lost Kingdom",
+            "The Flash",
+            "Teenage Mutant Ninja Turtles: Mutant Mayhem"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6357260988428225,
+          "spearman": 0.6961284717939599,
+          "log_rmse": 1.2416392508695948,
+          "predicted_top10": [
+            "Dune: Part Two",
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Venom: The Last Dance",
+            "Despicable Me 4",
+            "Twisters",
+            "Mufasa: The Lion King",
+            "Sonic the Hedgehog 3",
+            "Joker: Folie \u00e0 Deux",
+            "Gladiator II"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6491382966770989,
+          "spearman": 0.7871047601551873,
+          "log_rmse": 1.1060640282409635,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Superman",
+            "Captain America: Brave New World",
+            "Thunderbolts*",
+            "Mission: Impossible - The Final Reckoning",
+            "Jurassic World Rebirth",
+            "A Minecraft Movie",
+            "How to Train Your Dragon",
+            "Zootopia 2"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7354440726276719,
+          "spearman": 0.619801798374773,
+          "log_rmse": 1.115322131267023,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "The Odyssey",
+            "Digger",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Super Mario Galaxy Movie",
+            "The Devil Wears Prada 2",
+            "Moana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.601809915759227,
+        "mean_spearman": 0.7147374470681909,
+        "mean_log_rmse": 1.1715352980304292
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "catboost_querysoftmax_v3": {
+      "description": "catboost_querysoftmax on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.3038500447051636,
+          "spearman": 0.8134556574928409,
+          "log_rmse": 1.1570427570870576,
+          "predicted_top10": [
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Guardians of the Galaxy Vol. 3",
+            "Fast X",
+            "The Marvels",
+            "John Wick: Chapter 4",
+            "The Super Mario Bros. Movie",
+            "Shazam! Fury of the Gods",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.5744838500062998,
+          "spearman": 0.7410943588907941,
+          "log_rmse": 1.2591566430194203,
+          "predicted_top10": [
+            "Joker: Folie \u00e0 Deux",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Inside Out 2",
+            "Wicked",
+            "Mufasa: The Lion King",
+            "Deadpool & Wolverine",
+            "Sonic the Hedgehog 3",
+            "The Wild Robot",
+            "Gladiator II"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6591228693133971,
+          "spearman": 0.7917586286834014,
+          "log_rmse": 1.168327967453267,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Superman",
+            "How to Train Your Dragon",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "Thunderbolts*",
+            "Jurassic World Rebirth"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6998704375579903,
+          "spearman": 0.6348971279784353,
+          "log_rmse": 1.0925398374076487,
+          "predicted_top10": [
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Avengers: Doomsday",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu",
+            "Moana",
+            "Supergirl",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 6.0,
+        "mean_ndcg_at_10": 0.5593318003957126,
+        "mean_spearman": 0.7453014432613679,
+        "mean_log_rmse": 1.1692668012418483
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "catboost_pairlogit_v3": {
+      "description": "catboost_pairlogit on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.46556731198657,
+          "spearman": 0.8153580889971078,
+          "log_rmse": 1.1380568195345937,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Marvels",
+            "Spider-Man: Across the Spider-Verse",
+            "Aquaman and the Lost Kingdom",
+            "The Flash",
+            "Fast X",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6986501921014704,
+          "spearman": 0.7566819594215197,
+          "log_rmse": 1.1849892250426026,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Sonic the Hedgehog 3",
+            "Joker: Folie \u00e0 Deux",
+            "Moana 2",
+            "Dune: Part Two",
+            "The Wild Robot",
+            "Venom: The Last Dance",
+            "Bad Boys: Ride or Die"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.670761886372933,
+          "spearman": 0.7777305392626418,
+          "log_rmse": 1.1499636416911365,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Thunderbolts*",
+            "Superman",
+            "How to Train Your Dragon",
+            "A Minecraft Movie",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7231016931462921,
+          "spearman": 0.6472693167881106,
+          "log_rmse": 1.0603723643301834,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey",
+            "Moana",
+            "Hexed",
+            "Star Wars: The Mandalorian and Grogu",
+            "Supergirl"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.6395202709018164,
+        "mean_spearman": 0.749259976117345,
+        "mean_log_rmse": 1.1333455126496292
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "catboost_reg_v2": {
+      "description": "Standalone catboost (log1p regressor) on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.37393269103340876,
+          "spearman": 0.8478284400394737,
+          "log_rmse": 0.9920342319463643,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Indiana Jones and the Dial of Destiny",
+            "Shazam! Fury of the Gods",
+            "The Flash",
+            "Spider-Man: Across the Spider-Verse"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6464786593484892,
+          "spearman": 0.8541443238699655,
+          "log_rmse": 0.9115308839159102,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "The Wild Robot",
+            "Inside Out 2",
+            "Gladiator II",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters",
+            "Sonic the Hedgehog 3",
+            "Mufasa: The Lion King"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.7570639436256881,
+          "spearman": 0.8885258521521955,
+          "log_rmse": 0.8192443095393083,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Superman",
+            "Zootopia 2",
+            "Captain America: Brave New World",
+            "A Minecraft Movie",
+            "The Bad Guys 2",
+            "Thunderbolts*",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.767739946510675,
+          "spearman": 0.631258403237337,
+          "log_rmse": 1.1421770201426085,
+          "predicted_top10": [
+            "Toy Story 5",
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Odyssey",
+            "Focker In-Law",
+            "Moana",
+            "Digger",
+            "Star Wars: The Mandalorian and Grogu"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.6363038101295653,
+        "mean_spearman": 0.8054392548247429,
+        "mean_log_rmse": 0.9662466113860477
+      }
+    },
+    "catboost_yetirank_v3": {
+      "description": "catboost_yetirank on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4546904083528469,
+          "spearman": 0.7741146860063296,
+          "log_rmse": 1.3154008531863486,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Aquaman and the Lost Kingdom",
+            "Spider-Man: Across the Spider-Verse",
+            "The Flash",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6006825603830566,
+          "spearman": 0.6837474778345006,
+          "log_rmse": 1.3627404345189442,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Venom: The Last Dance",
+            "Inside Out 2",
+            "Joker: Folie \u00e0 Deux",
+            "Dune: Part Two",
+            "Despicable Me 4",
+            "Gladiator II",
+            "Sonic the Hedgehog 3",
+            "Furiosa: A Mad Max Saga",
+            "Bad Boys: Ride or Die"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6662460414645379,
+          "spearman": 0.7374150909560114,
+          "log_rmse": 1.3394388658454086,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Captain America: Brave New World",
+            "Thunderbolts*",
+            "Superman",
+            "Jurassic World Rebirth",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "How to Train Your Dragon"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7972272388962147,
+          "spearman": 0.6155098346570824,
+          "log_rmse": 1.064230234630978,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey",
+            "Michael",
+            "Ramayana",
+            "Star Wars: The Mandalorian and Grogu",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.629711562274164,
+        "mean_spearman": 0.702696772363481,
+        "mean_log_rmse": 1.27045259704542
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "xgb_ranker_ndcg_v3": {
+      "description": "xgb_ranker_ndcg on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.42535896975234744,
+          "spearman": 0.768706969787879,
+          "log_rmse": 1.29713587350985,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Ant-Man and the Wasp: Quantumania",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "The Flash",
+            "Spider-Man: Across the Spider-Verse",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6696076163554943,
+          "spearman": 0.7105733865575767,
+          "log_rmse": 1.3179212711869832,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Inside Out 2",
+            "Joker: Folie \u00e0 Deux",
+            "Dune: Part Two",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Venom: The Last Dance",
+            "Gladiator II",
+            "Bad Boys: Ride or Die",
+            "The Wild Robot"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6256411161766519,
+          "spearman": 0.7328242071146454,
+          "log_rmse": 1.2839995737153047,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Mission: Impossible - The Final Reckoning",
+            "Zootopia 2",
+            "Thunderbolts*",
+            "Jurassic World Rebirth",
+            "Superman",
+            "How to Train Your Dragon",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7811022879322446,
+          "spearman": 0.6138832958398648,
+          "log_rmse": 1.0648054971351362,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu",
+            "Hexed",
+            "Moana",
+            "Michael"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.6254274975541845,
+        "mean_spearman": 0.7064969648249915,
+        "mean_log_rmse": 1.2409655538868185
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "extratrees_reg_v3": {
+      "description": "extratrees_reg on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.44775022389138985,
+          "spearman": 0.8636514220680657,
+          "log_rmse": 0.9814633981052915,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Fast X",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "Shazam! Fury of the Gods",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6337579620830701,
+          "spearman": 0.8949646533000798,
+          "log_rmse": 0.7962132969609289,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Despicable Me 4",
+            "Venom: The Last Dance",
+            "Dune: Part Two",
+            "Mufasa: The Lion King",
+            "Kingdom of the Planet of the Apes",
+            "Joker: Folie \u00e0 Deux",
+            "Bad Boys: Ride or Die",
+            "Deadpool & Wolverine",
+            "Gladiator II"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6868691355588001,
+          "spearman": 0.8942784535509806,
+          "log_rmse": 0.7972746327015652,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Superman",
+            "How to Train Your Dragon",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7325208145988812,
+          "spearman": 0.6410202595903484,
+          "log_rmse": 1.0931637906562028,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "The Devil Wears Prada 2",
+            "Practical Magic 2",
+            "The Odyssey",
+            "Focker In-Law",
+            "Star Wars: The Mandalorian and Grogu"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.6252245340330354,
+        "mean_spearman": 0.8234786971273687,
+        "mean_log_rmse": 0.9170287796059972
+      }
+    },
+    "lgbm_top10_v3": {
+      "description": "lgbm_top10 on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4097159868658868,
+          "spearman": 0.7149556263322661,
+          "log_rmse": 1.3847858523455596,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "The Little Mermaid",
+            "Spider-Man: Across the Spider-Verse",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6828332023451302,
+          "spearman": 0.6571328963795386,
+          "log_rmse": 1.413381069720129,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Mufasa: The Lion King",
+            "Inside Out 2",
+            "Bad Boys: Ride or Die",
+            "Gladiator II",
+            "Twisters",
+            "Joker: Folie \u00e0 Deux",
+            "Kraven the Hunter"
+          ]
+        },
+        "2025": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.5636639494527216,
+          "spearman": 0.6712741714670621,
+          "log_rmse": 1.4031658755392094,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Thunderbolts*",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "How to Train Your Dragon",
+            "A Minecraft Movie",
+            "Snow White",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7787200803323293,
+          "spearman": 0.5474208210085854,
+          "log_rmse": 1.0760826449640568,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "The Odyssey",
+            "Michael",
+            "Ramayana",
+            "Hexed",
+            "Moana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.608733304749017,
+        "mean_spearman": 0.6476958787968631,
+        "mean_log_rmse": 1.3193538606422388
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "bayesian_ridge_v3": {
+      "description": "bayesian_ridge on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.40111542580680126,
+          "spearman": 0.8588887831987633,
+          "log_rmse": 0.985549856487978,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Aquaman and the Lost Kingdom",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Indiana Jones and the Dial of Destiny",
+            "The Flash",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "Wonka",
+            "Meg 2: The Trench"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6581922256130949,
+          "spearman": 0.8788961883269385,
+          "log_rmse": 0.8542199035157507,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Twisters",
+            "Gladiator II",
+            "Venom: The Last Dance",
+            "Moana 2",
+            "Bad Boys: Ride or Die",
+            "Ghostbusters: Frozen Empire",
+            "Wicked"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6457856801434277,
+          "spearman": 0.9020045751376697,
+          "log_rmse": 0.7645087149520718,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Mission: Impossible - The Final Reckoning",
+            "How to Train Your Dragon",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Superman",
+            "Thunderbolts*",
+            "A Minecraft Movie"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7130797267019249,
+          "spearman": 0.6337428101081518,
+          "log_rmse": 1.1815099075523963,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Focker In-Law",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "Moana",
+            "Hexed",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.6045432645663122,
+        "mean_spearman": 0.8183830891928808,
+        "mean_log_rmse": 0.9464470956270492
+      }
+    },
+    "xgb_ranker_pairwise_v3": {
+      "description": "xgb_ranker_pairwise on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.42382110850713883,
+          "spearman": 0.780779756379899,
+          "log_rmse": 1.1807841066003069,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Oppenheimer",
+            "Fast X",
+            "Spider-Man: Across the Spider-Verse",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5546149449339655,
+          "spearman": 0.6785604690201278,
+          "log_rmse": 1.2452311525819524,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Dune: Part Two",
+            "Venom: The Last Dance",
+            "Gladiator II",
+            "Bad Boys: Ride or Die",
+            "Inside Out 2",
+            "Mufasa: The Lion King",
+            "The Wild Robot",
+            "Joker: Folie \u00e0 Deux",
+            "Twisters"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6567192571648892,
+          "spearman": 0.7745340664051054,
+          "log_rmse": 1.0863447384287546,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Captain America: Brave New World",
+            "Superman",
+            "Thunderbolts*",
+            "Zootopia 2",
+            "Mission: Impossible - The Final Reckoning",
+            "A Minecraft Movie",
+            "How to Train Your Dragon"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7447846164015897,
+          "spearman": 0.6031245285988811,
+          "log_rmse": 1.1255012323725058,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Moana",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Devil Wears Prada 2",
+            "Hexed"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.5949849817518957,
+        "mean_spearman": 0.7092497051010034,
+        "mean_log_rmse": 1.1594653074958798
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "elasticnet_v3": {
+      "description": "elasticnet on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.3613156782692124,
+          "spearman": 0.8637126497486627,
+          "log_rmse": 0.983627384624196,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Aquaman and the Lost Kingdom",
+            "Indiana Jones and the Dial of Destiny",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "Fast X",
+            "Shazam! Fury of the Gods",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6116953398117216,
+          "spearman": 0.882803844637937,
+          "log_rmse": 0.8478614857220613,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Mufasa: The Lion King",
+            "Despicable Me 4",
+            "Venom: The Last Dance",
+            "Twisters",
+            "Gladiator II",
+            "Sonic the Hedgehog 3",
+            "Dune: Part Two",
+            "Ghostbusters: Frozen Empire",
+            "Wicked"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.6650129831654861,
+          "spearman": 0.9023317455943525,
+          "log_rmse": 0.7594017161753258,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Jurassic World Rebirth",
+            "Mission: Impossible - The Final Reckoning",
+            "Wicked: For Good",
+            "Superman",
+            "Captain America: Brave New World",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7212611345375392,
+          "spearman": 0.6337087052619843,
+          "log_rmse": 1.1647492460488482,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "Toy Story 5",
+            "Hexed",
+            "Focker In-Law",
+            "Moana",
+            "The Odyssey",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.5898212839459898,
+        "mean_spearman": 0.8206392363107342,
+        "mean_log_rmse": 0.9389099581426079
+      }
+    },
+    "lgbm_top10_v2": {
+      "description": "lgbm_top10 on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.41593141824534297,
+          "spearman": 0.7187473691235289,
+          "log_rmse": 1.352355462753827,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Spider-Man: Across the Spider-Verse",
+            "Fast X",
+            "The Little Mermaid",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.6079110536614136,
+          "spearman": 0.665954228032379,
+          "log_rmse": 1.3950687285221812,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Gladiator II",
+            "Inside Out 2",
+            "Deadpool & Wolverine",
+            "Mufasa: The Lion King",
+            "Joker: Folie \u00e0 Deux",
+            "The Wild Robot",
+            "Twisters",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.5532760806379148,
+          "spearman": 0.6984065749014772,
+          "log_rmse": 1.3989985772213687,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "How to Train Your Dragon",
+            "Superman",
+            "Thunderbolts*",
+            "Snow White",
+            "One Battle After Another"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7347389346895195,
+          "spearman": 0.5984888929698107,
+          "log_rmse": 1.048448674375423,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Moana",
+            "Digger",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.75,
+        "mean_ndcg_at_10": 0.5779643718085477,
+        "mean_spearman": 0.670399266256799,
+        "mean_log_rmse": 1.2987178607182002
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "xgb_ranker_ndcg_v2": {
+      "description": "xgb_ranker_ndcg on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.3640192283453513,
+          "spearman": 0.7584557066936228,
+          "log_rmse": 1.304118076112107,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Marvels",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "Fast X",
+            "The Flash",
+            "Spider-Man: Across the Spider-Verse",
+            "Elemental"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6803972232475066,
+          "spearman": 0.6764535235027015,
+          "log_rmse": 1.3552314375344994,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Deadpool & Wolverine",
+            "Gladiator II",
+            "Dune: Part Two",
+            "Despicable Me 4",
+            "Joker: Folie \u00e0 Deux",
+            "Mufasa: The Lion King",
+            "Venom: The Last Dance",
+            "Furiosa: A Mad Max Saga",
+            "The Fall Guy"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.636410965893697,
+          "spearman": 0.71998232929619,
+          "log_rmse": 1.3063463813164296,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "Mission: Impossible - The Final Reckoning",
+            "Superman",
+            "Thunderbolts*",
+            "How to Train Your Dragon",
+            "Lilo & Stitch"
+          ]
+        },
+        "2026": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7356468042747554,
+          "spearman": 0.6190226338123316,
+          "log_rmse": 1.0539316235780543,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Dune: Part Three",
+            "The Super Mario Galaxy Movie",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Moana",
+            "Hexed",
+            "The Devil Wears Prada 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.5,
+        "mean_ndcg_at_10": 0.6041185554403276,
+        "mean_spearman": 0.6934785483262116,
+        "mean_log_rmse": 1.2549068796352725
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "ridge_reg_v3": {
+      "description": "Standalone ridge (log1p regressor) on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.40923427998155854,
+          "spearman": 0.8574521194076099,
+          "log_rmse": 0.9864007441351326,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Aquaman and the Lost Kingdom",
+            "Ant-Man and the Wasp: Quantumania",
+            "Indiana Jones and the Dial of Destiny",
+            "The Flash",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Wonka",
+            "The Super Mario Bros. Movie",
+            "Meg 2: The Trench"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5886777559537641,
+          "spearman": 0.8764728846237123,
+          "log_rmse": 0.8629313121591781,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Twisters",
+            "Mufasa: The Lion King",
+            "Gladiator II",
+            "Moana 2",
+            "Venom: The Last Dance",
+            "Bad Boys: Ride or Die",
+            "The Fall Guy",
+            "Ghostbusters: Frozen Empire"
+          ]
+        },
+        "2025": {
+          "top10_hits": 8,
+          "ndcg_at_10": 0.5976167436488513,
+          "spearman": 0.9001570243234615,
+          "log_rmse": 0.7775993583192556,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Captain America: Brave New World",
+            "Mission: Impossible - The Final Reckoning",
+            "Zootopia 2",
+            "How to Train Your Dragon",
+            "Wicked: For Good",
+            "Superman",
+            "Jurassic World Rebirth",
+            "A Minecraft Movie",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7212611345375392,
+          "spearman": 0.6308911202786105,
+          "log_rmse": 1.191507026611483,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Focker In-Law",
+            "Toy Story 5",
+            "Moana",
+            "Dune: Part Three",
+            "Hexed",
+            "The Odyssey",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.5,
+        "mean_ndcg_at_10": 0.5791974785304282,
+        "mean_spearman": 0.8162432871583485,
+        "mean_log_rmse": 0.9546096103062622
+      }
+    },
+    "catboost_querysoftmax_v2": {
+      "description": "catboost_querysoftmax on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.17121051462677955,
+          "spearman": 0.7871693021907815,
+          "log_rmse": 1.218299007656204,
+          "predicted_top10": [
+            "Indiana Jones and the Dial of Destiny",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Fast X",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Flash",
+            "The Marvels",
+            "Guardians of the Galaxy Vol. 3",
+            "Aquaman and the Lost Kingdom",
+            "The Little Mermaid",
+            "Shazam! Fury of the Gods"
+          ]
+        },
+        "2024": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.607013560051529,
+          "spearman": 0.731250557581449,
+          "log_rmse": 1.2889408822573973,
+          "predicted_top10": [
+            "Joker: Folie \u00e0 Deux",
+            "Despicable Me 4",
+            "Dune: Part Two",
+            "Inside Out 2",
+            "Gladiator II",
+            "Twisters",
+            "Deadpool & Wolverine",
+            "Wicked",
+            "Beetlejuice Beetlejuice",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.516623275325708,
+          "spearman": 0.7578483731142865,
+          "log_rmse": 1.2197106316789874,
+          "predicted_top10": [
+            "Mission: Impossible - The Final Reckoning",
+            "Avatar: Fire and Ash",
+            "A Minecraft Movie",
+            "Superman",
+            "How to Train Your Dragon",
+            "Thunderbolts*",
+            "Snow White",
+            "Captain America: Brave New World",
+            "Zootopia 2",
+            "Jurassic World Rebirth"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.7713104310643871,
+          "spearman": 0.6320690491962407,
+          "log_rmse": 1.0770009167166488,
+          "predicted_top10": [
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Avengers: Doomsday",
+            "The Odyssey",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "Practical Magic 2",
+            "Focker In-Law",
+            "Moana"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 5.5,
+        "mean_ndcg_at_10": 0.5165394452671008,
+        "mean_spearman": 0.7270843205206895,
+        "mean_log_rmse": 1.2009878595773094
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "mlp_top10_v3": {
+      "description": "mlp_top10 on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 2,
+          "ndcg_at_10": 0.2836537746487894,
+          "spearman": 0.6172296879906688,
+          "log_rmse": 1.4846246027101069,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Aquaman and the Lost Kingdom",
+            "Transformers: Rise of the Beasts",
+            "Wish",
+            "Shazam! Fury of the Gods",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "The Hunger Games: The Ballad of Songbirds & Snakes",
+            "The Flash"
+          ]
+        },
+        "2024": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.6393930003993754,
+          "spearman": 0.5126331314336418,
+          "log_rmse": 1.5469357947049633,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Mufasa: The Lion King",
+            "Moana 2",
+            "Inside Out 2",
+            "Joker: Folie \u00e0 Deux",
+            "Dune: Part Two",
+            "Wicked",
+            "The Wild Robot",
+            "Bad Boys: Ride or Die",
+            "Venom: The Last Dance"
+          ]
+        },
+        "2025": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.46316103691932153,
+          "spearman": 0.7148928166839437,
+          "log_rmse": 1.3594389513337812,
+          "predicted_top10": [
+            "Captain America: Brave New World",
+            "Avatar: Fire and Ash",
+            "Wicked: For Good",
+            "Jurassic World Rebirth",
+            "Zootopia 2",
+            "The Bad Guys 2",
+            "Thunderbolts*",
+            "Freakier Friday",
+            "Superman",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6385907833356975,
+          "spearman": 0.5015629201618669,
+          "log_rmse": 1.37728129828043,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Super Mario Galaxy Movie",
+            "The Devil Wears Prada 2",
+            "Supergirl",
+            "Masters of the Universe",
+            "PAW Patrol: The Dino Movie"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.75,
+        "mean_ndcg_at_10": 0.5061996488257959,
+        "mean_spearman": 0.5865796390675303,
+        "mean_log_rmse": 1.4420701617573206
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "mlp_top10_v2": {
+      "description": "mlp_top10 on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 2,
+          "ndcg_at_10": 0.2836537746487894,
+          "spearman": 0.66123708341983,
+          "log_rmse": 1.4029343463757187,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "Aquaman and the Lost Kingdom",
+            "The Flash",
+            "Fast X",
+            "Elemental",
+            "Wish",
+            "Shazam! Fury of the Gods"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6344131483137007,
+          "spearman": 0.6479774904824936,
+          "log_rmse": 1.4170124084580518,
+          "predicted_top10": [
+            "Deadpool & Wolverine",
+            "Despicable Me 4",
+            "Venom: The Last Dance",
+            "Joker: Folie \u00e0 Deux",
+            "Inside Out 2",
+            "Furiosa: A Mad Max Saga",
+            "Sonic the Hedgehog 3",
+            "Bad Boys: Ride or Die",
+            "Kingdom of the Planet of the Apes",
+            "Moana 2"
+          ]
+        },
+        "2025": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.44602284471503273,
+          "spearman": 0.695565265694778,
+          "log_rmse": 1.3589409617966275,
+          "predicted_top10": [
+            "Captain America: Brave New World",
+            "Jurassic World Rebirth",
+            "Thunderbolts*",
+            "Wicked: For Good",
+            "Zootopia 2",
+            "Avatar: Fire and Ash",
+            "Mission: Impossible - The Final Reckoning",
+            "Predator: Badlands",
+            "Superman",
+            "Mickey 17"
+          ]
+        },
+        "2026": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6759205818826077,
+          "spearman": 0.6247837293649284,
+          "log_rmse": 1.186872878896446,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "Dune: Part Three",
+            "Hexed",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Practical Magic 2",
+            "Supergirl",
+            "Star Wars: The Mandalorian and Grogu"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.5,
+        "mean_ndcg_at_10": 0.5100025873900327,
+        "mean_spearman": 0.6573908922405075,
+        "mean_log_rmse": 1.341440148881711
+      },
+      "log_rmse_basis": "score affine-calibrated to log revenue on training rows only"
+    },
+    "svr_rbf_v3": {
+      "description": "svr_rbf on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.18212967773221583,
+          "spearman": 0.8183713655636362,
+          "log_rmse": 1.146421729826158,
+          "predicted_top10": [
+            "The Flash",
+            "The Marvels",
+            "Ant-Man and the Wasp: Quantumania",
+            "Indiana Jones and the Dial of Destiny",
+            "The Little Mermaid",
+            "Shazam! Fury of the Gods",
+            "Elemental",
+            "Ruby Gillman, Teenage Kraken",
+            "Wish",
+            "Guardians of the Galaxy Vol. 3"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.6334914085884572,
+          "spearman": 0.8532800333063606,
+          "log_rmse": 0.9697764757289253,
+          "predicted_top10": [
+            "Inside Out 2",
+            "Beetlejuice Beetlejuice",
+            "The Fall Guy",
+            "Joker: Folie \u00e0 Deux",
+            "Moana 2",
+            "Mufasa: The Lion King",
+            "Bad Boys: Ride or Die",
+            "IF",
+            "Wicked",
+            "Godzilla x Kong: The New Empire"
+          ]
+        },
+        "2025": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.5822249038890454,
+          "spearman": 0.8629943095085009,
+          "log_rmse": 0.9056195515673758,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Thunderbolts*",
+            "Zootopia 2",
+            "Snow White",
+            "A Minecraft Movie",
+            "Wicked: For Good",
+            "M3GAN 2.0",
+            "Lilo & Stitch",
+            "How to Train Your Dragon",
+            "Five Nights at Freddy's 2"
+          ]
+        },
+        "2026": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.34457199164935426,
+          "spearman": 0.6024896537702252,
+          "log_rmse": 1.1886589968541452,
+          "predicted_top10": [
+            "Dune: Part Three",
+            "Toy Story 5",
+            "Moana",
+            "The Odyssey",
+            "Digger",
+            "The Hunger Games: Sunrise on the Reaping",
+            "The Devil Wears Prada 2",
+            "Hexed",
+            "Disclosure Day",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.5,
+        "mean_ndcg_at_10": 0.4356044954647682,
+        "mean_spearman": 0.7842838405371807,
+        "mean_log_rmse": 1.0526191884941511
+      }
+    },
+    "xgb_baseline": {
+      "description": "Original non-TMDB baseline feature set, XGBoost log1p regressor",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.4854810461499101,
+          "spearman": 0.7347780879255753,
+          "log_rmse": 1.275107338275798,
+          "predicted_top10": [
+            "Guardians of the Galaxy Vol. 3",
+            "Transformers: Rise of the Beasts",
+            "Spider-Man: Across the Spider-Verse",
+            "The Marvels",
+            "The Hunger Games: The Ballad of Songbirds & Snakes",
+            "The Creator",
+            "Wish",
+            "Ant-Man and the Wasp: Quantumania",
+            "The Flash",
+            "The Super Mario Bros. Movie"
+          ]
+        },
+        "2024": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5718364988775032,
+          "spearman": 0.8311152392365385,
+          "log_rmse": 1.0955666008884337,
+          "predicted_top10": [
+            "Despicable Me 4",
+            "Inside Out 2",
+            "Kung Fu Panda 4",
+            "Moana 2",
+            "Sonic the Hedgehog 3",
+            "Dune: Part Two",
+            "Kingdom of the Planet of the Apes",
+            "Godzilla x Kong: The New Empire",
+            "Joker: Folie \u00e0 Deux",
+            "Furiosa: A Mad Max Saga"
+          ]
+        },
+        "2025": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.5643886956445653,
+          "spearman": 0.8455038118857354,
+          "log_rmse": 1.0570283918288514,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Superman",
+            "Wicked: For Good",
+            "Mission: Impossible - The Final Reckoning",
+            "Jurassic World Rebirth",
+            "Elio",
+            "Predator: Badlands",
+            "The Bad Guys 2",
+            "Thunderbolts*"
+          ]
+        },
+        "2026": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.4774315364694775,
+          "spearman": 0.5547927146801688,
+          "log_rmse": 1.1691395677350953,
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Star Wars: The Mandalorian and Grogu",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "Moana",
+            "Minions & Monsters",
+            "Hexed",
+            "Hoppers",
+            "Supergirl",
+            "Dune: Part Three"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.25,
+        "mean_ndcg_at_10": 0.524784444285364,
+        "mean_spearman": 0.7415474634320045,
+        "mean_log_rmse": 1.1492104746820446
+      }
+    },
+    "svr_rbf_v2": {
+      "description": "svr_rbf on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.24620877657981163,
+          "spearman": 0.8226747968284606,
+          "log_rmse": 1.1199966516525706,
+          "predicted_top10": [
+            "The Flash",
+            "The Little Mermaid",
+            "The Marvels",
+            "Elemental",
+            "Indiana Jones and the Dial of Destiny",
+            "Ant-Man and the Wasp: Quantumania",
+            "Ruby Gillman, Teenage Kraken",
+            "Barbie",
+            "Shazam! Fury of the Gods",
+            "Hard Feelings"
+          ]
+        },
+        "2024": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.5169934496961069,
+          "spearman": 0.8562297570307575,
+          "log_rmse": 0.9611456128647539,
+          "predicted_top10": [
+            "Inside Out 2",
+            "The Fall Guy",
+            "Furiosa: A Mad Max Saga",
+            "Beetlejuice Beetlejuice",
+            "Moana 2",
+            "Joker: Folie \u00e0 Deux",
+            "IF",
+            "Mufasa: The Lion King",
+            "Venom: The Last Dance",
+            "Bad Boys: Ride or Die"
+          ]
+        },
+        "2025": {
+          "top10_hits": 7,
+          "ndcg_at_10": 0.7256452031596677,
+          "spearman": 0.8566853433758919,
+          "log_rmse": 0.9498007594892871,
+          "predicted_top10": [
+            "Avatar: Fire and Ash",
+            "Zootopia 2",
+            "Snow White",
+            "Thunderbolts*",
+            "Lilo & Stitch",
+            "A Minecraft Movie",
+            "Wicked: For Good",
+            "Superman",
+            "Five Nights at Freddy's 2",
+            "Jurassic World Rebirth"
+          ]
+        },
+        "2026": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.43197835516274913,
+          "spearman": 0.6248204576608012,
+          "log_rmse": 1.1579005599496748,
+          "predicted_top10": [
+            "Toy Story 5",
+            "Dune: Part Three",
+            "Digger",
+            "The Odyssey",
+            "Moana",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Forgotten Island",
+            "Star Wars: The Mandalorian and Grogu",
+            "Minions & Monsters",
+            "Scream 7"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.25,
+        "mean_ndcg_at_10": 0.4802064461495839,
+        "mean_spearman": 0.7901025887239779,
+        "mean_log_rmse": 1.0472108959890716
+      }
+    },
+    "mlp_reg_v2": {
+      "description": "mlp_reg on tmdb_v2",
+      "feature_tier": "tmdb_v2",
+      "per_year": {
+        "2023": {
+          "top10_hits": 3,
+          "ndcg_at_10": 0.22758338764502065,
+          "spearman": 0.6282725375269304,
+          "log_rmse": 1.6074714721539567,
+          "predicted_top10": [
+            "Indiana Jones and the Dial of Destiny",
+            "Fast X",
+            "Aquaman and the Lost Kingdom",
+            "PAW Patrol: The Mighty Movie",
+            "The Super Mario Bros. Movie",
+            "Migration",
+            "The Exorcist: Believer",
+            "Oppenheimer",
+            "Poor Things",
+            "The Little Mermaid"
+          ]
+        },
+        "2024": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.30937416714372135,
+          "spearman": 0.7089738795701732,
+          "log_rmse": 1.4970256434253348,
+          "predicted_top10": [
+            "Twisters",
+            "Transformers One",
+            "Beetlejuice Beetlejuice",
+            "Gladiator II",
+            "Deadpool & Wolverine",
+            "Kung Fu Panda 4",
+            "Afraid",
+            "The Garfield Movie",
+            "Abigail",
+            "Sonic the Hedgehog 3"
+          ]
+        },
+        "2025": {
+          "top10_hits": 6,
+          "ndcg_at_10": 0.7168817551303995,
+          "spearman": 0.6520410975081684,
+          "log_rmse": 1.4724492017766508,
+          "predicted_top10": [
+            "Superman",
+            "Avatar: Fire and Ash",
+            "Snow White",
+            "Wicked: For Good",
+            "A Minecraft Movie",
+            "Five Nights at Freddy's 2",
+            "Zootopia 2",
+            "Lilo & Stitch",
+            "The Woman in the Yard",
+            "Mission: Impossible - The Final Reckoning"
+          ]
+        },
+        "2026": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.6591310294735482,
+          "spearman": 0.5389601957093481,
+          "log_rmse": 1.6645330233276323,
+          "predicted_top10": [
+            "Spider-Man: Brand New Day",
+            "Digger",
+            "The Odyssey",
+            "Toy Story 5",
+            "Send Help",
+            "Insidious: Out of the Further",
+            "Crime 101",
+            "Focker In-Law",
+            "Avengers: Doomsday",
+            "Practical Magic 2"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 4.25,
+        "mean_ndcg_at_10": 0.47824258484817245,
+        "mean_spearman": 0.632061927578655,
+        "mean_log_rmse": 1.5603698351708934
+      }
+    },
+    "mlp_reg_v3": {
+      "description": "mlp_reg on tmdb_v3",
+      "feature_tier": "tmdb_v3",
+      "per_year": {
+        "2023": {
+          "top10_hits": 1,
+          "ndcg_at_10": 0.2669682584929783,
+          "spearman": 0.5439685814533674,
+          "log_rmse": 1.9967204356645745,
+          "predicted_top10": [
+            "Spider-Man: Across the Spider-Verse",
+            "Mission: Impossible - Dead Reckoning Part One",
+            "PAW Patrol: The Mighty Movie",
+            "Indiana Jones and the Dial of Destiny",
+            "Fast X",
+            "Killers of the Flower Moon",
+            "Poor Things",
+            "The Exorcist: Believer",
+            "Gran Turismo",
+            "The Iron Claw"
+          ]
+        },
+        "2024": {
+          "top10_hits": 2,
+          "ndcg_at_10": 0.21630019470545792,
+          "spearman": 0.6991857573015287,
+          "log_rmse": 1.7293662917595023,
+          "predicted_top10": [
+            "Twisters",
+            "Kung Fu Panda 4",
+            "Venom: The Last Dance",
+            "Bad Boys: Ride or Die",
+            "Deadpool & Wolverine",
+            "Abigail",
+            "Madame Web",
+            "Fly Me to the Moon",
+            "Kingdom of the Planet of the Apes",
+            "Harold and the Purple Crayon"
+          ]
+        },
+        "2025": {
+          "top10_hits": 5,
+          "ndcg_at_10": 0.3336305282417983,
+          "spearman": 0.6838203711722588,
+          "log_rmse": 1.4940219635155847,
+          "predicted_top10": [
+            "Karate Kid: Legends",
+            "Zootopia 2",
+            "Captain America: Brave New World",
+            "Smurfs",
+            "Wicked: For Good",
+            "I Know What You Did Last Summer",
+            "Final Destination Bloodlines",
+            "Avatar: Fire and Ash",
+            "The Strangers: Chapter 2",
+            "Sinners"
+          ]
+        },
+        "2026": {
+          "top10_hits": 4,
+          "ndcg_at_10": 0.6533217073847732,
+          "spearman": 0.5589325183149584,
+          "log_rmse": 1.6684040440706651,
+          "predicted_top10": [
+            "Spider-Man: Brand New Day",
+            "Focker In-Law",
+            "The Odyssey",
+            "Avengers: Doomsday",
+            "Digger",
+            "The Super Mario Galaxy Movie",
+            "The Sheep Detectives",
+            "Send Help",
+            "Disclosure Day",
+            "Masters of the Universe"
+          ]
+        }
+      },
+      "mean": {
+        "mean_top10_hits": 3.0,
+        "mean_ndcg_at_10": 0.36755517220625195,
+        "mean_spearman": 0.6214768070605283,
+        "mean_log_rmse": 1.7221281837525817
+      }
+    }
+  }
+}

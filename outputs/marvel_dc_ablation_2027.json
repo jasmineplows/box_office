@@ -1,0 +1,2558 @@
+{
+  "protocol": "Expanding window, strictly < Y training on 2023-2026 (features rebuilt from films <= Y), 2020-2021 weighted 0.3 plus the finalist's decay config, backfill_distributor='forecast' for 2027. Non-default ablation; tmdb_v2 defaults are unchanged.",
+  "definitions": {
+    "kw_marvel": [
+      "marvel cinematic universe",
+      "(mcu)",
+      "marvel comics"
+    ],
+    "kw_dc": [
+      "dc extended universe",
+      "dc comics",
+      "dc universe (dcu)",
+      "(dcu)"
+    ],
+    "company_marvel": [
+      "marvel studios",
+      "marvel entertainment"
+    ],
+    "company_dc": [
+      "dc studios",
+      "dc films",
+      "dc entertainment",
+      "dc comics"
+    ],
+    "baseline_kw_marvel_dc": [
+      "marvel cinematic universe",
+      "(mcu)",
+      "dc extended universe",
+      "dc comics",
+      "marvel comics"
+    ]
+  },
+  "variants": {
+    "baseline_tmdb_v2": {
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget"
+      ]
+    },
+    "variant_a_kw_only": {
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel",
+        "kw_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget"
+      ]
+    },
+    "variant_b_kw_and_company": {
+      "feature_columns": [
+        "month",
+        "weekday",
+        "doy_sin",
+        "doy_cos",
+        "is_summer",
+        "days_to_christmas",
+        "days_to_july4",
+        "days_to_thanksgiving",
+        "is_holiday_window",
+        "is_pandemic_year",
+        "genre_action",
+        "genre_adventure",
+        "genre_animation",
+        "genre_comedy",
+        "genre_crime",
+        "genre_drama",
+        "genre_family",
+        "genre_fantasy",
+        "genre_horror",
+        "genre_mystery",
+        "genre_romance",
+        "genre_sci_fi",
+        "genre_thriller",
+        "genre_count",
+        "title_numbered_sequel",
+        "title_has_subtitle",
+        "title_untitled",
+        "title_words",
+        "studio_disney",
+        "studio_warner",
+        "studio_universal",
+        "studio_sony",
+        "studio_paramount",
+        "studio_lionsgate",
+        "studio_amazon_mgm",
+        "studio_netflix",
+        "studio_independent",
+        "animation_disney",
+        "animation_universal",
+        "animation_warner",
+        "animation_sony",
+        "animation_paramount",
+        "franchise_prior_count",
+        "franchise_prior_mean_log",
+        "franchise_prior_max_log",
+        "franchise_prior_last_log",
+        "franchise_prior_recent_mean_log",
+        "franchise_prior_top10_rate",
+        "distributor_prior_count",
+        "distributor_prior_mean_log",
+        "distributor_prior_max_log",
+        "distributor_prior_last_log",
+        "distributor_prior_recent_mean_log",
+        "distributor_prior_top10_rate",
+        "cast_prior_mean_log",
+        "cast_prior_max_log",
+        "cast_prior_films",
+        "competition_major_count",
+        "competition_franchise_count",
+        "competition_total_count",
+        "prior_year_top10_mean_log",
+        "is_sequel",
+        "collection_prior_count",
+        "collection_prior_max_log",
+        "collection_prior_mean_log",
+        "collection_prior_sum_log",
+        "collection_prior_n100m",
+        "collection_prior_n250m",
+        "collection_prior_top10_hits",
+        "collection_prior_last_log",
+        "collection_prior_recent_sum_log",
+        "director_prior_count",
+        "director_prior_max_log",
+        "director_prior_mean_log",
+        "director_prior_sum_log",
+        "director_prior_n100m",
+        "director_prior_n250m",
+        "director_prior_top10_hits",
+        "director_prior_last_log",
+        "director_prior_recent_sum_log",
+        "tmdbcast_prior_count",
+        "tmdbcast_prior_max_log",
+        "tmdbcast_prior_mean_log",
+        "tmdbcast_prior_sum_log",
+        "tmdbcast_prior_n100m",
+        "tmdbcast_prior_n250m",
+        "tmdbcast_prior_top10_hits",
+        "tmdbcast_prior_last_log",
+        "tmdbcast_prior_recent_sum_log",
+        "tmdbcast_prior_top3_career_log",
+        "company_prior_count",
+        "company_prior_max_log",
+        "company_prior_mean_log",
+        "company_prior_sum_log",
+        "company_prior_n100m",
+        "company_prior_n250m",
+        "company_prior_top10_hits",
+        "company_prior_last_log",
+        "company_prior_recent_sum_log",
+        "kw_superhero",
+        "kw_marvel",
+        "kw_dc",
+        "kw_novel",
+        "kw_comic",
+        "kw_video_game",
+        "kw_sequel",
+        "kw_remake",
+        "kw_musical",
+        "kw_biopic",
+        "kw_scifi",
+        "kw_horror",
+        "kw_family",
+        "is_musical_genre",
+        "is_biopic_genre",
+        "runtime_tmdb",
+        "in_collection",
+        "log_budget"
+      ]
+    }
+  },
+  "results": {
+    "baseline_tmdb_v2": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.4091646572545589,
+            "spearman": 0.8089619830775899,
+            "log_rmse": 0.9605073936784229
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7691353957547064,
+            "spearman": 0.7559429466994916,
+            "log_rmse": 0.8424338866545406
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7532629734945007,
+            "spearman": 0.8471764052364771,
+            "log_rmse": 0.7643703708470966
+          },
+          "2026": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7909898795317384,
+            "spearman": 0.6147752687396293,
+            "log_rmse": 1.1155113168825561
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6806382265088761,
+          "mean_spearman": 0.7567141509382969,
+          "mean_log_rmse": 0.9207057420156541
+        }
+      },
+      "v2_blend_913bd8a/flat": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.4111611075188715,
+            "spearman": 0.8035892541051951,
+            "log_rmse": 0.9669501838549218
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.628800825307141,
+            "spearman": 0.757471589453276,
+            "log_rmse": 0.8426271256055933
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6551331366336197,
+            "spearman": 0.8268638437279937,
+            "log_rmse": 0.7712460225766947
+          },
+          "2026": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.7902265554183319,
+            "spearman": 0.6497511002092202,
+            "log_rmse": 1.1122375311864605
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6213304062194911,
+          "mean_spearman": 0.7594189468739212,
+          "mean_log_rmse": 0.9232652158059176
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.5793822547701268,
+            "spearman": 0.8554534729766905,
+            "log_rmse": 0.9846934364283684
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7659133324732543,
+            "spearman": 0.882064831915909,
+            "log_rmse": 0.8375622865204472
+          },
+          "2025": {
+            "top10_hits": 9,
+            "ndcg_at_10": 0.7375898919939382,
+            "spearman": 0.8960910128724955,
+            "log_rmse": 0.7821194675269633
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7212611345375392,
+            "spearman": 0.6576109555259689,
+            "log_rmse": 1.135965593437515
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 7.0,
+          "mean_ndcg_at_10": 0.7010366534437146,
+          "mean_spearman": 0.822805068322766,
+          "mean_log_rmse": 0.9350851959783235
+        }
+      },
+      "bayesian_ridge_v2/flat": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.4820056168986908,
+            "spearman": 0.8564790366266919,
+            "log_rmse": 1.0000766956229052
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.8097320148503883,
+            "spearman": 0.8836896475581765,
+            "log_rmse": 0.8321814062171953
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6527103360160494,
+            "spearman": 0.8924623950801962,
+            "log_rmse": 0.7960834122077154
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.6726865947071962,
+            "spearman": 0.6559293242649422,
+            "log_rmse": 1.1263475952738171
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6542836406180812,
+          "mean_spearman": 0.8221401008825018,
+          "mean_log_rmse": 0.9386722773304081
+        }
+      }
+    },
+    "variant_a_kw_only": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.4545169848821738,
+            "spearman": 0.806993950486969,
+            "log_rmse": 0.9595890015919234
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.6179253196207154,
+            "spearman": 0.7755457653243876,
+            "log_rmse": 0.8441746229016992
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6678035458838424,
+            "spearman": 0.8465500575172662,
+            "log_rmse": 0.7643602424480379
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7514964433096715,
+            "spearman": 0.6463563562907045,
+            "log_rmse": 1.1098069056163176
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6229355734241008,
+          "mean_spearman": 0.7688615324048318,
+          "mean_log_rmse": 0.9194826931394946
+        }
+      },
+      "v2_blend_913bd8a/flat": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.4139349679810304,
+            "spearman": 0.8064625816875015,
+            "log_rmse": 0.9662483185480936
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.6597837069824688,
+            "spearman": 0.768070854110311,
+            "log_rmse": 0.8472006662446626
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6881916976182534,
+            "spearman": 0.8564404029270384,
+            "log_rmse": 0.7729940499335503
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7348289488009827,
+            "spearman": 0.6460808940716596,
+            "log_rmse": 1.1092326631388196
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.25,
+          "mean_ndcg_at_10": 0.6241848303456838,
+          "mean_spearman": 0.7692636831991275,
+          "mean_log_rmse": 0.9239189244662815
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.5793822547701268,
+            "spearman": 0.8555496879033431,
+            "log_rmse": 0.984552150676243
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.7659133324732543,
+            "spearman": 0.8820774862433409,
+            "log_rmse": 0.8374093326231866
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6499737869553437,
+            "spearman": 0.8956816124079835,
+            "log_rmse": 0.7819418679550086
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7212611345375392,
+            "spearman": 0.6579756150349904,
+            "log_rmse": 1.1350855021065909
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.679132627184066,
+          "mean_spearman": 0.8228211003974145,
+          "mean_log_rmse": 0.9347472133402572
+        }
+      },
+      "bayesian_ridge_v2/flat": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.4820056168986908,
+            "spearman": 0.856330340830956,
+            "log_rmse": 0.9999380414804381
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.8097320148503883,
+            "spearman": 0.8835732277458019,
+            "log_rmse": 0.8323881277831535
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6527103360160494,
+            "spearman": 0.8922419486762282,
+            "log_rmse": 0.7962652310116407
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.6741317153601809,
+            "spearman": 0.6564986128509684,
+            "log_rmse": 1.1259216683336775
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6546449207813274,
+          "mean_spearman": 0.8221610325259887,
+          "mean_log_rmse": 0.9386282671522275
+        }
+      }
+    },
+    "variant_b_kw_and_company": {
+      "v2_blend_913bd8a/exp_hl10": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.46556731198657,
+            "spearman": 0.791730764395265,
+            "log_rmse": 0.9567397026308329
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.6394960705819206,
+            "spearman": 0.7591217137504074,
+            "log_rmse": 0.8416559370263771
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.652413910725189,
+            "spearman": 0.8424385571257988,
+            "log_rmse": 0.7630130684827515
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7568630428769518,
+            "spearman": 0.652083346997134,
+            "log_rmse": 1.1106562914223994
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.25,
+          "mean_ndcg_at_10": 0.6285850840426579,
+          "mean_spearman": 0.7613435955671513,
+          "mean_log_rmse": 0.9180162498905902
+        }
+      },
+      "v2_blend_913bd8a/flat": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 4,
+            "ndcg_at_10": 0.409547636565251,
+            "spearman": 0.8029463634589254,
+            "log_rmse": 0.966444069871437
+          },
+          "2024": {
+            "top10_hits": 7,
+            "ndcg_at_10": 0.5963094391351452,
+            "spearman": 0.7471747632218655,
+            "log_rmse": 0.8455523173722231
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6620967435753431,
+            "spearman": 0.8319691025119519,
+            "log_rmse": 0.7724564919452179
+          },
+          "2026": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.7514964433096715,
+            "spearman": 0.6304897324737163,
+            "log_rmse": 1.1092809671138983
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.25,
+          "mean_ndcg_at_10": 0.6048625656463527,
+          "mean_spearman": 0.7531449904166148,
+          "mean_log_rmse": 0.9234334615756941
+        }
+      },
+      "bayesian_ridge_v2/exp_hl7": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 6,
+            "ndcg_at_10": 0.5685187925070442,
+            "spearman": 0.8540802235690127,
+            "log_rmse": 0.9867985528537101
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.8008167458708265,
+            "spearman": 0.8832252337414223,
+            "log_rmse": 0.8323771520341017
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.6485286663023588,
+            "spearman": 0.8957655919904475,
+            "log_rmse": 0.7827276881902895
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.7212611345375392,
+            "spearman": 0.6584137311357571,
+            "log_rmse": 1.1325716750992525
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.75,
+          "mean_ndcg_at_10": 0.6847813348044421,
+          "mean_spearman": 0.82287119510916,
+          "mean_log_rmse": 0.9336187670443384
+        }
+      },
+      "bayesian_ridge_v2/flat": {
+        "per_year": {
+          "2023": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.42868306975354253,
+            "spearman": 0.8555343809831937,
+            "log_rmse": 1.0003310041819604
+          },
+          "2024": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.8097320148503883,
+            "spearman": 0.8851942470898401,
+            "log_rmse": 0.8276021662079616
+          },
+          "2025": {
+            "top10_hits": 8,
+            "ndcg_at_10": 0.659869067872212,
+            "spearman": 0.8927230817007615,
+            "log_rmse": 0.7971183036238685
+          },
+          "2026": {
+            "top10_hits": 5,
+            "ndcg_at_10": 0.6726865947071962,
+            "spearman": 0.6575348754845185,
+            "log_rmse": 1.1243117715135136
+          }
+        },
+        "mean": {
+          "mean_top10_hits": 6.5,
+          "mean_ndcg_at_10": 0.6427426867958347,
+          "mean_spearman": 0.8227466463145785,
+          "mean_log_rmse": 0.937340811381826
+        }
+      }
+    }
+  },
+  "hits_2026_diff": {
+    "variant_a_kw_only": {
+      "v2_blend_913bd8a": {
+        "config": "v2_blend_913bd8a/exp_hl10",
+        "predicted_top10": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Dune: Part Three",
+          "The Devil Wears Prada 2",
+          "Star Wars: The Mandalorian and Grogu",
+          "The Odyssey",
+          "Moana",
+          "Ramayana"
+        ],
+        "hits": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "The Devil Wears Prada 2",
+          "The Odyssey"
+        ],
+        "n_hits": 6,
+        "misses": [
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession"
+        ],
+        "false_positives": [
+          "Dune: Part Three",
+          "Star Wars: The Mandalorian and Grogu",
+          "Moana",
+          "Ramayana"
+        ],
+        "actual_top10": [
+          "Spider-Man: Brand New Day",
+          "The Odyssey",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Avengers: Doomsday",
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ],
+        "changed_vs_baseline": {
+          "top10_set_changed": true,
+          "order_changed": true,
+          "entered": [
+            "Ramayana"
+          ],
+          "dropped": [
+            "Michael"
+          ]
+        },
+        "baseline": {
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Devil Wears Prada 2",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Moana",
+            "Michael"
+          ],
+          "hits": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "The Devil Wears Prada 2",
+            "The Odyssey",
+            "Michael"
+          ],
+          "n_hits": 7,
+          "misses": [
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession"
+          ],
+          "false_positives": [
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "Moana"
+          ],
+          "actual_top10": [
+            "Spider-Man: Brand New Day",
+            "The Odyssey",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Avengers: Doomsday",
+            "Michael",
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession",
+            "The Devil Wears Prada 2"
+          ],
+          "changed_vs_baseline": {
+            "top10_set_changed": false,
+            "order_changed": false,
+            "entered": [],
+            "dropped": []
+          }
+        }
+      },
+      "bayesian_ridge_v2": {
+        "config": "bayesian_ridge_v2/exp_hl7",
+        "predicted_top10": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "The Super Mario Galaxy Movie",
+          "Moana",
+          "Toy Story 5",
+          "Focker In-Law",
+          "Dune: Part Three",
+          "Hexed",
+          "The Odyssey",
+          "Star Wars: The Mandalorian and Grogu"
+        ],
+        "hits": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "The Super Mario Galaxy Movie",
+          "Toy Story 5",
+          "The Odyssey"
+        ],
+        "n_hits": 5,
+        "misses": [
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ],
+        "false_positives": [
+          "Moana",
+          "Focker In-Law",
+          "Dune: Part Three",
+          "Hexed",
+          "Star Wars: The Mandalorian and Grogu"
+        ],
+        "actual_top10": [
+          "Spider-Man: Brand New Day",
+          "The Odyssey",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Avengers: Doomsday",
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ],
+        "changed_vs_baseline": {
+          "top10_set_changed": false,
+          "order_changed": false,
+          "entered": [],
+          "dropped": []
+        },
+        "baseline": {
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Moana",
+            "Toy Story 5",
+            "Focker In-Law",
+            "Dune: Part Three",
+            "Hexed",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu"
+          ],
+          "hits": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "The Odyssey"
+          ],
+          "n_hits": 5,
+          "misses": [
+            "Michael",
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession",
+            "The Devil Wears Prada 2"
+          ],
+          "false_positives": [
+            "Moana",
+            "Focker In-Law",
+            "Dune: Part Three",
+            "Hexed",
+            "Star Wars: The Mandalorian and Grogu"
+          ],
+          "actual_top10": [
+            "Spider-Man: Brand New Day",
+            "The Odyssey",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Avengers: Doomsday",
+            "Michael",
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession",
+            "The Devil Wears Prada 2"
+          ],
+          "changed_vs_baseline": {
+            "top10_set_changed": false,
+            "order_changed": false,
+            "entered": [],
+            "dropped": []
+          }
+        }
+      }
+    },
+    "variant_b_kw_and_company": {
+      "v2_blend_913bd8a": {
+        "config": "v2_blend_913bd8a/exp_hl10",
+        "predicted_top10": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Dune: Part Three",
+          "The Devil Wears Prada 2",
+          "The Odyssey",
+          "Star Wars: The Mandalorian and Grogu",
+          "Moana",
+          "Practical Magic 2"
+        ],
+        "hits": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "The Devil Wears Prada 2",
+          "The Odyssey"
+        ],
+        "n_hits": 6,
+        "misses": [
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession"
+        ],
+        "false_positives": [
+          "Dune: Part Three",
+          "Star Wars: The Mandalorian and Grogu",
+          "Moana",
+          "Practical Magic 2"
+        ],
+        "actual_top10": [
+          "Spider-Man: Brand New Day",
+          "The Odyssey",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Avengers: Doomsday",
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ],
+        "changed_vs_baseline": {
+          "top10_set_changed": true,
+          "order_changed": true,
+          "entered": [
+            "Practical Magic 2"
+          ],
+          "dropped": [
+            "Michael"
+          ]
+        },
+        "baseline": {
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Dune: Part Three",
+            "The Devil Wears Prada 2",
+            "Star Wars: The Mandalorian and Grogu",
+            "The Odyssey",
+            "Moana",
+            "Michael"
+          ],
+          "hits": [
+            "Avengers: Doomsday",
+            "Toy Story 5",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "The Devil Wears Prada 2",
+            "The Odyssey",
+            "Michael"
+          ],
+          "n_hits": 7,
+          "misses": [
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession"
+          ],
+          "false_positives": [
+            "Dune: Part Three",
+            "Star Wars: The Mandalorian and Grogu",
+            "Moana"
+          ],
+          "actual_top10": [
+            "Spider-Man: Brand New Day",
+            "The Odyssey",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Avengers: Doomsday",
+            "Michael",
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession",
+            "The Devil Wears Prada 2"
+          ],
+          "changed_vs_baseline": {
+            "top10_set_changed": false,
+            "order_changed": false,
+            "entered": [],
+            "dropped": []
+          }
+        }
+      },
+      "bayesian_ridge_v2": {
+        "config": "bayesian_ridge_v2/exp_hl7",
+        "predicted_top10": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "The Super Mario Galaxy Movie",
+          "Moana",
+          "Toy Story 5",
+          "Focker In-Law",
+          "Dune: Part Three",
+          "Hexed",
+          "The Odyssey",
+          "Star Wars: The Mandalorian and Grogu"
+        ],
+        "hits": [
+          "Avengers: Doomsday",
+          "Spider-Man: Brand New Day",
+          "The Super Mario Galaxy Movie",
+          "Toy Story 5",
+          "The Odyssey"
+        ],
+        "n_hits": 5,
+        "misses": [
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ],
+        "false_positives": [
+          "Moana",
+          "Focker In-Law",
+          "Dune: Part Three",
+          "Hexed",
+          "Star Wars: The Mandalorian and Grogu"
+        ],
+        "actual_top10": [
+          "Spider-Man: Brand New Day",
+          "The Odyssey",
+          "Toy Story 5",
+          "The Super Mario Galaxy Movie",
+          "Avengers: Doomsday",
+          "Michael",
+          "Project Hail Mary",
+          "The Hunger Games: Sunrise on the Reaping",
+          "Obsession",
+          "The Devil Wears Prada 2"
+        ],
+        "changed_vs_baseline": {
+          "top10_set_changed": false,
+          "order_changed": false,
+          "entered": [],
+          "dropped": []
+        },
+        "baseline": {
+          "predicted_top10": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Moana",
+            "Toy Story 5",
+            "Focker In-Law",
+            "Dune: Part Three",
+            "Hexed",
+            "The Odyssey",
+            "Star Wars: The Mandalorian and Grogu"
+          ],
+          "hits": [
+            "Avengers: Doomsday",
+            "Spider-Man: Brand New Day",
+            "The Super Mario Galaxy Movie",
+            "Toy Story 5",
+            "The Odyssey"
+          ],
+          "n_hits": 5,
+          "misses": [
+            "Michael",
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession",
+            "The Devil Wears Prada 2"
+          ],
+          "false_positives": [
+            "Moana",
+            "Focker In-Law",
+            "Dune: Part Three",
+            "Hexed",
+            "Star Wars: The Mandalorian and Grogu"
+          ],
+          "actual_top10": [
+            "Spider-Man: Brand New Day",
+            "The Odyssey",
+            "Toy Story 5",
+            "The Super Mario Galaxy Movie",
+            "Avengers: Doomsday",
+            "Michael",
+            "Project Hail Mary",
+            "The Hunger Games: Sunrise on the Reaping",
+            "Obsession",
+            "The Devil Wears Prada 2"
+          ],
+          "changed_vs_baseline": {
+            "top10_set_changed": false,
+            "order_changed": false,
+            "entered": [],
+            "dropped": []
+          }
+        }
+      }
+    }
+  },
+  "sensitivity_2027": {
+    "v2_blend_913bd8a": {
+      "baseline_tmdb_v2": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 413084625
+          },
+          {
+            "rank": 2,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 651160428
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 352908363
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 332907693
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 302168928
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 349071276
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 182605813
+          },
+          {
+            "rank": 8,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 109683798
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 87045374
+          },
+          {
+            "rank": 10,
+            "title": "24 Jump Street",
+            "predicted_domestic_revenue": 106616933
+          }
+        ],
+        "flat_reference": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 603449452
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 370678303
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 293397607
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 342093436
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 253345035
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 348564871
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 181046846
+          },
+          {
+            "rank": 8,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 110709756
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 94326036
+          },
+          {
+            "rank": 10,
+            "title": "Godzilla x Kong: Supernova",
+            "predicted_domestic_revenue": 119432862
+          }
+        ]
+      },
+      "variant_a_kw_only": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 643870942
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 406592385
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 334461666
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 353196122
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 300701087
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 357288840
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 185314048
+          },
+          {
+            "rank": 8,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 93839584
+          },
+          {
+            "rank": 9,
+            "title": "Godzilla x Kong: Supernova",
+            "predicted_domestic_revenue": 126277302
+          },
+          {
+            "rank": 10,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 110823341
+          }
+        ],
+        "flat_reference": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 624795670
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 377966384
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 297189133
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 338915073
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 366895005
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 253935037
+          },
+          {
+            "rank": 7,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 108539870
+          },
+          {
+            "rank": 8,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 191573402
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 97012680
+          },
+          {
+            "rank": 10,
+            "title": "Narnia: The Magician's Nephew",
+            "predicted_domestic_revenue": 41349318
+          }
+        ]
+      },
+      "variant_b_kw_and_company": {
+        "decay_config": "v2_blend_913bd8a/exp_hl10",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 627940951
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 367318788
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 317542280
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 356013840
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 362465538
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 305947442
+          },
+          {
+            "rank": 7,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 189670277
+          },
+          {
+            "rank": 8,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 88311344
+          },
+          {
+            "rank": 9,
+            "title": "Godzilla x Kong: Supernova",
+            "predicted_domestic_revenue": 124928670
+          },
+          {
+            "rank": 10,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 103290963
+          }
+        ],
+        "flat_reference": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 624248141
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 362621806
+          },
+          {
+            "rank": 3,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 283649440
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 343517569
+          },
+          {
+            "rank": 5,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 250203915
+          },
+          {
+            "rank": 6,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 382007866
+          },
+          {
+            "rank": 7,
+            "title": "Treasure Island",
+            "predicted_domestic_revenue": 111962270
+          },
+          {
+            "rank": 8,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 189368108
+          },
+          {
+            "rank": 9,
+            "title": "The Resurrection of the Christ: Part One",
+            "predicted_domestic_revenue": 99898314
+          },
+          {
+            "rank": 10,
+            "title": "Narnia: The Magician's Nephew",
+            "predicted_domestic_revenue": 42033828
+          }
+        ]
+      }
+    },
+    "bayesian_ridge_v2": {
+      "baseline_tmdb_v2": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 867275018
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 548211850
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 291330325
+          },
+          {
+            "rank": 4,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 236304775
+          },
+          {
+            "rank": 5,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 219930401
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 202002274
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 186049766
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 170358637
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 132839522
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 128201662
+          }
+        ],
+        "flat_reference": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 764352033
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 397272019
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 317252679
+          },
+          {
+            "rank": 4,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 261937510
+          },
+          {
+            "rank": 5,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 212640352
+          },
+          {
+            "rank": 6,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 187258575
+          },
+          {
+            "rank": 7,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 180407234
+          },
+          {
+            "rank": 8,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 140732696
+          },
+          {
+            "rank": 9,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 128968969
+          },
+          {
+            "rank": 10,
+            "title": "The Mummy: Book of the Dead",
+            "predicted_domestic_revenue": 115622480
+          }
+        ]
+      },
+      "variant_a_kw_only": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 868183361
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 532876083
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 287476439
+          },
+          {
+            "rank": 4,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 247936823
+          },
+          {
+            "rank": 5,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 234932367
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 201868410
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 185685818
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 169954510
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 132310975
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 126612515
+          }
+        ],
+        "flat_reference": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 784356436
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 388496714
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 312557876
+          },
+          {
+            "rank": 4,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 273877241
+          },
+          {
+            "rank": 5,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 212822346
+          },
+          {
+            "rank": 6,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 187016999
+          },
+          {
+            "rank": 7,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 180816338
+          },
+          {
+            "rank": 8,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 140001323
+          },
+          {
+            "rank": 9,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 126930176
+          },
+          {
+            "rank": 10,
+            "title": "The Mummy: Book of the Dead",
+            "predicted_domestic_revenue": 115880050
+          }
+        ]
+      },
+      "variant_b_kw_and_company": {
+        "decay_config": "bayesian_ridge_v2/exp_hl7",
+        "top10": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 847557784
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 451967160
+          },
+          {
+            "rank": 3,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 290872731
+          },
+          {
+            "rank": 4,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 280755174
+          },
+          {
+            "rank": 5,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 224241677
+          },
+          {
+            "rank": 6,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 205871094
+          },
+          {
+            "rank": 7,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 188002750
+          },
+          {
+            "rank": 8,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 169081962
+          },
+          {
+            "rank": 9,
+            "title": "A Quiet Place Part III",
+            "predicted_domestic_revenue": 132069480
+          },
+          {
+            "rank": 10,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 126303689
+          }
+        ],
+        "flat_reference": [
+          {
+            "rank": 1,
+            "title": "Avengers: Secret Wars",
+            "predicted_domestic_revenue": 754814723
+          },
+          {
+            "rank": 2,
+            "title": "Spider-Man: Beyond the Spider-Verse",
+            "predicted_domestic_revenue": 327736752
+          },
+          {
+            "rank": 3,
+            "title": "Man of Tomorrow",
+            "predicted_domestic_revenue": 323159421
+          },
+          {
+            "rank": 4,
+            "title": "Frozen III",
+            "predicted_domestic_revenue": 316441013
+          },
+          {
+            "rank": 5,
+            "title": "A Minecraft Movie: Squared",
+            "predicted_domestic_revenue": 200994352
+          },
+          {
+            "rank": 6,
+            "title": "Shrek 5",
+            "predicted_domestic_revenue": 189833233
+          },
+          {
+            "rank": 7,
+            "title": "How to Train Your Dragon 2",
+            "predicted_domestic_revenue": 179556888
+          },
+          {
+            "rank": 8,
+            "title": "Sonic the Hedgehog 4",
+            "predicted_domestic_revenue": 143541614
+          },
+          {
+            "rank": 9,
+            "title": "Star Wars: Starfighter",
+            "predicted_domestic_revenue": 127133650
+          },
+          {
+            "rank": 10,
+            "title": "The Mummy: Book of the Dead",
+            "predicted_domestic_revenue": 113889450
+          }
+        ]
+      }
+    }
+  },
+  "matched_titles_audit": {
+    "variant_a_vs_baseline": {
+      "n_titles": 4,
+      "titles": [
+        {
+          "title": "Superman",
+          "year": 2025,
+          "matched_keywords": [
+            "dc universe (dcu)"
+          ],
+          "production_companies": "Troll Court Entertainment|The Safran Company|DC Studios|Domain Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 1,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Supergirl",
+          "year": 2026,
+          "matched_keywords": [
+            "dc universe (dcu)"
+          ],
+          "production_companies": "DC Studios|Troll Court Entertainment|The Safran Company|Domain Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 1,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Clayface",
+          "year": 2026,
+          "matched_keywords": [
+            "dc universe (dcu)"
+          ],
+          "production_companies": "DC Studios|Domain Entertainment|6th & Idaho Motion Picture Company|Troll Court Entertainment|The Safran Company",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 1,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Man of Tomorrow",
+          "year": 2027,
+          "matched_keywords": [
+            "dc universe (dcu)"
+          ],
+          "production_companies": "DC Studios|Troll Court Entertainment|The Safran Company",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 1,
+          "b_marvel": 0,
+          "b_dc": 1
+        }
+      ],
+      "note": "Rows where kw_marvel_dc != kw_marvel|kw_dc, or where both fire."
+    },
+    "variant_b_vs_variant_a": {
+      "n_titles": 17,
+      "titles": [
+        {
+          "title": "The Amazing Spider-Man",
+          "year": 2012,
+          "matched_keywords": [],
+          "production_companies": "Marvel Entertainment|Laura Ziskin Productions|Columbia Pictures|Matt Tolmach Productions|Arad Productions",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "X-Men: Days of Future Past",
+          "year": 2014,
+          "matched_keywords": [],
+          "production_companies": "Bad Hat Harry Productions|The Donners' Company|20th Century Fox|Marvel Entertainment|TSG Entertainment|Genre Films",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "The Amazing Spider-Man 2",
+          "year": 2014,
+          "matched_keywords": [],
+          "production_companies": "Columbia Pictures|Matt Tolmach Productions|Arad Productions|Marvel Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "Fantastic Four",
+          "year": 2015,
+          "matched_keywords": [],
+          "production_companies": "20th Century Fox|Constantin Film|Marvel Entertainment|Marv|Genre Films|Robert Kulzer Productions|TSG Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "Deadpool",
+          "year": 2016,
+          "matched_keywords": [],
+          "production_companies": "20th Century Fox|The Donners' Company|Genre Films|Marvel Entertainment|TSG Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "X-Men: Apocalypse",
+          "year": 2016,
+          "matched_keywords": [],
+          "production_companies": "The Donners' Company|Bad Hat Harry Productions|Genre Films|Hutch Parker Entertainment|20th Century Fox|Marvel Entertainment|TSG Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "Justice League Dark",
+          "year": 2017,
+          "matched_keywords": [],
+          "production_companies": "Warner Bros. Animation|DC Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Logan",
+          "year": 2017,
+          "matched_keywords": [],
+          "production_companies": "Hutch Parker Entertainment|The Donners' Company|Genre Films|20th Century Fox|Marvel Entertainment|TSG Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "The Lego Batman Movie",
+          "year": 2017,
+          "matched_keywords": [],
+          "production_companies": "Lin Pictures|Animal Logic|DC Entertainment|Lord Miller|Warner Bros. Pictures|Warner Animation Group|The LEGO Group|RatPac-Dune Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Deadpool 2",
+          "year": 2018,
+          "matched_keywords": [],
+          "production_companies": "Maximum Effort|Genre Films|20th Century Fox|Marvel Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "Venom",
+          "year": 2018,
+          "matched_keywords": [],
+          "production_companies": "Matt Tolmach Productions|Pascal Pictures|Marvel Entertainment|Tencent Pictures|Arad Productions|Columbia Pictures",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "Spider-Man: Into the Spider-Verse",
+          "year": 2018,
+          "matched_keywords": [],
+          "production_companies": "Columbia Pictures|Lord Miller|Pascal Pictures|Sony Pictures Animation|Arad Productions|Marvel Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "Teen Titans Go! To the Movies",
+          "year": 2018,
+          "matched_keywords": [],
+          "production_companies": "Warner Bros. Animation|DC Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Joker",
+          "year": 2019,
+          "matched_keywords": [],
+          "production_companies": "Warner Bros. Pictures|Joint Effort|Village Roadshow Pictures|Bron Studios|DC Films",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "The New Mutants",
+          "year": 2020,
+          "matched_keywords": [],
+          "production_companies": "20th Century Studios|Genre Films|Sunswept Entertainment|Marvel Entertainment|TSG Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        },
+        {
+          "title": "The Batman",
+          "year": 2022,
+          "matched_keywords": [],
+          "production_companies": "6th & Idaho Motion Picture Company|Dylan Clark Productions|DC Films|Warner Bros. Pictures",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 0,
+          "b_dc": 1
+        },
+        {
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": 2023,
+          "matched_keywords": [],
+          "production_companies": "Columbia Pictures|Sony Pictures Animation|Lord Miller|Pascal Pictures|Arad Productions|Marvel Entertainment",
+          "baseline": 0,
+          "a_marvel": 0,
+          "a_dc": 0,
+          "b_marvel": 1,
+          "b_dc": 0
+        }
+      ],
+      "company_matches": [
+        {
+          "title": "The Amazing Spider-Man",
+          "year": 2012,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "X-Men: Days of Future Past",
+          "year": 2014,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "The Amazing Spider-Man 2",
+          "year": 2014,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "Fantastic Four",
+          "year": 2015,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "Deadpool",
+          "year": 2016,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "X-Men: Apocalypse",
+          "year": 2016,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "Justice League Dark",
+          "year": 2017,
+          "company": "DC Entertainment"
+        },
+        {
+          "title": "Logan",
+          "year": 2017,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "The Lego Batman Movie",
+          "year": 2017,
+          "company": "DC Entertainment"
+        },
+        {
+          "title": "Deadpool 2",
+          "year": 2018,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "Venom",
+          "year": 2018,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "Spider-Man: Into the Spider-Verse",
+          "year": 2018,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "Teen Titans Go! To the Movies",
+          "year": 2018,
+          "company": "DC Entertainment"
+        },
+        {
+          "title": "Joker",
+          "year": 2019,
+          "company": "DC Films"
+        },
+        {
+          "title": "The New Mutants",
+          "year": 2020,
+          "company": "Marvel Entertainment"
+        },
+        {
+          "title": "The Batman",
+          "year": 2022,
+          "company": "DC Films"
+        },
+        {
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": 2023,
+          "company": "Marvel Entertainment"
+        }
+      ],
+      "note": "Titles whose flags change only because of the production-company match."
+    },
+    "marvel_dc_overlap": {
+      "variant_a_titles_with_both_flags": [],
+      "variant_b_titles_with_both_flags": [],
+      "zero_overlap": true
+    },
+    "substring_accidents": {
+      "description": "Keyword tokens containing '(mcu)'/'(dcu)' other than the canonical 'marvel cinematic universe (mcu)' / 'dc universe (dcu)'.",
+      "found": []
+    },
+    "sony_marvel_titles": [
+      {
+        "title": "The Amazing Spider-Man",
+        "year": 2012,
+        "matched_keywords": [],
+        "production_companies": "Marvel Entertainment|Laura Ziskin Productions|Columbia Pictures|Matt Tolmach Productions|Arad Productions",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "The Amazing Spider-Man 2",
+        "year": 2014,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Matt Tolmach Productions|Arad Productions|Marvel Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: Homecoming",
+        "year": 2017,
+        "matched_keywords": [
+          "marvel cinematic universe (mcu)"
+        ],
+        "production_companies": "Marvel Studios|Pascal Pictures|Columbia Pictures",
+        "baseline": 1,
+        "a_marvel": 1,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: Into the Spider-Verse",
+        "year": 2018,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Lord Miller|Pascal Pictures|Sony Pictures Animation|Arad Productions|Marvel Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Venom",
+        "year": 2018,
+        "matched_keywords": [],
+        "production_companies": "Matt Tolmach Productions|Pascal Pictures|Marvel Entertainment|Tencent Pictures|Arad Productions|Columbia Pictures",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: Far From Home",
+        "year": 2019,
+        "matched_keywords": [
+          "marvel cinematic universe (mcu)"
+        ],
+        "production_companies": "Marvel Studios|Pascal Pictures|Columbia Pictures",
+        "baseline": 1,
+        "a_marvel": 1,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: No Way Home",
+        "year": 2021,
+        "matched_keywords": [
+          "marvel cinematic universe (mcu)"
+        ],
+        "production_companies": "Marvel Studios|Pascal Pictures|Columbia Pictures",
+        "baseline": 1,
+        "a_marvel": 1,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Venom: Let There Be Carnage",
+        "year": 2021,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Pascal Pictures|Matt Tolmach Productions|Arad Productions",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "Morbius",
+        "year": 2022,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Matt Tolmach Productions|Arad Productions",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: Across the Spider-Verse",
+        "year": 2023,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Sony Pictures Animation|Lord Miller|Pascal Pictures|Arad Productions|Marvel Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Kraven the Hunter",
+        "year": 2024,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Matt Tolmach Productions|Arad Productions|TSG Entertainment II",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "Madame Web",
+        "year": 2024,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|di Bonaventura Pictures|TSG Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "Venom: The Last Dance",
+        "year": 2024,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Pascal Pictures|Matt Tolmach Productions|Hutch Parker Entertainment|Arad Productions|TSG Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: Brand New Day",
+        "year": 2026,
+        "matched_keywords": [
+          "marvel cinematic universe (mcu)"
+        ],
+        "production_companies": "Marvel Studios|Columbia Pictures|Pascal Pictures|TSG Entertainment",
+        "baseline": 1,
+        "a_marvel": 1,
+        "a_dc": 0,
+        "b_marvel": 1,
+        "b_dc": 0
+      },
+      {
+        "title": "Spider-Man: Beyond the Spider-Verse",
+        "year": 2027,
+        "matched_keywords": [],
+        "production_companies": "Columbia Pictures|Sony Pictures Animation|Lord Miller|Pascal Pictures|Arad Productions",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      }
+    ],
+    "warner_dc_titles": [
+      {
+        "title": "Batman v Superman: Dawn of Justice",
+        "year": 2016,
+        "matched_keywords": [
+          "dc extended universe (dceu)"
+        ],
+        "production_companies": "Warner Bros. Pictures|Atlas Entertainment|Cruel & Unusual Films|DC|RatPac-Dune Entertainment",
+        "baseline": 1,
+        "a_marvel": 0,
+        "a_dc": 1,
+        "b_marvel": 0,
+        "b_dc": 1
+      },
+      {
+        "title": "Joker",
+        "year": 2019,
+        "matched_keywords": [],
+        "production_companies": "Warner Bros. Pictures|Joint Effort|Village Roadshow Pictures|Bron Studios|DC Films",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 1
+      },
+      {
+        "title": "Impractical Jokers: The Movie",
+        "year": 2020,
+        "matched_keywords": [],
+        "production_companies": "Funny or Die|truTV",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "The Batman",
+        "year": 2022,
+        "matched_keywords": [],
+        "production_companies": "6th & Idaho Motion Picture Company|Dylan Clark Productions|DC Films|Warner Bros. Pictures",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 1
+      },
+      {
+        "title": "Joker: Folie \u00e0 Deux",
+        "year": 2024,
+        "matched_keywords": [],
+        "production_companies": "Warner Bros. Pictures|Joint Effort|Domain Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 0,
+        "b_marvel": 0,
+        "b_dc": 0
+      },
+      {
+        "title": "Superman",
+        "year": 2025,
+        "matched_keywords": [
+          "dc universe (dcu)"
+        ],
+        "production_companies": "Troll Court Entertainment|The Safran Company|DC Studios|Domain Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 1,
+        "b_marvel": 0,
+        "b_dc": 1
+      },
+      {
+        "title": "Clayface",
+        "year": 2026,
+        "matched_keywords": [
+          "dc universe (dcu)"
+        ],
+        "production_companies": "DC Studios|Domain Entertainment|6th & Idaho Motion Picture Company|Troll Court Entertainment|The Safran Company",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 1,
+        "b_marvel": 0,
+        "b_dc": 1
+      },
+      {
+        "title": "Supergirl",
+        "year": 2026,
+        "matched_keywords": [
+          "dc universe (dcu)"
+        ],
+        "production_companies": "DC Studios|Troll Court Entertainment|The Safran Company|Domain Entertainment",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 1,
+        "b_marvel": 0,
+        "b_dc": 1
+      },
+      {
+        "title": "Man of Tomorrow",
+        "year": 2027,
+        "matched_keywords": [
+          "dc universe (dcu)"
+        ],
+        "production_companies": "DC Studios|Troll Court Entertainment|The Safran Company",
+        "baseline": 0,
+        "a_marvel": 0,
+        "a_dc": 1,
+        "b_marvel": 0,
+        "b_dc": 1
+      }
+    ]
+  },
+  "recommendation": {
+    "choice": "baseline",
+    "rationale": "Judged on 2023-2026 means (never 2026 alone), averaging the two finalists' decay configs: baseline_tmdb_v2: hits 6.875, NDCG 0.6908; variant_a_kw_only: hits 6.625, NDCG 0.6510; variant_b_kw_and_company: hits 6.500, NDCG 0.6567. Rule: highest mean hits, then mean NDCG@10, ties to baseline (listed first). Selected baseline. With four 10-film slates a one-hit total difference (0.25 mean) is within noise; this ablation does not change the default tmdb_v2 feature set.",
+    "mean_hits_ndcg_by_variant": {
+      "baseline_tmdb_v2": [
+        6.875,
+        0.6908374399762953
+      ],
+      "variant_a_kw_only": [
+        6.625,
+        0.6510341003040834
+      ],
+      "variant_b_kw_and_company": [
+        6.5,
+        0.65668320942355
+      ]
+    }
+  }
+}
